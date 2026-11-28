@@ -232,7 +232,7 @@ games: 1, gate: false, reload: false, fees: 1250, pts: 8400, dir: 'f2p', amt: 30
 hist: [ { a: 'Partie 1 : mise de départ', t: 'À l’instant', d: '−10 000 pts', e: '', cls: 'hf' }, { a: 'Points du jeu → fees', t: 'Aujourd’hui · 19:12', d: '−12 000 pts', e: '+120 fees', cls: 'hp' }, { a: 'Fees → points du jeu', t: '12 nov. · 21:40', d: '−200 fees', e: '+20 000 pts', cls: 'hf' } ],
 quit: false, askQuit: false, tuto: false, moreOpt: false, aidDetail: false, stacks: Z(10000), strokes: Array.from({ length: NP }, () => []), hole: 1, prevPos: null, trend: {}, help: lvl === 'deb', level: lvl
 };
-s.tour = false; s.tourDone = false; s.fresh = false;
+s.tour = false; s.lg = ''; s.tourDone = false; s.fresh = false;
 if (!keep && typeof document !== 'undefined') { const sv = this.gameLoad(); if (sv) { NP = Math.max(MIN_P, Math.min(MAX_P, sv.stacks.length)); return sv; } }
 if (!keep && typeof document !== 'undefined') { const tk = this.tourStart(); if (tk) { Object.assign(s, tk); } else if (WALLET.saved()) { const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } }
 if (!keep && typeof window !== 'undefined' && window.location) { const g = /[?&]go=(profil|card|board)\b/.exec(window.location.search || ''); if (g) { s.screen = g[1]; if (!s.gate && !s.tour) { const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } } } // V63 : profil, carte ou classement ouverts depuis le menu sans partie en cours : aucune main lancée en arrière-plan (sinon tout lien demandait « Quitter la table ? »)
@@ -608,7 +608,7 @@ gameSave(n) {
 if (typeof localStorage === 'undefined' || typeof document === 'undefined' || this._mpOn || this._mpSend || !n || (typeof window !== 'undefined' && window.location && /[?&]mp=/.test(window.location.search || ''))) { return; }
 const ss = (typeof sessionStorage !== 'undefined') ? sessionStorage : null;
 if (this.isLive(n)) {
-  if (n.tour) { if (ss) { ss.setItem(GAME_KEY, JSON.stringify({ v: 1, t: Date.now(), s: n })); } localStorage.removeItem(GAME_KEY); localStorage.setItem(ABD_KEY, JSON.stringify({ chips: Math.max(0, n.stacks[0] || 0), tour: true, games: n.games || 1, at: Date.now() })); }
+  if (n.tour) { if (ss) { ss.setItem(GAME_KEY, JSON.stringify({ v: 1, t: Date.now(), s: n })); } localStorage.removeItem(GAME_KEY); localStorage.setItem(ABD_KEY, JSON.stringify({ chips: Math.max(0, n.stacks[0] || 0), tour: true, lg: n.lg || '', games: n.games || 1, at: Date.now() })); }
   else { localStorage.setItem(GAME_KEY, JSON.stringify({ v: 1, t: Date.now(), s: n })); if (ss) { ss.removeItem(GAME_KEY); } }
 }
 else if (n.h && (n.gate || n.quit || n.finishedEarly || (n.h.hole >= 18 && n.h.phase === 'done'))) { localStorage.removeItem(GAME_KEY); localStorage.removeItem(ABD_KEY); if (ss) { ss.removeItem(GAME_KEY); } }
@@ -619,7 +619,9 @@ if (typeof window === 'undefined' || !window.location || /[?&]mp=/.test(window.l
 let raw = null; try { raw = JSON.parse((typeof sessionStorage !== 'undefined' && sessionStorage.getItem(GAME_KEY)) || 'null'); if (!raw) { const ab = settleAbandoned(); if (ab) { this._abdMsg = ab; } raw = JSON.parse(localStorage.getItem(GAME_KEY) || 'null'); } } catch (x) { raw = null; }
 if (!raw || raw.v !== 1 || !raw.s || !raw.s.h || !Array.isArray(raw.s.stacks) || Date.now() - (raw.t || 0) > 12 * 3600 * 1000) { try { localStorage.removeItem(GAME_KEY); if (typeof sessionStorage !== 'undefined') { sessionStorage.removeItem(GAME_KEY); } } catch (x) { /* rien */ } return null; }
 let tourgo = false; try { tourgo = localStorage.getItem('greencut.tourgo') === '1' || /[?&]tour=1/.test(window.location.search || ''); } catch (x) { tourgo = false; }
-if (tourgo && !raw.s.tour) { try { localStorage.removeItem(GAME_KEY); } catch (x) { /* rien */ } return null; }
+let lggo = ''; try { lggo = localStorage.getItem('greencut.leaguego') || ''; } catch (x) { lggo = ''; }
+if ((tourgo && (!raw.s.tour || raw.s.lg)) || (lggo && raw.s.lg !== lggo)) { try { localStorage.removeItem(GAME_KEY); if (typeof sessionStorage !== 'undefined') { sessionStorage.removeItem(GAME_KEY); } } catch (x) { /* rien */ } return null; }
+if (lggo) { try { localStorage.removeItem('greencut.leaguego'); } catch (x) { /* rien */ } }
 if (tourgo) { try { localStorage.removeItem('greencut.tourgo'); } catch (x) { /* rien */ } }
 const s = raw.s; if (WALLET.saved()) { const w = WALLET.get(); s.pts = w.pts; s.fees = w.fees; }
 Object.assign(s, { aiPending: false, sheet: '', askQuit: false, tuto: false, moreOpt: false, leaveTo: '', resumed: true });
@@ -735,6 +737,9 @@ return v;
 }
 tourStart() {
 let on = false; try { on = /[?&]tour=1/.test(window.location.search || '') || localStorage.getItem('greencut.tourgo') === '1'; localStorage.removeItem('greencut.tourgo'); } catch (x) { on = false; }
+let lg = ''; try { lg = localStorage.getItem('greencut.leaguego') || ''; const q = /[?&]league=([\w-]+)/.exec(window.location.search || ''); if (q) { lg = q[1]; } localStorage.removeItem('greencut.leaguego'); } catch (x) { lg = ''; }
+const ft = lg ? LEAGUE.findTour(lg) : null;
+if (ft) { if (!WALLET.saved()) { WALLET.set(WALLET.get()); } const w0 = WALLET.get(); return { tour: true, lg, course: ft.l.course, pts: w0.pts, fees: w0.fees, gate: true, fresh: true, hist: [] }; }
 if (!on) { return null; }
 if (!WALLET.saved()) { WALLET.set(WALLET.get()); }
 const w = WALLET.get(); return { tour: true, course: TOUR_CFG.course, pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] };
@@ -766,6 +771,8 @@ if (!n) { return; }
 if (typeof document !== 'undefined' && (n.tour || WALLET.saved()) && p && (n.pts !== p.pts || n.fees !== p.fees) && typeof n.pts === 'number') { WALLET.set({ pts: n.pts, fees: n.fees }); }
 if (!n.tour || n.tourDone || !n.h || n.h.hole < 18 || n.h.phase !== 'done' || !n.strokes || !n.strokes[0] || n.strokes[0].length < 18) { return; }
 const key = (n.games || 1) + ':' + (n.tourAt || 0); if (this._tourKey === key) { return; } this._tourKey = key;
+if (n.lg) { const S = LEAGUE.load(); const ft = LEAGUE.findTour(n.lg); const c2 = LEAGUE.depositCard(S, n.lg, { strokes: n.strokes[0], bonus: this.bonus(this.net(n))[0], nP: n.nP, chips: n.stacks[0] }); const b2 = ft ? LEAGUE.bestCard(S, ft.t, c2 ? c2.r : 0) : null;
+  this.setState({ tourDone: true, tourCard: c2 ? { round: c2.r, net: c2.net, brut: c2.brut, bonus: c2.bonus, kept: b2 === c2 || (b2 && b2.net === c2.net && b2.dep === c2.dep), best: b2 ? b2.net : null, at: TOUR.hhmm(c2.dep) } : null }); return; }
 const T = TOUR.load(); const bn = this.bonus(this.net(n))[0];
 const c = TOUR.depositCard(T, { strokes: n.strokes[0], bonus: bn, nP: n.nP, chips: n.stacks[0] });
 const best = TOUR.bestCard(T, T.phase);
@@ -778,8 +785,9 @@ v = this.tourPatch0(v); if (v && this._abdMsg) { if (typeof v.gateIntro === 'str
 tourPatch0(v) {
 v = this.gamePatch(v);
 if (v && s0q(this.state)) { const k = this.state; v.gateIntro = 'Vous avez quitté la table : la mise de départ (10 000 pts) est perdue ; ' + (k.refundAmt ? 'vos ' + this.fmt(k.refundAmt) + ' pts de jetons restants sont revenus sur votre solde.' : 'il ne vous restait aucun jeton à rendre.'); }
-const s = this.state; if (v) { v.modeCls = s && s.tour ? 'tourmode' : 'classicmode'; v.modeHref = this.tourLink('mode'); v.classicHref = this.tourLink('classic'); v.lowFunds = !!(s && s.gate && s.pts < 10000 && (s.fees < 100 || s.expired)); v.lowLbl = 'Recharger le solde'; }
+const s = this.state; if (v) { v.modeBadge = 'MODE TOURNOI'; v.tourChipTip = 'Retour au Greencut Tour (la carte en cours n’est pas déposée si vous quittez la table)'; v.modeCls = s && s.tour ? (s.lg ? 'tourmode leaguemode' : 'tourmode') : 'classicmode'; v.modeHref = this.tourLink('mode'); v.classicHref = this.tourLink('classic'); v.lowFunds = !!(s && s.gate && s.pts < 10000 && (s.fees < 100 || s.expired)); v.lowLbl = 'Recharger le solde'; }
 if (!s || (!s.tour && !s.fresh)) { if (v) { v.tourOn = false; v.tourHref = this.tourLink('tour'); v.tourBackLbl = 'Greencut Tour'; } return v; }
+if (s.tour && s.lg) { return this.leaguePatch(v); }
 const U = TOUR; const T = U.load(); const cp = U.canPlay(T); const f = (n) => this.fmt(n);
 v.tourHref = this.tourLink('tour'); v.tourOn = !!s.tour; v.tourBackLbl = '← Retour au Greencut Tour'; v.tourGateLbl = '← Greencut Tour';
 if (!s.tour) { if (s.fresh && v.gateTitle !== undefined && !s.quit) { v.gateTitle = 'Nouvelle partie classique'; v.gateIntro = 'Mise de départ : 10 000 pts, prise sur votre solde avec votre accord ; vos jetons restants reviennent sur votre solde à la fin.'; } if (v.lowFunds && v.gateIntro !== undefined) { v.gateIntro += ' Solde insuffisant pour la mise (moins de 10 000 pts et moins de 100 fees) : pour continuer le test, rechargez le solde de démonstration.'; } return v; }
@@ -794,7 +802,25 @@ if (s.gate) {
 if (v.finalTxt !== undefined && s.tourDone && c) { v.finalTxt = (v.finalTxt ? v.finalTxt + ' ' : '') + 'Carte déposée au tournoi : net ' + U.signed(c.net) + (c.kept ? ' (retenue).' : ' (votre meilleure du jour reste ' + U.signed(c.best) + ').'); }
 if (Array.isArray(v.nOpts)) { v.nOpts = v.nOpts.map((o) => Object.assign({}, o, { pick: () => { if (!this.state.gate) { return; } const k = this.state; this.setState(this.initial({ nP: Number(o.n), tour: true, course: TOUR_CFG.course, gate: true, fresh: true, pts: k.pts, fees: k.fees, hist: k.hist, soundOn: k.soundOn, sndVol: k.sndVol, av: k.av, pseudo: k.pseudo, pseudoDraft: k.pseudoDraft, club: k.club, ball: k.ball, level: k.level, help: k.help, tourDone: k.tourDone, tourCard: k.tourCard, sheet: '' })); } })); }
 if (v.lowFunds && v.gateIntro) { v.gateIntro += ' Solde insuffisant pour la mise : pour continuer le test, rechargez le solde de démonstration.'; }
-v.tourChip = 'GREENCUT TOUR · TOUR ' + Math.min(T.phase, 4); v.tourRound = String(Math.min(T.phase, 4));
+v.tourChip = 'GREENCUT TOUR · TOUR ' + Math.min(T.phase, 4); v.tourRound = String(Math.min(T.phase, 4)); v.tourChipLbl = '← Greencut Tour · tour ' + v.tourRound;
+return v;
+}
+// V66 : carte d'un tournoi de league (même table, mêmes règles ; couleurs bleu nuit et argent, badge « MODE LEAGUE · golf »)
+leaguePatch(v) {
+const s = this.state; const S = LEAGUE.load(); const ft = LEAGUE.findTour(s.lg); if (!ft) { return v; } const { l, t } = ft; const cp = LEAGUE.canPlay(S, s.lg); const T = LEAGUE.tst(S, s.lg); const U = TOUR; const f = (n) => this.fmt(n);
+const r = Math.max(1, Math.min(T.phase, t.rounds)); const base = this.tourLink('league'); const href = base + (base.indexOf('#') < 0 ? '#l=' + l.id + '/tours' : '');
+Object.assign(v, { tourOn: true, tourHref: href, tourBackLbl: '← Retour à la League', tourGateLbl: '← Retour à la league', modeBadge: 'MODE LEAGUE · ' + COURSE_DATA[l.course].short.toUpperCase(), tourChipLbl: '← League · ' + t.name.replace(/^Coupe /, '') + ' · tour ' + r, tourChipTip: 'Retour à la ' + l.name + ' (la carte en cours n’est pas déposée si vous quittez la table)', tourChip: 'LEAGUE · TOUR ' + r, tourRound: String(r), leagueOn: true });
+const c = s.tourCard; const st = s.pts >= 10000 ? 'Je confirme : 10 000 pts' : 'Convertir 100 fees et jouer'; const crs = COURSE_DATA[l.course];
+if (s.gate) {
+  if (!cp.ok && !(s.tourDone && c)) { v.gateTitle = 'Carte de league impossible'; v.gateIntro = cp.why; v.gateTxt = ''; v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; }
+  else if (s.tourDone && c) { v.gateTitle = 'Carte déposée · ' + t.name; v.gateIntro = 'Tour ' + c.round + ' · net ' + U.signed(c.net) + ' (brut ' + U.signed(c.brut) + ', bonus de jetons ' + U.signed(c.bonus) + '), déposée à ' + c.at + '. ' + (c.kept ? 'C’est votre carte retenue pour ce tour.' : 'Votre meilleure carte du tour reste à ' + U.signed(c.best) + '.') + ' Vos jetons ont été rendus à votre solde. Vous pouvez rejouer une carte tant que le tour est ouvert (nouvelle mise de 10 000 pts) ou revenir à la league pour voir le classement.'; v.startLabel = st; if (!cp.ok) { v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; } }
+  else if (s.quit) { v.gateTitle = 'Carte abandonnée'; v.gateIntro = (s.abdReason || 'Vous avez quitté la table') + ' : cette carte ne compte pas et sa mise de 10 000 pts est perdue ; vos jetons sont revenus sur votre solde. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.startLabel = st; }
+  else { v.gateTitle = 'Mode league · carte du tour ' + r + (t.rounds > 1 ? ' sur ' + t.rounds : ''); v.gateIntro = t.name + ' · ' + crs.name + (l.holes === 9 ? ' (9 trous joués deux fois)' : '') + ', Par ' + LEAGUE.parOf(l) + ' · ' + LEAGUE.dayTxt(t.start, r - 1) + '. Votre solde : ' + f(s.pts) + ' pts. Vous pouvez jouer plusieurs cartes ce jour-là : seule la meilleure au net compte. Sans carte déposée avant la fin du tour : abandon (ABD).'; v.startLabel = st; }
+  if (cp.ok && typeof v.startGame === 'function') { const go = v.startGame; v.startGame = () => { const k = this.state; const can = k.pts >= 10000 || (!k.expired && k.fees >= 100); const n = k.nP; go(); if (can) { const S2 = LEAGUE.load(); LEAGUE.dropCard(S2, k.lg); LEAGUE.startCard(S2, k.lg, n); } }; }
+}
+if (v.finalTxt !== undefined && s.tourDone && c) { v.finalTxt = (v.finalTxt ? v.finalTxt + ' ' : '') + 'Carte déposée en league : net ' + U.signed(c.net) + (c.kept ? ' (retenue).' : ' (votre meilleure du tour reste ' + U.signed(c.best) + ').'); }
+if (Array.isArray(v.nOpts)) { v.nOpts = v.nOpts.map((o) => Object.assign({}, o, { pick: () => { if (!this.state.gate) { return; } const k = this.state; this.setState(this.initial({ nP: Number(o.n), tour: true, lg: k.lg, course: l.course, gate: true, fresh: true, pts: k.pts, fees: k.fees, hist: k.hist, soundOn: k.soundOn, sndVol: k.sndVol, av: k.av, pseudo: k.pseudo, pseudoDraft: k.pseudoDraft, club: k.club, ball: k.ball, level: k.level, help: k.help, tourDone: k.tourDone, tourCard: k.tourCard, sheet: '' })); } })); }
+if (v.lowFunds && v.gateIntro) { v.gateIntro += ' Solde insuffisant pour la mise : pour continuer le test, rechargez le solde de démonstration.'; }
 return v;
 }
 settle() {
@@ -804,7 +830,7 @@ this.setState({ gate: true, pts, hist });
 }
 newGame(pts, hist) {
 const s = this.state; const g = (s.games || 1) + 1;
-const keep = { tour: !!s.tour, tourAt: s.tour ? Date.now() : 0, course: s.course, nP: s.nP, soundOn: s.soundOn, sndVol: s.sndVol, av: s.av, pseudo: s.pseudo, pseudoDraft: s.pseudoDraft, club: s.club, ball: s.ball, golf: s.golf, league: s.league, level: s.level, help: s.help, expired: s.expired, fees: s.fees, dir: s.dir, amt: s.amt, games: g, gate: false, reload: false, screen: 'table', pts: pts - 10000, hist: [ { a: 'Partie ' + g + ' : mise de départ', t: 'À l’instant', d: '−10 000 pts', e: '', cls: 'hf' } ].concat(hist) };
+const keep = { tour: !!s.tour, lg: s.tour ? (s.lg || '') : '', tourAt: s.tour ? Date.now() : 0, course: s.course, nP: s.nP, soundOn: s.soundOn, sndVol: s.sndVol, av: s.av, pseudo: s.pseudo, pseudoDraft: s.pseudoDraft, club: s.club, ball: s.ball, golf: s.golf, league: s.league, level: s.level, help: s.help, expired: s.expired, fees: s.fees, dir: s.dir, amt: s.amt, games: g, gate: false, reload: false, screen: 'table', pts: pts - 10000, hist: [ { a: 'Partie ' + g + ' : mise de départ', t: 'À l’instant', d: '−10 000 pts', e: '', cls: 'hf' } ].concat(hist) };
 this.setState(this.initial(keep));
 }
 bonus(stacks) {
@@ -1119,14 +1145,14 @@ const LEAGUE = {
   cutTxt(t) { if (!t.cut || t.rounds < 2) { return 'Sans cut : tous les inscrits jouent tous les tours.'; } const after = t.rounds === 2 ? 1 : 2; return 'Cut : les ' + t.cut + ' premiers après le tour ' + after + ' jouent ' + (t.rounds - after === 1 ? 'le tour ' + t.rounds : 'les tours ' + (after + 1) + (t.rounds - after === 2 ? ' et ' : ' à ') + t.rounds) + '.'; },
   closeTxt(t) { return 'Inscriptions jusqu’au ' + this.dayTxt(t.start, -1) + ' à 23:59'; },
   // V63 (retour de Cédric) : inscription, liste d'attente et désinscription closes la veille du tour 1 à 23:59 ; une fois le tour 1 commencé, plus de désinscription
-  regOpen(t) { return this.today() <= this.plusDays(t.start, -1); },
+  regOpen(t, S) { if (S && this.phaseOf(S, t) > 0) { return false; } return this.today() <= this.plusDays(t.start, -1); },
   // membres simulés (graine fixe par league)
   members(l) { const rnd = tourRng(l.seed); const P = ['Alex', 'Camille', 'Jules', 'Léa', 'Hugo', 'Chloé', 'Louis', 'Inès', 'Paul', 'Zoé', 'Nathan', 'Emma', 'Tom', 'Manon', 'Lucas', 'Sarah', 'Théo', 'Julie', 'Marc', 'Anne', 'Pierre', 'Claire', 'Yann', 'Elsa'];
     const N = ['Fairway', 'Birdie', 'Eagle', 'Wedge', 'Putt', 'Chip', 'Links', 'Green', 'Drive', 'Par', 'Iron', 'Tee']; const seen = {}; const out = [];
     for (let n = 0; n < l.members; n++) { let nm = ''; for (let k = 0; k < 30 && (!nm || seen[nm]); k++) { nm = P[Math.floor(rnd() * P.length)] + N[Math.floor(rnd() * N.length)] + (k > 3 || rnd() < 0.3 ? String(10 + Math.floor(rnd() * 90)) : ''); } seen[nm] = 1; out.push({ id: l.id + n, name: nm, golf: l.golf }); }
     return out; },
-  create() { return { v: 1, m: {}, reg: {} }; },
-  load() { const S = tourStore.get(LEAGUE_KEY); return S && S.v === 1 && S.m && S.reg ? S : this.create(); },
+  create() { return { v: 1, m: {}, reg: {}, t: {} }; },
+  load() { const S = tourStore.get(LEAGUE_KEY); if (S && S.v === 1 && S.m && S.reg) { S.t = S.t || {}; return S; } return this.create(); },
   save(S) { tourStore.set(LEAGUE_KEY, S); return S; },
   reset() { tourStore.del(LEAGUE_KEY); return this.create(); },
   status(S, id) { const m = S.m[id]; return m ? m.st : 'none'; },
@@ -1150,14 +1176,104 @@ const LEAGUE = {
   tour(S, l, t) { const r = S.reg[t.id]; const inn = !!(r && r.st === 'in'); const wait = !!(r && r.st === 'wait'); const n = t.reg + (inn ? 1 : 0); const free = Math.max(0, t.places - n);
     const scarce = free > 0 && (free <= 10 || free <= t.places * 0.2);
     return Object.assign({}, t, { league: l.id, n, free, full: free <= 0, scarce, inn, wait, waitPos: wait ? r.pos : 0, waitN: t.wait + (wait ? 1 : 0), placesTxt: this.placesTxt(free, t.places), dates: this.datesTxt(t), roundsTxt: this.roundsTxt(t), cutTxt: this.cutTxt(t), closeTxt: this.closeTxt(t),
-      days: Array.from({ length: t.rounds }, (_, i) => ({ r: i + 1, txt: this.dayTxt(t.start, i) })), regOpen: this.regOpen(t), unregTxt: this.regOpen(t) ? 'Désinscription possible jusqu’au ' + this.dayTxt(t.start, -1) + ' à 23:59 ; ensuite, plus de désinscription.' : 'Le tour 1 a commencé : la désinscription n’est plus possible.', rewardTxt: t.rewarded + ' joueurs récompensés au classement' + (t.draw.length ? ' + ' + t.draw.length + ' lot' + (t.draw.length > 1 ? 's' : '') + ' tiré' + (t.draw.length > 1 ? 's' : '') + ' au sort' : '') }); },
+      days: Array.from({ length: t.rounds }, (_, i) => ({ r: i + 1, txt: this.dayTxt(t.start, i) })), regOpen: this.regOpen(t, S), unregTxt: this.regOpen(t, S) ? 'Désinscription possible jusqu’au ' + this.dayTxt(t.start, -1) + ' à 23:59 ; ensuite, plus de désinscription.' : 'Le tour 1 a commencé : la désinscription n’est plus possible.', rewardTxt: t.rewarded + ' joueurs récompensés au classement' + (t.draw.length ? ' + ' + t.draw.length + ' lot' + (t.draw.length > 1 ? 's' : '') + ' tiré' + (t.draw.length > 1 ? 's' : '') + ' au sort' : '') }); },
   register(S, tid) { const l = LEAGUE_CFG.find((x) => x.tours.some((t) => t.id === tid)); if (!l || this.status(S, l.id) !== 'member') { return { ok: false, why: 'Inscription réservée aux membres de la league.' }; }
     if (S.reg[tid]) { return { ok: false, why: 'Déjà inscrit.' }; } const t = this.tour(S, l, l.tours.find((x) => x.id === tid));
     if (!t.regOpen) { return { ok: false, why: 'Inscriptions closes depuis le ' + this.dayTxt(t.start, -1) + ' à 23:59.' }; }
     if (t.free > 0) { S.reg[tid] = { st: 'in', d: this.today() }; this.save(S); return { ok: true, st: 'in' }; }
     S.reg[tid] = { st: 'wait', d: this.today(), pos: t.waitN + 1 }; this.save(S); return { ok: true, st: 'wait', pos: t.waitN + 1 }; },
   unregister(S, tid) { if (!S.reg[tid]) { return { ok: false, why: 'Pas d’inscription à annuler.' }; } const l = LEAGUE_CFG.find((x) => x.tours.some((t) => t.id === tid)); const t = l.tours.find((x) => x.id === tid);
-    if (!this.regOpen(t)) { return { ok: false, why: 'Le tour 1 a commencé : la désinscription n’est plus possible.' }; } delete S.reg[tid]; this.save(S); return { ok: true }; },
+    if (!this.regOpen(t, S)) { return { ok: false, why: 'Le tour 1 a commencé : la désinscription n’est plus possible.' }; } delete S.reg[tid]; this.save(S); return { ok: true }; },
+  /* ---------- V66 : tournoi de league joué (spécification v4, § 4.8, 4.9 et 5) ----------
+     Données : S.t[tid] = { phase, cards, abd, cut, res, log } (phase 0 = avant le tour 1, 1 à N = tour en cours, N + 1 = terminé).
+     Champ = membres simulés inscrits (graine fixe) ; le joueur joue s'il est inscrit (pas en liste d'attente). Horloge de test : advance(). */
+  findTour(tid) { for (const l of LEAGUE_CFG) { const t = l.tours.find((x) => x.id === tid); if (t) { return { l, t }; } } return null; },
+  tst(S, tid) { S.t = S.t || {}; if (!S.t[tid]) { S.t[tid] = { phase: 0, cards: {}, abd: 0, cut: null, res: null, log: [] }; } return S.t[tid]; },
+  phaseOf(S, t) { return S && S.t && S.t[t.id] ? S.t[t.id].phase : 0; },
+  cutAfter(t) { return t.cut && t.rounds >= 2 ? (t.rounds === 2 ? 1 : 2) : 0; },
+  heroIn(S, t) { const r = S.reg[t.id]; return !!(r && r.st === 'in'); },
+  parOf(l) { return COURSE_DATA[l.course].pars.reduce((a, b) => a + b, 0); },
+  _fields: {},
+  // membres inscrits simulés : cartes de chaque tour (meilleure de 1 à 4 cartes), quelques abandons
+  fieldOf(l, t) {
+    const k = t.id; if (this._fields[k]) { return this._fields[k]; }
+    const rnd = tourRng(l.seed * 7 + t.rounds); const q = (u) => { const x = u * 20; const i = Math.min(19, Math.floor(x)); return TOUR_Q[i] + (TOUR_Q[i + 1] - TOUR_Q[i]) * (x - i); };
+    const out = this.members(l).slice(0, t.reg).map((m, n) => {
+      const skill = (rnd() + rnd() + rnd() - 1.5) * 3; let abd = 0; for (let r = 1; r <= t.rounds && !abd; r++) { if (rnd() < 0.02) { abd = r; } }
+      const rounds = [];
+      for (let r = 0; r < t.rounds; r++) {
+        const u0 = rnd(); const kk = u0 < 0.6 ? 1 : (u0 < 0.9 ? 2 : 3); let best = null;
+        for (let c = 0; c < kk; c++) { const u = rnd(); const brut = Math.max(-18, Math.round(q(u) + skill)); const nP = 4 + Math.floor(rnd() * 3); const pos = Math.floor(Math.max(0, Math.min(0.999, u + (rnd() - 0.5) * 0.5)) * nP); const bonus = [-4, -2, -1, 2, 2, 2][pos];
+          const card = { net: brut + bonus, brut, bonus, b9: Math.max(27, 37 + Math.round(brut * 0.5 + (rnd() - 0.5) * 4)), dep: 420 + rnd() * 990 + n / 1000 }; if (!best || card.net < best.net) { best = card; } }
+        rounds.push(abd && r + 1 >= abd ? null : best);
+      }
+      return { id: 'm' + n, name: m.name, golf: m.golf, abd, rounds };
+    });
+    this._fields[k] = out; return out;
+  },
+  bestCard(S, t, r) { const T = this.tst(S, t.id); const cs = (T.cards[r] || []).filter((c) => c.done); let b = null; cs.forEach((c) => { if (!b || c.net < b.net) { b = c; } }); return b; },
+  players(S, l, t) { const T = this.tst(S, t.id); const f = this.fieldOf(l, t); if (!this.heroIn(S, t)) { return f; }
+    const rounds = []; for (let r = 1; r <= t.rounds; r++) { rounds.push(T.abd && r >= T.abd ? null : this.bestCard(S, t, r)); }
+    return [{ id: 'me', name: TOUR.heroName(), golf: GOLF_NAMES[profileGet().golf], me: true, abd: T.abd, rounds }].concat(f); },
+  qualified(S, t, id) { const T = this.tst(S, t.id); return !T.cut || T.cut.ids.indexOf(id) >= 0; },
+  canPlay(S, tid) { const ft = this.findTour(tid); if (!ft) { return { ok: false, why: 'Tournoi inconnu.' }; } const { l, t } = ft; const T = this.tst(S, tid); const p = T.phase;
+    if (this.status(S, l.id) !== 'member') { return { ok: false, why: 'Réservé aux membres de la ' + l.name + '.' }; }
+    if (!this.heroIn(S, t)) { return { ok: false, why: S.reg[t.id] ? 'Vous êtes sur la liste d’attente : seuls les inscrits jouent le tournoi.' : 'Vous n’êtes pas inscrit à ce tournoi.' }; }
+    if (p === 0) { return { ok: false, why: 'Le tour 1 commence le ' + this.dayTxt(t.start) + '.' }; }
+    if (p > t.rounds) { return { ok: false, why: 'Le tournoi est terminé : résultats publiés.' }; }
+    if (T.abd) { return { ok: false, why: 'Abandon (ABD) au tour ' + T.abd + ' : vous ne pouvez plus jouer les tours suivants.' }; }
+    if (this.cutAfter(t) && p > this.cutAfter(t) && !this.qualified(S, t, 'me')) { return { ok: false, why: 'Vous n’avez pas passé le cut : le tournoi s’arrête pour vous après le tour ' + this.cutAfter(t) + '.' }; }
+    return { ok: true, why: '', round: p }; },
+  startCard(S, tid, nP) { const c = this.canPlay(S, tid); if (!c.ok) { return null; } const T = this.tst(S, tid); const r = T.phase; T.cards[r] = (T.cards[r] || []).filter((x) => x.done); const card = { r, n: T.cards[r].length + 1, nP: Math.max(4, Math.min(6, nP || 6)), done: false }; T.cards[r].push(card); this.save(S); return card; },
+  dropCard(S, tid) { const T = this.tst(S, tid); const r = T.phase; T.cards[r] = (T.cards[r] || []).filter((c) => c.done); this.save(S); return S; },
+  depositCard(S, tid, o) { const ft = this.findTour(tid); if (!ft) { return null; } const { l, t } = ft; const T = this.tst(S, tid); const r = T.phase; const cs = T.cards[r] || [];
+    let card = cs.filter((c) => !c.done).pop(); if (!card) { if (!this.canPlay(S, tid).ok) { return null; } card = { r, n: cs.length + 1, nP: o.nP || 6 }; cs.push(card); T.cards[r] = cs; }
+    const st = o.strokes.slice(0, 18); const par = this.parOf(l); const sum = st.reduce((a, b) => a + b, 0); const now = new Date(); const dep = typeof o.dep === 'number' ? o.dep : now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    Object.assign(card, { done: true, strokes: st, brut: sum - par, bonus: o.bonus, net: sum - par + o.bonus, b9: st.slice(9).reduce((a, b) => a + b, 0), dep, chips: o.chips || 0 });
+    card.kept = this.bestCard(S, t, r) === card; this.save(S); return card; },
+  computeCut(S, l, t) { const a = this.cutAfter(t); const el = this.players(S, l, t).filter((p) => TOUR.playedAll(p, a)); const ord = TOUR.order(el, a); const q = ord.slice(0, t.cut); const last = q[q.length - 1]; const next = ord[q.length];
+    return { ids: q.map((p) => p.id), n: q.length, after: a, line: last ? TOUR.sumR(last, 1, a, 'net') : null, tieBroken: !!(last && next && TOUR.sumR(last, 1, a, 'net') === TOUR.sumR(next, 1, a, 'net')) }; },
+  lotFor(t, pos) { if (pos > t.rewarded) { return ''; } const x = t.lots.find((y) => pos >= y[0] && pos <= y[1]); return x ? x[2] : ''; },
+  // résultats : places strictement départagées (un lot ne se partage pas) ; tirage au sort parmi ceux qui ont joué tous les tours sans lot au classement
+  computeResults(S, l, t) { const fin = this.players(S, l, t).filter((p) => this.qualified(S, t, p.id) && TOUR.playedAll(p, t.rounds)); const ord = TOUR.order(fin, t.rounds);
+    const lots = ord.slice(0, t.rewarded).map((p, i) => ({ pos: i + 1, id: p.id, name: p.name, golf: p.golf, lot: this.lotFor(t, i + 1), net: TOUR.sumR(p, 1, t.rounds, 'net') }));
+    const pool = ord.slice(t.rewarded); const rnd = tourRng(l.seed + 4242); const draws = []; const left = pool.slice();
+    t.draw.forEach((lot) => { if (!left.length) { return; } const i = Math.floor(rnd() * left.length); const p = left.splice(i, 1)[0]; draws.push({ id: p.id, name: p.name, golf: p.golf, lot }); });
+    const hp = ord.findIndex((p) => p.me); const hd = draws.find((d) => d.id === 'me');
+    return { finishers: ord.length, winner: ord[0] ? ord[0].name : '', winnerNet: ord[0] ? TOUR.sumR(ord[0], 1, t.rounds, 'net') : 0, lots, draws, drawPool: pool.length, drawAt: new Date().toISOString(),
+      heroPos: hp >= 0 ? hp + 1 : 0, heroLot: hp >= 0 ? this.lotFor(t, hp + 1) : '', heroDraw: hd ? hd.lot : '' }; },
+  // horloge de test : avant le tour 1 → tour 1 → … → résultats (le cut est publié à la fin du tour 1 ou 2)
+  advance(S, tid) { const ft = this.findTour(tid); const { l, t } = ft; const T = this.tst(S, tid); const p = T.phase; const msg = [];
+    if (p > t.rounds) { return { S, msg: ['Le tournoi est terminé. Utilisez « Recommencer le tournoi ».'] }; }
+    if (p === 0) { T.phase = 1; msg.push('Tour 1 ouvert : ' + this.dayTxt(t.start) + '. Inscriptions et désinscriptions closes.' + (this.heroIn(S, t) ? ' Jouez votre carte du tour 1.' : '')); T.log.push(msg[0]); this.save(S); return { S, msg }; }
+    T.cards[p] = (T.cards[p] || []).filter((c) => c.done); const a = this.cutAfter(t);
+    const inPlay = this.heroIn(S, t) && !T.abd && (!a || p <= a || this.qualified(S, t, 'me'));
+    if (inPlay && !this.bestCard(S, t, p)) { T.abd = p; msg.push('Aucune carte déposée au tour ' + p + ' : abandon (ABD), plus de tour suivant, aucun lot.'); }
+    if (a && p === a) { T.cut = this.computeCut(S, l, t); const me = this.heroIn(S, t) && !T.abd; msg.push('Cut publié : les ' + T.cut.n + ' premiers à ' + TOUR.signed(T.cut.line) + ' jouent la suite' + (T.cut.tieBroken ? ' (égalité sur la ligne départagée)' : '') + '.' + (me ? (this.qualified(S, t, 'me') ? ' Vous êtes qualifié(e) !' : ' Vous n’avez pas passé le cut.') : '')); }
+    if (p === t.rounds) { T.res = this.computeResults(S, l, t); const R = T.res;
+      msg.push('Résultats publiés : vainqueur ' + R.winner + ' (' + TOUR.signed(R.winnerNet) + ').' + (R.heroPos ? ' Vous terminez ' + R.heroPos + (R.heroPos === 1 ? 'er' : 'e') + (R.heroLot ? ' et gagnez : ' + R.heroLot + '.' : '.') : '') + (R.draws.length ? ' Tirage au sort : ' + R.draws.map((d) => d.name + ' (' + d.lot + ')').join(', ') + '.' : '') + (R.heroDraw ? ' Vous êtes tiré(e) au sort : ' + R.heroDraw + ' !' : '')); }
+    T.phase = p + 1; if (!msg.length) { msg.push('Tour ' + T.phase + ' ouvert : ' + this.dayTxt(t.start, T.phase - 1) + '.'); } T.log = T.log.concat(msg); this.save(S); return { S, msg }; },
+  resetTour(S, tid) { if (S.t) { delete S.t[tid]; } this.save(S); return S; },
+  nextLabel(S, t) { const p = this.phaseOf(S, t); if (p === 0) { return 'Passer au tour 1 (' + this.dayTxt(t.start) + ')'; } if (p > t.rounds) { return ''; } if (p === t.rounds) { return 'Clore le tournoi et publier les résultats'; } return (this.cutAfter(t) === p ? 'Publier le cut et passer au tour ' : 'Passer au tour ') + (p + 1) + ' (' + this.dayTxt(t.start, p) + ')'; },
+  phaseTxt(S, t) { const p = this.phaseOf(S, t); if (p === 0) { return 'Avant le tournoi · inscriptions ouvertes'; } if (p > t.rounds) { return 'Tournoi terminé · résultats publiés'; } return 'Tour ' + p + ' en cours · ' + this.dayTxt(t.start, p - 1); },
+  // classement d'un tour : net (officiel) ou brut ; ligne de cut ; abandons en bas ; pas de colonne points
+  standings(S, tid, o) { o = o || {}; const { l, t } = this.findTour(tid); const T = this.tst(S, tid); const P = Math.max(1, Math.min(T.phase, t.rounds)); const view = Math.max(1, Math.min(o.round || P, P)); const mode = o.mode === 'brut' ? 'brut' : 'net';
+    const all = this.players(S, l, t); const a = this.cutAfter(t); const cutOn = !!T.cut && view > a;
+    const isAbd = (p) => !!p.abd && p.abd <= view && p.abd < T.phase;
+    const tot = (p, n) => { let s = 0; let k = 0; for (let r = 1; r <= n; r++) { if (p.rounds[r - 1]) { s += p.rounds[r - 1][mode]; k++; } } return { s, k }; };
+    const key = (p, n) => { const x = tot(p, n); const L = p.rounds[Math.min(n, x.k) - 1] || { b9: 99, dep: 9999, net: 0, brut: 0 }; return [x.s, L[mode], L.b9, L.dep]; };
+    const live = all.filter((p) => !isAbd(p)); const inQ = cutOn ? live.filter((p) => this.qualified(S, t, p.id)) : live; const outQ = cutOn ? live.filter((p) => !this.qualified(S, t, p.id)) : [];
+    const rows = []; const fin = !!T.res && view === t.rounds;
+    const mk = (p, pos, tie, sect) => { const cells = []; for (let r = 1; r <= t.rounds; r++) { const x = p.rounds[r - 1]; let c = ''; if (r > view) { c = ''; } else if (sect === 'cut' && r > a) { c = 'CUT'; } else if (p.abd && r >= p.abd && p.abd < T.phase) { c = 'ABD'; } else if (x) { c = TOUR.signed(x[mode]); } else { c = r === T.phase ? '—' : ''; } cells.push({ c }); }
+      const n = sect === 'cut' ? a : view; const x = tot(p, n); const lot = fin && sect === 'in' && pos ? this.lotFor(t, pos) : '';
+      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: x.k ? TOUR.signed(x.s) : '—', sect, lot, cls: (p.me ? 'mine ' : '') + sect }; };
+    const place = (list, n, sect, start) => { const has = list.filter((p) => tot(p, n).k > 0); const none = list.filter((p) => tot(p, n).k === 0);
+      const ord = has.slice().sort((x, y) => TOUR.cmp(key(x, n), key(y, n)) || (x.id < y.id ? -1 : 1)); let k = (start || 0) + 1;
+      ord.forEach((p, i) => { const tie = !fin && ord.some((q, j) => j !== i && tot(q, n).s === tot(p, n).s); const first = ord.findIndex((q) => tot(q, n).s === tot(p, n).s); rows.push(mk(p, fin ? k + i : (start || 0) + first + 1, tie, sect)); });
+      none.forEach((p) => { rows.push(mk(p, 0, false, sect)); }); };
+    place(inQ, view, 'in'); const nIn = rows.length; place(outQ, a, 'cut', nIn); all.filter(isAbd).forEach((p) => { rows.push(mk(p, 0, false, 'abd')); });
+    const meIdx = rows.findIndex((r) => r.me);
+    return { rows, view, mode, rounds: t.rounds, cutOn, nIn, cutLine: T.cut ? TOUR.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, me: meIdx >= 0 ? rows[meIdx] : null, total: all.length, fin }; },
   heroGolf() { return GOLF_NAMES[profileGet().golf]; },
   norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); },
   // leagues actives : un tournoi en cours ou à venir ; la league de « Mon golf » en premier, puis par date du prochain tournoi
@@ -1173,7 +1289,7 @@ function settleAbandoned() {
     if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(GAME_KEY)) { return ''; }
     const a = JSON.parse(localStorage.getItem(ABD_KEY) || 'null'); localStorage.removeItem(ABD_KEY); if (!a) { return ''; }
     const chips = Math.max(0, Math.round(a.chips || 0)); const w = WALLET.get(); w.pts += chips; WALLET.set(w);
-    const T = TOUR.load(); TOUR.dropCard(T);
+    if (a.lg) { const S = LEAGUE.load(); LEAGUE.dropCard(S, a.lg); } else { const T = TOUR.load(); TOUR.dropCard(T); }
     return 'Carte de tournoi abandonnée (page fermée en cours de partie) : elle ne compte pas et la mise de 10 000 pts est perdue ; vos ' + chips.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' pts de jetons sont revenus sur votre solde.';
   } catch (x) { return ''; }
 }
