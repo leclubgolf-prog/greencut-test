@@ -140,6 +140,8 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .dtile{border-radius:12px;padding:10px 12px;background:#ffffff08;border:1px solid #c9d4e340;min-width:0}
 .gm-i.gm-lg{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);border-color:#dfe6f0;color:#0a1736}.gm-i.gm-lg small{color:#0a1736cc}
 .lt table .sc2{border-left:2px solid #c9d4e366}
+/* V63 : boutons des cartes de league alignés en bas */
+.lcard>.btn{margin-top:auto}.lcard .lnext{margin-bottom:4px}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -302,6 +304,8 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .dtile{border-radius:12px;padding:10px 12px;background:#ffffff08;border:1px solid #c9d4e340;min-width:0}
 .gm-i.gm-lg{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);border-color:#dfe6f0;color:#0a1736}.gm-i.gm-lg small{color:#0a1736cc}
 .lt table .sc2{border-left:2px solid #c9d4e366}
+/* V63 : boutons des cartes de league alignés en bas */
+.lcard>.btn{margin-top:auto}.lcard .lnext{margin-bottom:4px}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -331,7 +335,7 @@ a.me:hover{background:#ffd16614}
 .logo{min-height:44px;align-items:center}
 </style>
 <style id="gc-desk">html,body{margin:0;background:#0b0618}body{overflow-x:hidden}#gc-stage{position:relative;margin:0 auto;overflow:hidden}#app{position:absolute;left:0;top:0;transform-origin:0 0}</style>
-<script src="./support.js?v=V62"></script><script src="./engine.js?v=V62"></script>
+<script src="./support.js?v=V65"></script><script src="./engine.js?v=V65"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="gc-stage"><div id="app"></div></div>
 <script id="tv" type="text/plain">
@@ -462,8 +466,9 @@ a.me:hover{background:#ffd16614}
 <p class="p sm-t">{{t.closeTxt}} · {{t.rewardTxt}}.</p>
 <sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
 <sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
-<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></div></sc-if>
-<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></div></sc-if>
+<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
+<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
+<sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
 </section>
 <section class="grid2">
 <div class="panel">
@@ -663,8 +668,9 @@ a.me:hover{background:#ffd16614}
 <p class="p sm-t">{{t.closeTxt}} · {{t.rewardTxt}}.</p>
 <sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
 <sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
-<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></div></sc-if>
-<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></div></sc-if>
+<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
+<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
+<sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
 </section>
 <section class="grid2">
 <div class="panel">
@@ -809,14 +815,14 @@ return {
   pendingSince: m && st === 'pending' ? 'Demande en attente depuis le ' + L.short(m.d) : '',
   cancelJoin: () => { L.cancel(L.load(), l.id); reload({ msg: ['Demande annulée.'] }); },
   testValidate: () => { L.golfValidate(L.load(), l.id); reload({ msg: ['TEST : le ' + l.golf + ' a validé votre demande. Message envoyé au joueur : « Bonne nouvelle : le ' + l.golf + ' a validé votre demande. Connectez-vous à Greencut pour intégrer la ' + l.name + ' et découvrir ses tournois. »'] }); },
-  testRefuse: () => { L.golfRefuse(L.load(), l.id, 'Merci de passer à l’accueil du golf avec votre carte LeClub Golf.'); const S2 = L.read(L.load(), l.id); this.setState({ S: S2, msg: ['TEST : le ' + l.golf + ' a refusé votre demande (avec un message).'] }); },
+  testRefuse: () => { L.golfRefuse(L.load(), l.id, 'Ce tournoi est réservé aux membres carte Gold du golf.'); const S2 = L.read(L.load(), l.id); this.setState({ S: S2, msg: ['TEST : le ' + l.golf + ' a refusé votre demande (avec un message).'] }); },
   enterLeague: () => { const S2 = L.enter(L.load(), l.id); this.setState({ S: S2, tab: 'tours', msg: [] }); this.route(l.id, 'tours'); },
   tabs, tabTours: s.tab === 'tours', tabBoard: s.tab === 'board', tabRules: s.tab === 'rules', tabPurse: s.tab === 'purse', tabCards: s.tab === 'cards',
   goRules: goTab('rules'), goPurse: goTab('purse'),
-  canReg: isMember && !tt.inn && !tt.wait && !tt.full, canWait: isMember && !tt.inn && !tt.wait && tt.full, isIn: !!tt.inn, isWait: !!tt.wait,
+  canReg: isMember && tt.regOpen && !tt.inn && !tt.wait && !tt.full, canWait: isMember && tt.regOpen && !tt.inn && !tt.wait && tt.full, regClosed: isMember && !tt.regOpen && !tt.inn && !tt.wait, canUnreg: !!tt.regOpen, isIn: !!tt.inn, isWait: !!tt.wait,
   waitInfo: tt.waitN + ' joueur' + (tt.waitN > 1 ? 's' : '') + ' déjà en attente · une place libérée vous est proposée par message', waitPosTxt: 'Liste d’attente : n° ' + tt.waitPos,
   register: () => { const r = L.register(L.load(), tt.id); if (!r.ok) { say(r.why); return; } reload({ msg: [r.st === 'in' ? 'Inscription confirmée à la ' + tt.name + '.' : 'Vous êtes n° ' + r.pos + ' sur la liste d’attente.'] }); },
-  unregister: () => { L.unregister(L.load(), tt.id); reload({ msg: [tt.wait ? 'Vous avez quitté la liste d’attente.' : 'Désinscription enregistrée : votre place est libérée.'] }); },
+  unregister: () => { const r = L.unregister(L.load(), tt.id); if (!r.ok) { say(r.why); return; } reload({ msg: [tt.wait ? 'Vous avez quitté la liste d’attente.' : 'Désinscription enregistrée : votre place est libérée.'] }); },
   regTitle: 'Inscrits (' + tt.n + ' / ' + (tt.places || 0) + ')', regList: reg,
   rules, hasExtra: !!tt.rules, scRows, scOutPar: String(sumP(0, 9, 'par')), scInPar: String(sumP(9, 18, 'par')), scOutM: info && info.holes[0].m !== null ? f(sumP(0, 9, 'm')) : '', scInM: info && info.holes[0].m !== null ? f(sumP(9, 18, 'm')) : '',
   scTitle: info ? info.name + ' · Par ' + info.par + ' · ' + f(info.len) + ' m (' + info.tee + ')' : '',
@@ -833,4 +839,4 @@ return {
 GreencutEngine.install(Component);
 
 GCMount({v:document.getElementById('tv').textContent,h:document.getElementById('th').textContent}, Component, document.getElementById('app'));
-</script><script>(function(){var MODE='width',TABLE=false;var last='';function fit(){var app=document.getElementById('app');var st=document.getElementById('gc-stage');var el=app&&app.firstElementChild;if(!el||!st)return;var w=el.offsetWidth||1440,h=el.offsetHeight||900;var contain=MODE==='contain'&&(!TABLE||!!el.querySelector('.dhdr'));var s=innerWidth/w;if(contain)s=Math.min(s,innerHeight/h);s=Math.max(.5,Math.min(s,1.6));var k=[w,h,s,innerWidth,innerHeight].join('|');if(k===last)return;last=k;app.style.width=w+'px';app.style.transform='scale('+s+')';st.style.width=Math.floor(w*s)+'px';st.style.height=Math.ceil(h*s)+'px';st.style.marginTop=(contain&&h*s<innerHeight)?Math.floor((innerHeight-h*s)/2)+'px':'0';}window.GCFit=fit;addEventListener('resize',function(){last='';fit()});setInterval(fit,200);fit();})();</script><style id="gc-switch-css">#gc-switch{position:fixed;left:10px;bottom:10px;z-index:99999;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:#0e0626ee;border:1px solid #ffffff55;color:#f3eefc;font:700 12px 'Titillium Web',system-ui,sans-serif;text-decoration:none;opacity:1;transition:opacity .3s,transform .3s}#gc-switch.off{opacity:0;transform:translateY(12px);pointer-events:none}</style><script>(function(){function go(){var u=window.GCUI;if(!u||!u.other)return;var stay=!u.desk&&(u.wide||u.big||innerWidth>=1024);if(!u.desk&&!stay)return;var a=document.createElement('a');a.id='gc-switch';a.href=u.other+'.html'+location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');a.textContent=u.desk?'Version mobile':'Version ordinateur';a.title=u.desk?'Afficher la version mobile du jeu':'Afficher la version ordinateur du jeu';a.addEventListener('click',function(){try{localStorage.setItem('greencut.ui',u.desk?'mob':'desk')}catch(e){}});document.body.appendChild(a);if(stay)return;var intro=true;setTimeout(function(){intro=false;a.classList.add('off')},5000);addEventListener('mousemove',function(e){if(intro)return;var near=e.clientX<240&&e.clientY>innerHeight-100;a.classList.toggle('off',!near)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></body></html>
+</script><script>(function(){var MODE='width',TABLE=false;var last='';function fit(){var app=document.getElementById('app');var st=document.getElementById('gc-stage');var el=app&&app.firstElementChild;if(!el||!st)return;var w=el.offsetWidth||1440,h=el.offsetHeight||900;var contain=MODE==='contain'&&(!TABLE||!!el.querySelector('.dhdr'));var s=innerWidth/w;if(contain)s=Math.min(s,innerHeight/h);s=Math.max(.5,Math.min(s,1.6));var k=[w,h,s,innerWidth,innerHeight].join('|');if(k===last)return;last=k;app.style.width=w+'px';app.style.transform='scale('+s+')';st.style.width=Math.floor(w*s)+'px';st.style.height=Math.ceil(h*s)+'px';st.style.marginTop=(contain&&h*s<innerHeight)?Math.floor((innerHeight-h*s)/2)+'px':'0';}window.GCFit=fit;addEventListener('resize',function(){last='';fit()});setInterval(fit,200);fit();})();</script><style id="gc-switch-css">#gc-switch{position:fixed;left:10px;bottom:10px;z-index:99999;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:#0e0626ee;border:1px solid #ffffff55;color:#f3eefc;font:700 12px 'Titillium Web',system-ui,sans-serif;text-decoration:none;opacity:1;transition:opacity .3s,transform .3s}#gc-switch.off{opacity:0;transform:translateY(12px);pointer-events:none}</style><script>(function(){function go(){var u=window.GCUI;if(!u||!u.other)return;var stay=!u.desk&&(u.wide||u.big||innerWidth>=1024);if(!u.desk&&!stay)return;var a=document.createElement('a');a.id='gc-switch';a.href=u.other+'.html'+location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');a.textContent=u.desk?'Version mobile':'Version ordinateur';a.title=u.desk?'Afficher la version mobile du jeu':'Afficher la version ordinateur du jeu';a.addEventListener('click',function(){try{localStorage.setItem('greencut.ui',u.desk?'mob':'desk')}catch(e){}});document.body.appendChild(a);if(stay)return;var intro=true;setTimeout(function(){intro=false;a.classList.add('off')},5000);addEventListener('mousemove',function(e){if(intro)return;var r=a.getBoundingClientRect();var near=e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6;if(near&&a.classList.contains('off')&&document.elementsFromPoint){var u=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x!==a&&!a.contains(x)})[0];if(u&&u.closest&&u.closest('a,button,input,select,[onclick]'))near=false}a.classList.toggle('off',!near)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></body></html>

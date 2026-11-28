@@ -235,7 +235,7 @@ quit: false, askQuit: false, tuto: false, moreOpt: false, aidDetail: false, stac
 s.tour = false; s.tourDone = false; s.fresh = false;
 if (!keep && typeof document !== 'undefined') { const sv = this.gameLoad(); if (sv) { NP = Math.max(MIN_P, Math.min(MAX_P, sv.stacks.length)); return sv; } }
 if (!keep && typeof document !== 'undefined') { const tk = this.tourStart(); if (tk) { Object.assign(s, tk); } else if (WALLET.saved()) { const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } }
-if (!keep && typeof window !== 'undefined' && window.location) { const g = /[?&]go=(profil|card|board)\b/.exec(window.location.search || ''); if (g) { s.screen = g[1]; } }
+if (!keep && typeof window !== 'undefined' && window.location) { const g = /[?&]go=(profil|card|board)\b/.exec(window.location.search || ''); if (g) { s.screen = g[1]; if (!s.gate && !s.tour) { const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } } } // V63 : profil, carte ou classement ouverts depuis le menu sans partie en cours : aucune main lancée en arrière-plan (sinon tout lien demandait « Quitter la table ? »)
 if (keep) { Object.assign(s, keep); }
 this._crs = s.course; try { Object.assign(s, this.deal(s.stacks, 1, s.strokes, Z(0)), { raiseTo: 200 }); } finally { this._crs = null; }
 if (typeof window !== 'undefined' && window.GreencutMP && window.location && /[?&]mp=/.test(window.location.search || '') && !this._mpTried) { this._mpTried = true; setTimeout(() => { window.GreencutMP.autoAttach(this); }, 0); }
@@ -714,8 +714,15 @@ if (myTurn && typeof v.turnTxt === 'string') { const base = v.turnTxt.split(' ·
 // fenêtre de mise / fin de partie (V58) : on peut la fermer (✕) ; un bouton la rouvre
 v.gateClose = () => this.setState({ gateHide: true });
 v.gateReopen = () => this.setState({ gateHide: false });
-v.gateReopenLbl = s.tour ? 'Jouer une carte ▶' : 'Nouvelle partie ▶';
+v.gateReopenLbl = s.tour ? 'Jouer une carte ▶\uFE0E' : 'Nouvelle partie ▶\uFE0E'; // V65 : triangle suivi du sélecteur texte U+FE0E (sinon emoji sur iPhone)
 v.gateHidden = !!(s.gateHide && (v.gate || v.gateOver || v.gateHidden));
+// V65 (BUG-14) : fenêtre de mise fermée (✕) : aucune action de jeu tant que la mise de départ n'est pas confirmée
+// (avant : « Suivre » jouait la main sans que les 10 000 pts soient prélevés). Un bouton de mise rouvre la fenêtre.
+if (s.gate && !this._mpOn && !this._mpSend) { const reopen = () => this.setState({ gateHide: false });
+  ['doFold', 'doCall', 'doRaise', 'doAllin', 'raiseGo', 'allinGo', 'applyGo', 'applyAlt', 'applyAdv', 'openRaise', 'foldRestAct', 'mFoldRest'].forEach((k) => { if (typeof v[k] === 'function') { v[k] = reopen; } });
+  if (typeof v.actCls === 'string') { v.actCls = 'off'; } if (typeof v.raiseCls === 'string') { v.raiseCls = 'off'; }
+  if (typeof v.turnTxt === 'string' && v.turnTxt) { v.turnTxt = 'Partie pas encore commencée : confirmez d’abord la mise de départ'; v.turnCls = ''; }
+  if (v.showAdvice !== undefined) { v.showAdvice = false; } }
 if (s.gateHide) { if (v.gate !== undefined) { v.gate = false; } if (v.gateOver !== undefined) { v.gateOver = false; } }
 // desktop (V57) : pas de ligne de conseil courte -> l'avertissement unique s'ajoute au message de la table
 if (s.tour && live && s.idle >= 2 && v.advLine === undefined && typeof v.tableMsg === 'string' && v.tableMsg.indexOf('Encore un tour sans jouer') < 0) { v.tableMsg = (v.tableMsg ? v.tableMsg + ' ' : '') + 'Encore un tour sans jouer et la carte sera abandonnée (jetons rendus).'; }
@@ -1105,12 +1112,14 @@ const LEAGUE = {
   day(iso, plus) { const p = iso.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + (plus || 0))); return { w: FR_JOURS[d.getUTCDay()], d: d.getUTCDate(), m: FR_MOIS[d.getUTCMonth()], y: d.getUTCFullYear(), iso: d.toISOString().slice(0, 10) }; },
   dayTxt(iso, plus) { const x = this.day(iso, plus); return x.w + ' ' + (x.d === 1 ? '1er' : x.d) + ' ' + x.m; },
   short(isoDate) { const p = isoDate.split('-'); return p[2] + '/' + p[1]; },
-  today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
+  today() { if (this._today) { return this._today; } const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
   plusDays(iso, n) { return this.day(iso, n).iso; },
   datesTxt(t) { const a = this.day(t.start); if (t.rounds === 1) { return this.dayTxt(t.start) + ' ' + a.y; } const b = this.day(t.start, t.rounds - 1); return 'du ' + a.w + ' ' + a.d + (a.m === b.m ? '' : ' ' + a.m) + ' au ' + b.w + ' ' + b.d + ' ' + b.m + ' ' + b.y; },
   roundsTxt(t) { return t.rounds === 1 ? '1 tour' : t.rounds + ' tours sur ' + t.rounds + ' jours'; },
   cutTxt(t) { if (!t.cut || t.rounds < 2) { return 'Sans cut : tous les inscrits jouent tous les tours.'; } const after = t.rounds === 2 ? 1 : 2; return 'Cut : les ' + t.cut + ' premiers après le tour ' + after + ' jouent ' + (t.rounds - after === 1 ? 'le tour ' + t.rounds : 'les tours ' + (after + 1) + (t.rounds - after === 2 ? ' et ' : ' à ') + t.rounds) + '.'; },
   closeTxt(t) { return 'Inscriptions jusqu’au ' + this.dayTxt(t.start, -1) + ' à 23:59'; },
+  // V63 (retour de Cédric) : inscription, liste d'attente et désinscription closes la veille du tour 1 à 23:59 ; une fois le tour 1 commencé, plus de désinscription
+  regOpen(t) { return this.today() <= this.plusDays(t.start, -1); },
   // membres simulés (graine fixe par league)
   members(l) { const rnd = tourRng(l.seed); const P = ['Alex', 'Camille', 'Jules', 'Léa', 'Hugo', 'Chloé', 'Louis', 'Inès', 'Paul', 'Zoé', 'Nathan', 'Emma', 'Tom', 'Manon', 'Lucas', 'Sarah', 'Théo', 'Julie', 'Marc', 'Anne', 'Pierre', 'Claire', 'Yann', 'Elsa'];
     const N = ['Fairway', 'Birdie', 'Eagle', 'Wedge', 'Putt', 'Chip', 'Links', 'Green', 'Drive', 'Par', 'Iron', 'Tee']; const seen = {}; const out = [];
@@ -1141,12 +1150,14 @@ const LEAGUE = {
   tour(S, l, t) { const r = S.reg[t.id]; const inn = !!(r && r.st === 'in'); const wait = !!(r && r.st === 'wait'); const n = t.reg + (inn ? 1 : 0); const free = Math.max(0, t.places - n);
     const scarce = free > 0 && (free <= 10 || free <= t.places * 0.2);
     return Object.assign({}, t, { league: l.id, n, free, full: free <= 0, scarce, inn, wait, waitPos: wait ? r.pos : 0, waitN: t.wait + (wait ? 1 : 0), placesTxt: this.placesTxt(free, t.places), dates: this.datesTxt(t), roundsTxt: this.roundsTxt(t), cutTxt: this.cutTxt(t), closeTxt: this.closeTxt(t),
-      days: Array.from({ length: t.rounds }, (_, i) => ({ r: i + 1, txt: this.dayTxt(t.start, i) })), rewardTxt: t.rewarded + ' joueurs récompensés au classement' + (t.draw.length ? ' + ' + t.draw.length + ' lot' + (t.draw.length > 1 ? 's' : '') + ' tiré' + (t.draw.length > 1 ? 's' : '') + ' au sort' : '') }); },
+      days: Array.from({ length: t.rounds }, (_, i) => ({ r: i + 1, txt: this.dayTxt(t.start, i) })), regOpen: this.regOpen(t), unregTxt: this.regOpen(t) ? 'Désinscription possible jusqu’au ' + this.dayTxt(t.start, -1) + ' à 23:59 ; ensuite, plus de désinscription.' : 'Le tour 1 a commencé : la désinscription n’est plus possible.', rewardTxt: t.rewarded + ' joueurs récompensés au classement' + (t.draw.length ? ' + ' + t.draw.length + ' lot' + (t.draw.length > 1 ? 's' : '') + ' tiré' + (t.draw.length > 1 ? 's' : '') + ' au sort' : '') }); },
   register(S, tid) { const l = LEAGUE_CFG.find((x) => x.tours.some((t) => t.id === tid)); if (!l || this.status(S, l.id) !== 'member') { return { ok: false, why: 'Inscription réservée aux membres de la league.' }; }
     if (S.reg[tid]) { return { ok: false, why: 'Déjà inscrit.' }; } const t = this.tour(S, l, l.tours.find((x) => x.id === tid));
+    if (!t.regOpen) { return { ok: false, why: 'Inscriptions closes depuis le ' + this.dayTxt(t.start, -1) + ' à 23:59.' }; }
     if (t.free > 0) { S.reg[tid] = { st: 'in', d: this.today() }; this.save(S); return { ok: true, st: 'in' }; }
     S.reg[tid] = { st: 'wait', d: this.today(), pos: t.waitN + 1 }; this.save(S); return { ok: true, st: 'wait', pos: t.waitN + 1 }; },
-  unregister(S, tid) { if (!S.reg[tid]) { return false; } delete S.reg[tid]; this.save(S); return true; },
+  unregister(S, tid) { if (!S.reg[tid]) { return { ok: false, why: 'Pas d’inscription à annuler.' }; } const l = LEAGUE_CFG.find((x) => x.tours.some((t) => t.id === tid)); const t = l.tours.find((x) => x.id === tid);
+    if (!this.regOpen(t)) { return { ok: false, why: 'Le tour 1 a commencé : la désinscription n’est plus possible.' }; } delete S.reg[tid]; this.save(S); return { ok: true }; },
   heroGolf() { return GOLF_NAMES[profileGet().golf]; },
   norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); },
   // leagues actives : un tournoi en cours ou à venir ; la league de « Mon golf » en premier, puis par date du prochain tournoi
