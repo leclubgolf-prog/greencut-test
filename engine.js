@@ -55,8 +55,23 @@ majlis: { id: 'majlis', name: 'Emirates Golf Club – Majlis Course', short: 'Ma
 [0.4, [[0.5, -1]], ['fr', 'b'], '', 'Par 4 de 446 yds : approche vers un green surélevé.'],
 [-0.3, [], ['fl', 'r'], '', 'Par 4 court (359 yds, index 18) : le trou le plus facile du parcours.'],
 [0.6, [[0.5, 1]], ['b', 'r'], 'front', 'Par 5 final de 564 yds : de l’eau garde le green, attaquer en deux est risqué.']
-] }
+] },
+// V61 : parcours des leagues de démonstration (League Tour). Distances en mètres (golfs français) ; « yards » calculés pour la table.
+kempferhof: { id: 'kempferhof', name: 'Kempferhof Golf Club', short: 'Kempferhof', place: 'Plobsheim, Bas-Rhin', country: 'France', tee: 'repères blancs', plays: 0, status: 'ok', source: 'golfpass (par, index, longueur totale 5 989 m) ; distances trou par trou de démonstration, à faire confirmer par le golf', leagueOnly: true, unit: 'm', demoDist: true,
+  pars: [4, 5, 4, 5, 3, 4, 3, 5, 3, 4, 5, 4, 4, 3, 5, 4, 3, 4], m: [363, 468, 370, 481, 142, 334, 160, 490, 146, 345, 486, 375, 329, 164, 464, 356, 148, 368],
+  names: Array(18).fill(''), idx: [9, 1, 15, 5, 17, 3, 11, 7, 13, 2, 6, 4, 10, 14, 12, 16, 18, 8],
+  tip: 'Parcours de la League Kempferhof Golf Club : Par 72 (36 / 36), 5 Par 3 et 5 Par 5. Distances trou par trou de démonstration (total réel : 5 989 m).' },
+bethemont: { id: 'bethemont', name: 'UGOLF Béthemont', short: 'Béthemont', place: 'Poissy, Yvelines', country: 'France', tee: 'repères blancs', plays: 0, status: 'ok', source: 'golfpass (par, index, distances des repères blancs converties des yards en mètres)', leagueOnly: true, unit: 'm',
+  pars: [4, 3, 4, 4, 3, 5, 3, 5, 5, 4, 5, 4, 3, 5, 4, 4, 3, 4], m: [351, 173, 371, 353, 145, 496, 144, 462, 438, 329, 470, 313, 145, 481, 351, 393, 155, 347],
+  names: Array(18).fill(''), idx: [7, 13, 1, 3, 15, 9, 17, 11, 5, 14, 8, 6, 12, 16, 2, 10, 18, 4],
+  tip: 'Parcours de la League UGOLF Béthemont, dessiné par Bernhard Langer : Par 72 (36 / 36), 5 Par 3 et 5 Par 5.' },
+gifchevry: { id: 'gifchevry', name: 'UGOLF Gif-Chevry', short: 'Gif-Chevry', place: 'Gif-sur-Yvette, Essonne', country: 'France', tee: 'repères blancs', plays: 0, status: 'ok', source: 'golfpass (par, index, distances des repères blancs converties en mètres) ; index du second passage calculés par Greencut (règle des golfs de 9 trous)', leagueOnly: true, unit: 'm', nine: true,
+  // golf de 9 trous joué deux fois (décision du 28/11/2026) : trous 1 à 9 puis 10 à 18, mêmes par et distances ; index 2n − 1 puis 2n
+  pars: [4, 4, 3, 4, 3, 4, 4, 3, 4, 4, 4, 3, 4, 3, 4, 4, 3, 4], m: [308, 340, 176, 411, 148, 372, 311, 163, 289, 308, 340, 176, 411, 148, 372, 311, 163, 289],
+  names: Array(18).fill(''), idx: [15, 11, 7, 1, 13, 3, 5, 17, 9, 16, 12, 8, 2, 14, 4, 6, 18, 10],
+  tip: 'Golf de 9 trous joué deux fois (Par 33 + 33 = 66) : la carte de score garde ses 18 trous.' }
 };
+Object.keys(COURSE_DATA).forEach((k) => { const c = COURSE_DATA[k]; if (c.m && !c.yards) { c.yards = c.m.map((x) => Math.round(x / 0.9144)); } });
 const COURSE_SOON = [
   { id: 'pebble', name: 'Pebble Beach Golf Links', short: 'Pebble Beach', place: 'Californie', country: 'États-Unis', par: 72 },
   { id: 'rcd', name: 'Royal County Down', short: 'Royal County Down', place: 'Newcastle, Irlande du Nord', country: 'Royaume-Uni', par: 71 },
@@ -160,7 +175,7 @@ hnames() { return this.crs().names; }
 indexes() { return this.crs().idx; }
 courseCatalog() {
 const sum = (a) => a.reduce((x, y) => x + y, 0);
-const ok = Object.keys(COURSE_DATA).filter((k) => !COURSE_DATA[k].tourOnly).map((k) => { const c = COURSE_DATA[k]; const n3 = c.pars.filter((p) => p === 3).length; const n5 = c.pars.filter((p) => p === 5).length; return { id: c.id, name: c.name, short: c.short, place: c.place, country: c.country, par: sum(c.pars), yds: sum(c.yards), tee: c.tee, plays: c.plays, status: 'ok', n3, n4: 18 - n3 - n5, n5, tip: c.tip, source: c.source || '' }; });
+const ok = Object.keys(COURSE_DATA).filter((k) => !COURSE_DATA[k].tourOnly && !COURSE_DATA[k].leagueOnly).map((k) => { const c = COURSE_DATA[k]; const n3 = c.pars.filter((p) => p === 3).length; const n5 = c.pars.filter((p) => p === 5).length; return { id: c.id, name: c.name, short: c.short, place: c.place, country: c.country, par: sum(c.pars), yds: sum(c.yards), tee: c.tee, plays: c.plays, status: 'ok', n3, n4: 18 - n3 - n5, n5, tip: c.tip, source: c.source || '' }; });
 ok.sort((a, b) => b.plays - a.plays);
 const soon = COURSE_SOON.map((c) => Object.assign({ yds: 0, tee: '', plays: 0, status: 'soon', n3: 0, n4: 0, n5: 0, tip: '', source: '' }, c));
 return ok.concat(soon);
@@ -668,7 +683,7 @@ v.mFoldRest = () => this.setState({ sheet: 'fold' });
 v.saveClose = () => { const k = this.state; const d = (k.pseudoDraft || '').trim();
   if (d && d !== k.pseudo) { if (d.length < 2) { this.setState({ pseudoMsg: '2 caractères minimum' }); return; } try { localStorage.setItem('greencut.pseudo', d); } catch (x) { /* stockage */ } this.setState({ pseudo: d, pseudoDraft: d }); }
   profileSave(this.state);
-  const m = typeof window !== 'undefined' && window.location ? /[?&]from=(tour|mode)\b/.exec(window.location.search || '') : null;
+  const m = typeof window !== 'undefined' && window.location ? /[?&]from=(tour|mode|league)\b/.exec(window.location.search || '') : null;
   if (m && !this.isLive(this.state)) { window.location.href = this.tourLink(m[1]); return; }
   const q = this.state; this.setState(q.quit ? { screen: 'table', gate: true, sheet: '' } : { screen: 'table', sheet: '' }); }; v.shFold = s.sheet === 'fold';
 const refund = () => { const k = this.state; if (!k.quit || k.refunded) { return; } const c = Math.max(0, k.stacks ? k.stacks[0] : 0);
@@ -723,18 +738,20 @@ let ps = ''; try { ps = localStorage.getItem('greencut.pseudo') || ''; } catch (
 ps = ps || TOUR.heroName();
 const L = (k) => this.tourLink(k);
 return { menuOpen: !!open, toggleMenu: toggle, closeMenu: () => { if (open) { toggle(); } }, pseudo: ps, initials: initialsOf(ps),
-  profilHref: L('profil'), classicHref2: L('classic'), tourHref2: L('tour'), modeHref2: L('mode'), cardHref: L('card'), boardHref: L('board'), learnHref: L('learn') };
+  profilHref: L('profil'), classicHref2: L('classic'), tourHref2: L('tour'), leagueHref2: L('league'), modeHref2: L('mode'), cardHref: L('card'), boardHref: L('board'), learnHref: L('learn'),
+  leagueNotif: LEAGUE.notifCount(LEAGUE.load()), hasLeagueNotif: LEAGUE.notifCount(LEAGUE.load()) > 0 };
 }
 tourLink(kind) {
-const href = (typeof window !== 'undefined' && window.location && window.location.href) || ''; const dc = /\.dc\.html/.test(href); const desk = /(Prototype|GreencutTour|ModeJeu)\.dc\.html/.test(href); const land = /Paysage/.test(href);
+const href = (typeof window !== 'undefined' && window.location && window.location.href) || ''; const dc = /\.dc\.html/.test(href); const desk = /(Prototype|GreencutTour|ModeJeu|LeagueTour)\.dc\.html/.test(href); const land = /Paysage/.test(href);
 // V56 : sur le site, depuis une page desktop (Prototype.html, GreencutTour.html…), les liens mènent aux pages desktop
-const siteDesk = !dc && /\/(Prototype|GreencutTour|ModeJeu|Parcours|Connexion|Ouverture)\.html/.test(href);
-const SD = { 'TableMobile.html': 'Prototype.html', 'ModeJeuMobile.html': 'ModeJeu.html', 'ParcoursMobile.html': 'Parcours.html', 'GreencutTourMobile.html': 'GreencutTour.html' };
+const siteDesk = !dc && /\/(Prototype|GreencutTour|ModeJeu|LeagueTour|Parcours|Connexion|Ouverture)\.html/.test(href);
+const SD = { 'TableMobile.html': 'Prototype.html', 'ModeJeuMobile.html': 'ModeJeu.html', 'ParcoursMobile.html': 'Parcours.html', 'GreencutTourMobile.html': 'GreencutTour.html', 'LeagueTourMobile.html': 'LeagueTour.html' };
 const pick = (d, m, l, site) => (dc ? (desk ? d : (land ? l : m)) : (siteDesk ? (SD[site] || site) : site));
 if (kind === 'game' || kind === 'classic') { return pick('Prototype.dc.html', 'TableMobile.dc.html', 'TableMobilePaysage.dc.html', kind === 'classic' ? 'ChoixParcoursMobile.html' : 'TableMobile.html'); }
 if (kind === 'mode') { return pick('ModeJeu.dc.html', 'ModeJeuMobile.dc.html', 'ModeJeuMobilePaysage.dc.html', 'ModeJeuMobile.html'); }
+if (kind === 'league') { return pick('LeagueTour.dc.html', 'LeagueTourMobile.dc.html', 'LeagueTourMobilePaysage.dc.html', 'LeagueTourMobile.html'); }
 if (kind === 'learn') { return pick('Parcours.dc.html', 'ParcoursMobile.dc.html', 'ParcoursMobilePaysage.dc.html', 'ParcoursMobile.html'); }
-if (kind === 'profil' || kind === 'card' || kind === 'board') { const from = /GreencutTour/.test(href) ? 'tour' : (/ModeJeu/.test(href) ? 'mode' : ''); return pick('Prototype.dc.html', 'TableMobile.dc.html', 'TableMobilePaysage.dc.html', 'TableMobile.html') + '?go=' + kind + (from ? '&from=' + from : ''); }
+if (kind === 'profil' || kind === 'card' || kind === 'board') { const from = /GreencutTour/.test(href) ? 'tour' : (/ModeJeu/.test(href) ? 'mode' : (/LeagueTour/.test(href) ? 'league' : '')); return pick('Prototype.dc.html', 'TableMobile.dc.html', 'TableMobilePaysage.dc.html', 'TableMobile.html') + '?go=' + kind + (from ? '&from=' + from : ''); }
 return pick('GreencutTour.dc.html', 'GreencutTourMobile.dc.html', 'GreencutTourMobilePaysage.dc.html', 'GreencutTourMobile.html');
 }
 tourHook(p, n) {
@@ -867,7 +884,7 @@ const TOUR_Q = [-15, -3, 0, 2, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 20, 22
 // Profil du joueur (V52) : avatar, marques, golf de rattachement et ligue, gardés sur l'appareil
 const PROFILE_KEY = 'greencut.profil';
 const PROFILE_DEF = { av: 0, club: 'Titleist', ball: 'Pro V1', golf: 0, league: 0 };
-const GOLF_NAMES = ['Golf National', 'UGOLF Rosny sous Bois', 'Real Club Sevilla Golf'];
+const GOLF_NAMES = ['Golf National', 'UGOLF Rosny sous Bois', 'Real Club Sevilla Golf', 'Kempferhof Golf Club', 'UGOLF Béthemont', 'UGOLF Gif-Chevry']; // V61 : + les 3 golfs des leagues de démonstration
 function profileGet() { const d = Object.assign({}, PROFILE_DEF); try { const q = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); if (q && typeof q === 'object') {
   if (Number.isInteger(q.av) && q.av >= 0 && q.av < 50) { d.av = q.av; } if (typeof q.club === 'string' && q.club.length < 40) { d.club = q.club; } if (typeof q.ball === 'string' && q.ball.length < 40) { d.ball = q.ball; }
   if (Number.isInteger(q.golf) && q.golf >= 0 && q.golf < GOLF_NAMES.length) { d.golf = q.golf; } if (Number.isInteger(q.league) && q.league >= 0 && q.league < 3) { d.league = q.league; } } } catch (x) { /* profil par défaut */ } return d; }
@@ -1056,6 +1073,87 @@ function initialsOf(name) {
   const s = w.length > 1 ? w[0].charAt(0) + w[1].charAt(0) : w[0].slice(0, 2);
   return s.toUpperCase();
 }
+/* ---------- LEAGUE TOUR (V61) : les tournois de votre golf, entre membres du golf, avec des lots offerts par le golf ----------
+   Spécification : claude/ligues_specifications.md (v4, 28/11/2026). Version de démonstration : données sur l'appareil, membres simulés,
+   la validation par le golf se fait avec les boutons de test. V61 : adhésion, accueil, inscriptions et places ; cartes jouées en V62. */
+const LEAGUE_KEY = 'greencut.leagues';
+const FR_JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const FR_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const LEAGUE_CFG = [
+  { id: 'kempferhof', name: 'League Kempferhof Golf Club', golf: 'Kempferhof Golf Club', city: 'Plobsheim, près de Strasbourg (Bas-Rhin)', holes: 18, course: 'kempferhof', members: 30, seed: 6701,
+    word: 'Un tournoi par semaine au plus, entre membres du golf, sur notre parcours de championnat. Les lots sont offerts par le Kempferhof.',
+    tours: [{ id: 'kmp-hameau-2026', name: 'Coupe Du Hameau du Kempferhof', start: '2026-12-10', rounds: 4, places: 50, reg: 30, wait: 0, cut: 15, rewarded: 6,
+      lots: [[1, 1, '1 nuit pour 2 au Hameau du Kempferhof, avec 2 green fees'], [2, 2, '2 green fees'], [3, 3, '1 dîner pour 2 au restaurant du golf'], [4, 6, '1 green fee']],
+      draw: ['1 leçon d’une heure avec le pro du golf'], rules: 'Tenue de golf conseillée pour la remise des lots au club-house.' }] },
+  { id: 'bethemont', name: 'League UGOLF Béthemont', golf: 'UGOLF Béthemont', city: 'Poissy (Yvelines)', holes: 18, course: 'bethemont', members: 52, seed: 7802,
+    word: 'La league des membres de Béthemont, sur le parcours dessiné par Bernhard Langer. Week-ends de tournoi, lots du golf.',
+    tours: [{ id: 'bet-hiver-2026', name: 'Trophée d’hiver de Béthemont', start: '2026-12-12', rounds: 2, places: 40, reg: 36, wait: 0, cut: 0, rewarded: 8,
+      lots: [[1, 1, '1 mois d’abonnement au golf'], [2, 2, '5 green fees'], [3, 3, '1 carte de 50 seaux de practice'], [4, 8, '1 green fee']],
+      draw: ['1 casquette et 1 douzaine de balles aux couleurs du golf'], rules: '' }] },
+  { id: 'gifchevry', name: 'League UGOLF Gif-Chevry', golf: 'UGOLF Gif-Chevry', city: 'Gif-sur-Yvette (Essonne)', holes: 9, course: 'gifchevry', members: 31, seed: 8903,
+    word: 'Notre 9 trous de la vallée de Chevry, joué deux fois pour une vraie carte de 18 trous. Idéal pour progresser entre amis du golf.',
+    tours: [{ id: 'gif-vallee-2026', name: 'Challenge de la Vallée de Chevry', start: '2026-12-06', rounds: 1, places: 24, reg: 24, wait: 2, cut: 0, rewarded: 5,
+      lots: [[1, 1, '1 carte de 10 parcours 9 trous'], [2, 3, '2 green fees 9 trous'], [4, 5, '10 seaux de practice']], draw: [], rules: '' }] }
+];
+const LEAGUE = {
+  cfg: LEAGUE_CFG,
+  sentence: 'League Tour : les tournois de votre golf, entre membres du golf, avec des lots offerts par le golf.',
+  steps: ['Je demande à rejoindre la league de mon golf.', 'Le golf valide.', 'Je joue ses tournois.'],
+  fmt(n) { return TOUR.fmt(n); },
+  get(id) { return LEAGUE_CFG.find((l) => l.id === id) || null; },
+  // dates : « jeudi 10 décembre » ; jours consécutifs (décision du 28/11/2026)
+  day(iso, plus) { const p = iso.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + (plus || 0))); return { w: FR_JOURS[d.getUTCDay()], d: d.getUTCDate(), m: FR_MOIS[d.getUTCMonth()], y: d.getUTCFullYear(), iso: d.toISOString().slice(0, 10) }; },
+  dayTxt(iso, plus) { const x = this.day(iso, plus); return x.w + ' ' + (x.d === 1 ? '1er' : x.d) + ' ' + x.m; },
+  short(isoDate) { const p = isoDate.split('-'); return p[2] + '/' + p[1]; },
+  today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
+  plusDays(iso, n) { return this.day(iso, n).iso; },
+  datesTxt(t) { const a = this.day(t.start); if (t.rounds === 1) { return this.dayTxt(t.start) + ' ' + a.y; } const b = this.day(t.start, t.rounds - 1); return 'du ' + a.w + ' ' + a.d + (a.m === b.m ? '' : ' ' + a.m) + ' au ' + b.w + ' ' + b.d + ' ' + b.m + ' ' + b.y; },
+  roundsTxt(t) { return t.rounds === 1 ? '1 tour' : t.rounds + ' tours sur ' + t.rounds + ' jours'; },
+  cutTxt(t) { if (!t.cut || t.rounds < 2) { return 'Sans cut : tous les inscrits jouent tous les tours.'; } const after = t.rounds === 2 ? 1 : 2; return 'Cut : les ' + t.cut + ' premiers après le tour ' + after + ' jouent ' + (t.rounds - after === 1 ? 'le tour ' + t.rounds : 'les tours ' + (after + 1) + (t.rounds - after === 2 ? ' et ' : ' à ') + t.rounds) + '.'; },
+  closeTxt(t) { return 'Inscriptions jusqu’au ' + this.dayTxt(t.start, -1) + ' à 23:59'; },
+  // membres simulés (graine fixe par league)
+  members(l) { const rnd = tourRng(l.seed); const P = ['Alex', 'Camille', 'Jules', 'Léa', 'Hugo', 'Chloé', 'Louis', 'Inès', 'Paul', 'Zoé', 'Nathan', 'Emma', 'Tom', 'Manon', 'Lucas', 'Sarah', 'Théo', 'Julie', 'Marc', 'Anne', 'Pierre', 'Claire', 'Yann', 'Elsa'];
+    const N = ['Fairway', 'Birdie', 'Eagle', 'Wedge', 'Putt', 'Chip', 'Links', 'Green', 'Drive', 'Par', 'Iron', 'Tee']; const seen = {}; const out = [];
+    for (let n = 0; n < l.members; n++) { let nm = ''; for (let k = 0; k < 30 && (!nm || seen[nm]); k++) { nm = P[Math.floor(rnd() * P.length)] + N[Math.floor(rnd() * N.length)] + (k > 3 || rnd() < 0.3 ? String(10 + Math.floor(rnd() * 90)) : ''); } seen[nm] = 1; out.push({ id: l.id + n, name: nm, golf: l.golf }); }
+    return out; },
+  create() { return { v: 1, m: {}, reg: {} }; },
+  load() { const S = tourStore.get(LEAGUE_KEY); return S && S.v === 1 && S.m && S.reg ? S : this.create(); },
+  save(S) { tourStore.set(LEAGUE_KEY, S); return S; },
+  reset() { tourStore.del(LEAGUE_KEY); return this.create(); },
+  status(S, id) { const m = S.m[id]; return m ? m.st : 'none'; },
+  // nouvelle demande possible 30 jours après un refus (Proposition validée dans la spécification, § 4.4)
+  retryDate(S, id) { const m = S.m[id]; return m && m.st === 'refused' ? this.plusDays(m.d, 30) : ''; },
+  canRequest(S, id) { const st = this.status(S, id); if (st === 'pending' || st === 'member') { return false; } if (st === 'refused') { return this.today() >= this.retryDate(S, id); } return true; },
+  request(S, id, consent) { if (!this.get(id)) { return { ok: false, why: 'League inconnue.' }; } if (!consent) { return { ok: false, why: 'Cochez l’accord de transmission de vos données au golf : sans lui, le golf ne peut pas vous reconnaître.' }; }
+    if (!this.canRequest(S, id)) { return { ok: false, why: this.status(S, id) === 'refused' ? 'Nouvelle demande possible à partir du ' + this.short(this.retryDate(S, id)) + '.' : 'Demande déjà envoyée.' }; }
+    S.m[id] = { st: 'pending', d: this.today(), consent: true, msg: '', seen: false, notif: false }; this.save(S); return { ok: true }; },
+  cancel(S, id) { if (this.status(S, id) !== 'pending') { return false; } delete S.m[id]; this.save(S); return true; },
+  // boutons de test : le golf valide ou refuse (dans la vraie version : back office du golf)
+  golfValidate(S, id) { if (this.status(S, id) !== 'pending') { return false; } S.m[id] = Object.assign(S.m[id], { st: 'member', d: this.today(), notif: true, seen: false }); this.save(S); return true; },
+  golfRefuse(S, id, msg) { if (this.status(S, id) !== 'pending') { return false; } S.m[id] = Object.assign(S.m[id], { st: 'refused', d: this.today(), notif: true, msg: msg || '' }); this.save(S); return true; },
+  enter(S, id) { const m = S.m[id]; if (m) { m.seen = true; m.notif = false; this.save(S); } return S; },
+  read(S, id) { const m = S.m[id]; if (m && m.notif && m.st !== 'member') { m.notif = false; this.save(S); } return S; },
+  leave(S, id) { if (this.status(S, id) !== 'member') { return false; } delete S.m[id]; const l = this.get(id); l.tours.forEach((t) => { delete S.reg[t.id]; }); this.save(S); return true; },
+  notifCount(S) { return Object.keys(S.m).filter((k) => S.m[k].notif).length; },
+  myLeagues(S) { return LEAGUE_CFG.filter((l) => ['member', 'pending'].indexOf(this.status(S, l.id)) >= 0); },
+  // places : « 20 / 50 places disponibles », « Plus que 4 places » (10 places ou moins, ou 20 % des places ou moins), « Complet · liste d'attente »
+  placesTxt(free, places) { if (free <= 0) { return 'Complet · liste d’attente'; } if (free <= 10 || free <= places * 0.2) { return 'Plus que ' + free + ' place' + (free > 1 ? 's' : ''); } return free + ' / ' + places + ' places disponibles'; },
+  tour(S, l, t) { const r = S.reg[t.id]; const inn = !!(r && r.st === 'in'); const wait = !!(r && r.st === 'wait'); const n = t.reg + (inn ? 1 : 0); const free = Math.max(0, t.places - n);
+    const scarce = free > 0 && (free <= 10 || free <= t.places * 0.2);
+    return Object.assign({}, t, { league: l.id, n, free, full: free <= 0, scarce, inn, wait, waitPos: wait ? r.pos : 0, waitN: t.wait + (wait ? 1 : 0), placesTxt: this.placesTxt(free, t.places), dates: this.datesTxt(t), roundsTxt: this.roundsTxt(t), cutTxt: this.cutTxt(t), closeTxt: this.closeTxt(t),
+      days: Array.from({ length: t.rounds }, (_, i) => ({ r: i + 1, txt: this.dayTxt(t.start, i) })), rewardTxt: t.rewarded + ' joueurs récompensés au classement' + (t.draw.length ? ' + ' + t.draw.length + ' lot' + (t.draw.length > 1 ? 's' : '') + ' tiré' + (t.draw.length > 1 ? 's' : '') + ' au sort' : '') }); },
+  register(S, tid) { const l = LEAGUE_CFG.find((x) => x.tours.some((t) => t.id === tid)); if (!l || this.status(S, l.id) !== 'member') { return { ok: false, why: 'Inscription réservée aux membres de la league.' }; }
+    if (S.reg[tid]) { return { ok: false, why: 'Déjà inscrit.' }; } const t = this.tour(S, l, l.tours.find((x) => x.id === tid));
+    if (t.free > 0) { S.reg[tid] = { st: 'in', d: this.today() }; this.save(S); return { ok: true, st: 'in' }; }
+    S.reg[tid] = { st: 'wait', d: this.today(), pos: t.waitN + 1 }; this.save(S); return { ok: true, st: 'wait', pos: t.waitN + 1 }; },
+  unregister(S, tid) { if (!S.reg[tid]) { return false; } delete S.reg[tid]; this.save(S); return true; },
+  heroGolf() { return GOLF_NAMES[profileGet().golf]; },
+  norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); },
+  // leagues actives : un tournoi en cours ou à venir ; la league de « Mon golf » en premier, puis par date du prochain tournoi
+  list(S, q) { const g = this.heroGolf(); const k = this.norm(q);
+    return LEAGUE_CFG.filter((l) => l.tours.length).filter((l) => !k || this.norm(l.name + ' ' + l.golf + ' ' + l.city).indexOf(k) >= 0)
+      .sort((a, b) => ((b.golf === g) - (a.golf === g)) || (a.tours[0].start < b.tours[0].start ? -1 : (a.tours[0].start > b.tours[0].start ? 1 : 0))); }
+};
 // Carte de tournoi abandonnée (page ou appli fermée en cours de carte) : la carte ne compte pas, la mise est perdue,
 // les jetons restants reviennent sur le solde (règle du 25/11/2026). Appelée au chargement de la table, du Tour et du Mode de jeu.
 function settleAbandoned() {
@@ -1073,14 +1171,15 @@ window.GreencutEngine = {
   initials: initialsOf,
   settleAbandoned,
   tour: TOUR,
+  league: LEAGUE,
   wallet: WALLET,
   cards() { return GreencutEngineBase.prototype.cards.call({}); },
   cardHelp(r) { return GreencutEngineBase.prototype.cardHelp.call({}, r); },
   courseCatalog() { return GreencutEngineBase.prototype.courseCatalog.call({}); },
   courseSearch(q) { return GreencutEngineBase.prototype.courseSearch.call({ courseCatalog: GreencutEngineBase.prototype.courseCatalog }, q); },
-  courseInfo(id) { const c = COURSE_DATA[id]; if (!c) { return null; } return { id: c.id, name: c.name, place: c.place, country: c.country, tee: c.tee, source: c.source || '', tip: c.tip, holes: c.pars.map((p, i) => ({ n: i + 1, par: p, yds: c.yards[i], name: c.names[i], idx: c.idx[i] })) }; },
+  courseInfo(id) { const c = COURSE_DATA[id]; if (!c) { return null; } return { id: c.id, name: c.name, place: c.place, country: c.country, tee: c.tee, source: c.source || '', tip: c.tip, unit: c.unit || 'yds', nine: !!c.nine, demoDist: !!c.demoDist, par: c.pars.reduce((a, b) => a + b, 0), len: (c.m || c.yards).reduce((a, b) => a + b, 0), holes: c.pars.map((p, i) => ({ n: i + 1, par: p, yds: c.yards[i], m: c.m ? c.m[i] : null, name: c.names[i], idx: c.idx[i] })) }; },
   fmt(n) { return GreencutEngineBase.prototype.fmt.call({}, n); },
-  courseSaved() { try { const q = localStorage.getItem('greencut.course'); if (q && COURSE_DATA[q]) { return q; } } catch (x) { } return 'augusta'; },
+  courseSaved() { try { const q = localStorage.getItem('greencut.course'); if (q && COURSE_DATA[q] && !COURSE_DATA[q].leagueOnly && !COURSE_DATA[q].tourOnly) { return q; } } catch (x) { } return 'augusta'; },
   courseSave(id) { if (!COURSE_DATA[id]) { return false; } try { localStorage.setItem('greencut.course', id); } catch (x) { } return true; },
   install(C) { Object.getOwnPropertyNames(GreencutEngineBase.prototype).forEach((n) => { if (n !== 'constructor') { C.prototype[n] = GreencutEngineBase.prototype[n]; } }); return C; }
 };

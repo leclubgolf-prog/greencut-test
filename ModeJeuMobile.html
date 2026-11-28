@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><script id="gc-route">(function(){var P={"TableMobile": "Prototype", "TableMobilePaysage": "Prototype", "GreencutTourMobile": "GreencutTour", "ModeJeuMobile": "ModeJeu", "ParcoursMobile": "Parcours", "ParcoursMobilePaysage": "Parcours", "ConnexionMobile": "Connexion", "ConnexionMobilePaysage": "Connexion", "OuvertureMobile": "Ouverture", "OuvertureMobilePaysage": "Ouverture"};var R={};for(var k in P){if(!R[P[k]]||R[P[k]].indexOf('Paysage')>=0)R[P[k]]=k}var f=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');var pref=null;try{pref=localStorage.getItem('greencut.ui')}catch(e){}var wide=matchMedia('(min-width:1024px) and (min-height:500px) and (pointer:fine)').matches;var big=innerWidth>=1024;var want=pref||(wide?'desk':'mob');var q=location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');if(want==='desk'&&P[f]){location.replace(P[f]+'.html'+q+location.hash);return}if(want==='mob'&&R[f]){location.replace(R[f]+'.html'+q+location.hash);return}window.GCUI={desk:!!R[f],other:R[f]||P[f]||'',wide:wide,big:big};})();</script>
+<html lang="fr"><head><meta charset="utf-8"><script id="gc-route">(function(){var P={"TableMobile": "Prototype", "TableMobilePaysage": "Prototype", "GreencutTourMobile": "GreencutTour", "ModeJeuMobile": "ModeJeu", "ParcoursMobile": "Parcours", "ParcoursMobilePaysage": "Parcours", "ConnexionMobile": "Connexion", "ConnexionMobilePaysage": "Connexion", "OuvertureMobile": "Ouverture", "OuvertureMobilePaysage": "Ouverture", "LeagueTourMobile": "LeagueTour"};var R={};for(var k in P){if(!R[P[k]]||R[P[k]].indexOf('Paysage')>=0)R[P[k]]=k}var f=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');var pref=null;try{pref=localStorage.getItem('greencut.ui')}catch(e){}var wide=matchMedia('(min-width:1024px) and (min-height:500px) and (pointer:fine)').matches;var big=innerWidth>=1024;var want=pref||(wide?'desk':'mob');var q=location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');if(want==='desk'&&P[f]){location.replace(P[f]+'.html'+q+location.hash);return}if(want==='mob'&&R[f]){location.replace(R[f]+'.html'+q+location.hash);return}window.GCUI={desk:!!R[f],other:R[f]||P[f]||'',wide:wide,big:big};})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Greencut">
@@ -17,7 +17,7 @@
 .h3{font-family:"Barlow Condensed","Titillium Web",sans-serif;font-style:italic;font-weight:700;font-size:28px;line-height:1.1;margin:0}
 .lead{margin:6px 0 0;color:#b9acd6}.muted{color:#b9acd6}.gold{color:#ffd166}
 .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b9acd6}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .card.classic{background:#140a2e;border:2px solid #ff4fa3;box-shadow:0 0 22px #ff4fa333}
 .card.tour{background:#06150d;border:2px solid #ffd166;box-shadow:0 0 22px #ffd16633}
@@ -36,6 +36,13 @@
 .msg{margin:0;color:#5eead4;font-weight:700}
 .hr{display:flex;align-items:center;gap:8px;flex:none}
 .mj-bar{display:none}
+
+/* V61 : League Tour */
+.card.league{background:#0a1736;border:2px solid #dfe6f0;box-shadow:0 0 22px #c9d4e333}
+.tag.tl{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);color:#0a1736;display:inline-flex;align-items:center;gap:6px}
+.sw-l{background:linear-gradient(90deg,#0a1736,#dfe6f0)}
+.btn-l{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);color:#0a1736;box-shadow:0 0 18px #c9d4e366}
+.c-m{background:#5eead422;color:#5eead4;border:1px solid #5eead4}.c-p{background:#ffd16622;color:#ffd166;border:1px solid #ffd166}.c-n{background:#ffffff10;color:#dfe6f0;border:1px solid #dfe6f066}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -57,6 +64,10 @@ a.me:hover{background:#ffd16614}
 .gm-i.gm-t{background:#ffd166;border-color:#ffd166;color:#06150d}.gm-i.gm-t small{color:#06150dcc}
 @media (max-height:480px){.gm{padding:8px 14px}.gm-h{margin-bottom:4px}.gm-me{padding:6px 10px;margin-bottom:6px}.gm-l{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-i{min-height:46px;padding:4px 10px}.gm-i small{display:none}.gm{width:min(520px,70vw)}}
 .gm .gm-i,.gm .gm-me,.hdr a.me{color:#f3eefc}.gm .gm-i.gm-t{color:#06150d}
+
+/* V61 : entrée League Tour (bleu nuit et argent) et pastille de nouveauté */
+.gm .gm-i.gm-lg{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);border-color:#dfe6f0;color:#0a1736}.gm .gm-i.gm-lg small{color:#0a1736cc}
+.new{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ff4fa3;color:#0e0626;font-weight:900;font-size:12px;font-style:normal;vertical-align:middle}
 .mj{width:390px;max-width:100vw;height:844px;max-height:100dvh;font-size:14px;line-height:20px}
 .hdr{padding:0 12px}.logo{font-size:20px}.stp{gap:6px;font-size:11px}
 .mj-main{padding:14px 14px 18px;gap:12px}.h2{font-size:30px}.h3{font-size:23px}
@@ -66,7 +77,7 @@ a.me:hover{background:#ffd16614}
 @media (max-width:350px){.btn{font-size:16px;padding:0 8px}}
 .me .mew{display:none}.me .av{width:36px;height:36px;font-size:13px}.mnb{width:40px;height:40px}.stp b:first-child{display:none}.hr{gap:6px}
 @media (max-width:350px){.stp b:last-child{display:none}.hdr{gap:6px}}
-.mj-bar{display:flex;gap:8px;position:sticky;bottom:0;margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b061800,#0b0618 28%);z-index:5}.mj-bar .btn{flex:1;min-height:48px;font-size:16px;padding:0 8px;justify-content:center;white-space:nowrap}main .btn-p,main .btn-g{display:none}
+.mj-bar{display:flex;gap:8px;position:sticky;bottom:0;margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b061800,#0b0618 28%);z-index:5}.mj-bar .btn{flex:1;min-height:48px;font-size:16px;padding:0 8px;justify-content:center;white-space:nowrap}main .btn-p,main .btn-g,main .btn-l{display:none}
 .hdr a.me{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}.mnb{width:44px;height:44px}
 </style>
 <style media="(orientation: landscape)" data-o="h">body{margin:0;background:#0b0618}
@@ -80,7 +91,7 @@ a.me:hover{background:#ffd16614}
 .h3{font-family:"Barlow Condensed","Titillium Web",sans-serif;font-style:italic;font-weight:700;font-size:28px;line-height:1.1;margin:0}
 .lead{margin:6px 0 0;color:#b9acd6}.muted{color:#b9acd6}.gold{color:#ffd166}
 .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b9acd6}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .card.classic{background:#140a2e;border:2px solid #ff4fa3;box-shadow:0 0 22px #ff4fa333}
 .card.tour{background:#06150d;border:2px solid #ffd166;box-shadow:0 0 22px #ffd16633}
@@ -99,6 +110,13 @@ a.me:hover{background:#ffd16614}
 .msg{margin:0;color:#5eead4;font-weight:700}
 .hr{display:flex;align-items:center;gap:8px;flex:none}
 .mj-bar{display:none}
+
+/* V61 : League Tour */
+.card.league{background:#0a1736;border:2px solid #dfe6f0;box-shadow:0 0 22px #c9d4e333}
+.tag.tl{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);color:#0a1736;display:inline-flex;align-items:center;gap:6px}
+.sw-l{background:linear-gradient(90deg,#0a1736,#dfe6f0)}
+.btn-l{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);color:#0a1736;box-shadow:0 0 18px #c9d4e366}
+.c-m{background:#5eead422;color:#5eead4;border:1px solid #5eead4}.c-p{background:#ffd16622;color:#ffd166;border:1px solid #ffd166}.c-n{background:#ffffff10;color:#dfe6f0;border:1px solid #dfe6f066}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -120,16 +138,21 @@ a.me:hover{background:#ffd16614}
 .gm-i.gm-t{background:#ffd166;border-color:#ffd166;color:#06150d}.gm-i.gm-t small{color:#06150dcc}
 @media (max-height:480px){.gm{padding:8px 14px}.gm-h{margin-bottom:4px}.gm-me{padding:6px 10px;margin-bottom:6px}.gm-l{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gm-i{min-height:46px;padding:4px 10px}.gm-i small{display:none}.gm{width:min(520px,70vw)}}
 .gm .gm-i,.gm .gm-me,.hdr a.me{color:#f3eefc}.gm .gm-i.gm-t{color:#06150d}
+
+/* V61 : entrée League Tour (bleu nuit et argent) et pastille de nouveauté */
+.gm .gm-i.gm-lg{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);border-color:#dfe6f0;color:#0a1736}.gm .gm-i.gm-lg small{color:#0a1736cc}
+.new{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ff4fa3;color:#0e0626;font-weight:900;font-size:12px;font-style:normal;vertical-align:middle}
 .mj{width:844px;max-width:100vw;height:390px;max-height:100dvh;font-size:13px;line-height:18px}
 .hdr{height:44px}.logo{font-size:19px}
 .mj-main{padding:10px 16px 14px;gap:10px}.intro{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.h2{font-size:26px}.lead{margin:0;font-size:13px}.h3{font-size:21px}
 .modes{gap:12px}.card{padding:12px;gap:6px}.pts{gap:1px}.btn{font-size:19px;min-height:46px}.look{display:none}
 .me .mew{display:none}.me .av{width:34px;height:34px;font-size:12px}.mnb{width:38px;height:38px}
-.mj-bar{display:flex;gap:8px;position:sticky;bottom:0;margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b061800,#0b0618 28%);z-index:5}.mj-bar .btn{flex:1;min-height:48px;font-size:16px;padding:0 8px;justify-content:center;white-space:nowrap}main .btn-p,main .btn-g{display:none}
+.mj-bar{display:flex;gap:8px;position:sticky;bottom:0;margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b061800,#0b0618 28%);z-index:5}.mj-bar .btn{flex:1;min-height:48px;font-size:16px;padding:0 8px;justify-content:center;white-space:nowrap}main .btn-p,main .btn-g,main .btn-l{display:none}
 .hdr a.me{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}.mnb{width:44px;height:44px}
+.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card .sub{display:none}.h3{font-size:19px}.pts{font-size:12.5px;line-height:17px;padding-left:16px}.stx{font-size:12px;line-height:16px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V60"></script><script src="./engine.js?v=V60"></script>
+<script src="./support.js?v=V62"></script><script src="./engine.js?v=V62"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -144,19 +167,20 @@ a.me:hover{background:#ffd16614}
 <div class="gm-l">
 <a class="gm-i" href="{{classicHref2}}"><b>Jouer une partie classique</b><small>Choisir un parcours et une table</small></a>
 <a class="gm-i gm-t" href="{{tourHref2}}"><b>Greencut Tour</b><small>Le tournoi de la semaine</small></a>
+<a class="gm-i gm-lg" href="{{leagueHref2}}"><b>League Tour <sc-if value="{{hasLeagueNotif}}" hint-placeholder-val="{{ false }}"><span class="new" aria-label="Nouveau">{{leagueNotif}}</span></sc-if></b><small>Les tournois de votre golf</small></a>
 <a class="gm-i" href="{{learnHref}}"><b>Apprendre à jouer</b><small>Les règles pas à pas</small></a>
 </div>
 </nav></sc-if>
 <main class="mj-main">
 <div class="intro"><h2 class="h2">Comment voulez-vous jouer ?</h2>
-<p class="lead">Deux façons de jouer à Greencut, avec les mêmes règles à la table. Vous pouvez passer de l’une à l’autre à tout moment.</p></div>
+<p class="lead">Trois façons de jouer à Greencut, avec les mêmes règles à la table. Vous pouvez passer de l’une à l’autre à tout moment.</p></div>
 <div class="modes">
 <section class="card classic" aria-labelledby="t-classic">
 <div class="tag">Partie classique</div>
 <h3 class="h3" id="t-classic">Une partie, quand vous voulez</h3>
 <ul class="pts"><li>18 trous sur le parcours de votre choix</li><li>Une table de 4 à 6 joueurs</li><li>Mise de 10 000 pts ; vos jetons restants reviennent sur votre solde à la fin</li><li>La partie compte pour vous seul : jamais pour un tournoi</li></ul>
 <div class="look"><span class="sw sw-c" aria-hidden="true"></span>À la table : décor violet et rose</div>
-<a class="btn btn-p" href="{{classicHref}}">Jouer une partie classique ▶︎</a>
+<a class="btn btn-p" href="{{classicHref}}">Partie classique ▶︎</a>
 </section>
 <section class="card tour" aria-labelledby="t-tour">
 <div class="tag tg">Mode tournoi · Greencut Tour</div>
@@ -165,7 +189,16 @@ a.me:hover{background:#ffd16614}
 <ul class="pts"><li>4 jours, 4 tours, du jeudi au dimanche</li><li>Cut après le tour 2 : les 50 premiers jouent le week-end</li><li>Seule votre meilleure carte du jour compte</li><li>2 000 000 pts de dotation + lots Callaway</li></ul>
 <div class="status"><span class="{{statusCls}}">{{statusChip}}</span><span class="stx">{{tourStatus}}</span></div>
 <div class="look"><span class="sw sw-t" aria-hidden="true"></span>À la table : décor vert et or, badge « TOURNOI »</div>
-<a class="btn btn-g" href="{{tourHref}}">Entrer dans le Greencut Tour ▶︎</a>
+<a class="btn btn-g" href="{{tourHref}}">Greencut Tour ▶︎</a>
+</section>
+<section class="card league" aria-labelledby="t-league">
+<div class="tag tl">League Tour <sc-if value="{{hasLeagueNotif}}" hint-placeholder-val="{{ false }}"><span class="new" aria-label="Nouveau">{{leagueNotif}}</span></sc-if></div>
+<h3 class="h3" id="t-league">Les tournois de votre golf</h3>
+<div class="sub">entre membres du golf, avec des lots offerts par le golf</div>
+<ol class="pts"><li>Je demande à rejoindre la league de mon golf.</li><li>Le golf valide.</li><li>Je joue ses tournois.</li></ol>
+<div class="status"><span class="{{lgChipCls}}">{{lgChip}}</span><span class="stx">{{lgStatus}}</span></div>
+<div class="look"><span class="sw sw-l" aria-hidden="true"></span>À la table : décor bleu nuit et argent</div>
+<a class="btn btn-l" href="{{leagueHref}}">League Tour ▶︎</a>
 </section>
 </div>
 <section class="wallet" aria-label="Votre solde">
@@ -175,7 +208,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><p class="msg" role="status">{{msg}}</p></sc-if>
 </section>
 </main>
-<nav class="mj-bar" aria-label="Choisir un mode de jeu"><a class="btn btn-p" href="{{classicHref}}">Partie classique ▶︎</a><a class="btn btn-g" href="{{tourHref}}">Greencut Tour ▶︎</a></nav>
+<nav class="mj-bar" aria-label="Choisir un mode de jeu"><a class="btn btn-p" href="{{classicHref}}" aria-label="Partie classique">Classique ▶︎</a><a class="btn btn-g" href="{{tourHref}}" aria-label="Greencut Tour">Tour ▶︎</a><a class="btn btn-l" href="{{leagueHref}}" aria-label="League Tour">League ▶︎</a></nav>
 </div>
 </script>
 <script id="th" type="text/plain">
@@ -190,19 +223,20 @@ a.me:hover{background:#ffd16614}
 <div class="gm-l">
 <a class="gm-i" href="{{classicHref2}}"><b>Jouer une partie classique</b><small>Choisir un parcours et une table</small></a>
 <a class="gm-i gm-t" href="{{tourHref2}}"><b>Greencut Tour</b><small>Le tournoi de la semaine</small></a>
+<a class="gm-i gm-lg" href="{{leagueHref2}}"><b>League Tour <sc-if value="{{hasLeagueNotif}}" hint-placeholder-val="{{ false }}"><span class="new" aria-label="Nouveau">{{leagueNotif}}</span></sc-if></b><small>Les tournois de votre golf</small></a>
 <a class="gm-i" href="{{learnHref}}"><b>Apprendre à jouer</b><small>Les règles pas à pas</small></a>
 </div>
 </nav></sc-if>
 <main class="mj-main">
 <div class="intro"><h2 class="h2">Comment voulez-vous jouer ?</h2>
-<p class="lead">Deux façons de jouer à Greencut, avec les mêmes règles à la table. Vous pouvez passer de l’une à l’autre à tout moment.</p></div>
+<p class="lead">Trois façons de jouer à Greencut, avec les mêmes règles à la table. Vous pouvez passer de l’une à l’autre à tout moment.</p></div>
 <div class="modes">
 <section class="card classic" aria-labelledby="t-classic">
 <div class="tag">Partie classique</div>
 <h3 class="h3" id="t-classic">Une partie, quand vous voulez</h3>
 <ul class="pts"><li>18 trous sur le parcours de votre choix</li><li>Une table de 4 à 6 joueurs</li><li>Mise de 10 000 pts ; vos jetons restants reviennent sur votre solde à la fin</li><li>La partie compte pour vous seul : jamais pour un tournoi</li></ul>
 <div class="look"><span class="sw sw-c" aria-hidden="true"></span>À la table : décor violet et rose</div>
-<a class="btn btn-p" href="{{classicHref}}">Jouer une partie classique ▶︎</a>
+<a class="btn btn-p" href="{{classicHref}}">Partie classique ▶︎</a>
 </section>
 <section class="card tour" aria-labelledby="t-tour">
 <div class="tag tg">Mode tournoi · Greencut Tour</div>
@@ -211,7 +245,16 @@ a.me:hover{background:#ffd16614}
 <ul class="pts"><li>4 jours, 4 tours, du jeudi au dimanche</li><li>Cut après le tour 2 : les 50 premiers jouent le week-end</li><li>Seule votre meilleure carte du jour compte</li><li>2 000 000 pts de dotation + lots Callaway</li></ul>
 <div class="status"><span class="{{statusCls}}">{{statusChip}}</span><span class="stx">{{tourStatus}}</span></div>
 <div class="look"><span class="sw sw-t" aria-hidden="true"></span>À la table : décor vert et or, badge « TOURNOI »</div>
-<a class="btn btn-g" href="{{tourHref}}">Entrer dans le Greencut Tour ▶︎</a>
+<a class="btn btn-g" href="{{tourHref}}">Greencut Tour ▶︎</a>
+</section>
+<section class="card league" aria-labelledby="t-league">
+<div class="tag tl">League Tour <sc-if value="{{hasLeagueNotif}}" hint-placeholder-val="{{ false }}"><span class="new" aria-label="Nouveau">{{leagueNotif}}</span></sc-if></div>
+<h3 class="h3" id="t-league">Les tournois de votre golf</h3>
+<div class="sub">entre membres du golf, avec des lots offerts par le golf</div>
+<ol class="pts"><li>Je demande à rejoindre la league de mon golf.</li><li>Le golf valide.</li><li>Je joue ses tournois.</li></ol>
+<div class="status"><span class="{{lgChipCls}}">{{lgChip}}</span><span class="stx">{{lgStatus}}</span></div>
+<div class="look"><span class="sw sw-l" aria-hidden="true"></span>À la table : décor bleu nuit et argent</div>
+<a class="btn btn-l" href="{{leagueHref}}">League Tour ▶︎</a>
 </section>
 </div>
 <section class="wallet" aria-label="Votre solde">
@@ -221,7 +264,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><p class="msg" role="status">{{msg}}</p></sc-if>
 </section>
 </main>
-<nav class="mj-bar" aria-label="Choisir un mode de jeu"><a class="btn btn-p" href="{{classicHref}}">Partie classique ▶︎</a><a class="btn btn-g" href="{{tourHref}}">Greencut Tour ▶︎</a></nav>
+<nav class="mj-bar" aria-label="Choisir un mode de jeu"><a class="btn btn-p" href="{{classicHref}}" aria-label="Partie classique">Classique ▶︎</a><a class="btn btn-g" href="{{tourHref}}" aria-label="Greencut Tour">Tour ▶︎</a><a class="btn btn-l" href="{{leagueHref}}" aria-label="League Tour">League ▶︎</a></nav>
 </div>
 </script>
 <script>
@@ -238,12 +281,17 @@ return {
   classicHref: this.tourLink('classic'), tourHref: this.tourLink('tour'), tourName: C.name, dates: C.dates,
   statusChip: ph > 4 ? 'Terminé' : 'Tour ' + ph + ' en cours', statusCls: ph > 4 ? 'chip c-done' : 'chip c-live', tourStatus,
   ptsTxt: f(s.w.pts) + ' pts', feesTxt: f(s.w.fees) + ' fees', low, demoTxt: f(W.demo.pts) + ' pts · ' + f(W.demo.fees) + ' fees',
-  walletNote: 'Le même solde sert aux deux modes. Chaque partie ou carte de tournoi engage une mise de 10 000 pts, avec votre accord ; sous 10 000 pts, vous convertissez 100 fees en 10 000 pts.',
+  walletNote: 'Le même solde sert aux trois modes. Chaque partie ou carte de tournoi engage une mise de 10 000 pts, avec votre accord ; sous 10 000 pts, vous convertissez 100 fees en 10 000 pts.',
   resetWallet: () => { const w = W.reset(); this.setState({ w, msg: 'Solde de démonstration remis : ' + f(w.pts) + ' pts et ' + f(w.fees) + ' fees.' }); },
-  hasMsg: !!s.msg, msg: s.msg
+  hasMsg: !!s.msg, msg: s.msg, leagueHref: this.tourLink('league'), ...this.leagueCard()
 };
 }
 }
+// V61 : carte League Tour (statut du joueur)
+Component.prototype.leagueCard = function () { const L = GreencutEngine.league; const S = L.load(); const mem = L.cfg.filter((l) => L.status(S, l.id) === 'member'); const pen = L.cfg.filter((l) => L.status(S, l.id) === 'pending');
+  if (mem.length) { return { lgChip: mem.length === 1 ? 'Membre' : 'Membre de ' + mem.length + ' leagues', lgChipCls: 'chip c-m', lgStatus: mem.map((l) => l.name).join(', ') + '.' }; }
+  if (pen.length) { return { lgChip: 'Demande en attente', lgChipCls: 'chip c-p', lgStatus: 'En attente de validation par le golf : ' + pen.map((l) => l.golf).join(', ') + '.' }; }
+  return { lgChip: L.cfg.length + ' leagues actives', lgChipCls: 'chip c-n', lgStatus: 'Rejoignez la league de votre golf.' }; };
 GreencutEngine.install(Component);
 
 GCMount({v:document.getElementById('tv').textContent,h:document.getElementById('th').textContent}, Component, document.getElementById('app'));
