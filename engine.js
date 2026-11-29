@@ -1101,8 +1101,18 @@ const TOUR = {
     place(inQ, view, 'in'); const nIn = rows.length; place(outQ, 2, 'cut', nIn);
     all.filter(isAbd).forEach((p) => { rows.push(mk(p, 0, false, 'abd')); });
     const meIdx = rows.findIndex((r) => r.me);
-    return { rows, view, mode, closed, cutOn, nIn, cutLine: T.cut ? this.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, nAbd: rows.filter((r) => r.sect === 'abd').length, nCut: rows.filter((r) => r.sect === 'cut').length, meIdx, me: rows[meIdx] || null, total: all.length };
+    // V71 : cut provisoire pendant les tours 1 et 2 (avant la publication du cut)
+    let cw = null; if (!T.cut && view <= 2 && view === P) { const nt = (p) => tot(p, view, 'net'); const has = live.filter((p) => nt(p).k > 0); const meP = has.find((p) => p.me);
+      cw = this.cutWatch(has.map((p) => nt(p).s), meP ? nt(meP).s : null, TOUR_CFG.cut);
+      if (cw) { cw.idx = mode === 'net' ? rows.findIndex((r) => r.sect === 'in' && r.thru > 0 && nt(all.find((p) => p.id === r.id)).s > cw.line) : -1; cw.label = 'Cut provisoire à ' + cw.lineTxt + ' · les ' + cw.n + ' premiers après le tour 2 sont qualifiés'; } }
+    return { cw, rows, view, mode, closed, cutOn, nIn, cutLine: T.cut ? this.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, nAbd: rows.filter((r) => r.sect === 'abd').length, nCut: rows.filter((r) => r.sect === 'cut').length, meIdx, me: rows[meIdx] || null, total: all.length };
   },
+  // V71 : cut provisoire (avant sa publication) : score net de la n-ième place parmi les joueurs qui ont une carte,
+  // et situation du joueur par rapport à cette ligne (dans le cut, sur la ligne, hors du cut). null si tout le monde passe.
+  cutWatch(nets, meNet, n) { if (!n || nets.length <= n) { return null; } const s = nets.slice().sort((x, y) => x - y); const line = s[n - 1]; const lt = this.signed(line);
+    let meTxt = ''; let meCls = ''; if (meNet !== null && meNet !== undefined) { const d = meNet - line; const k = Math.abs(d); const cp = k + ' coup' + (k > 1 ? 's' : '');
+      if (d < 0) { meTxt = 'Dans le cut (' + lt + ') · ' + cp + ' d’avance'; meCls = 'cin'; } else if (d === 0) { meTxt = 'Sur la ligne du cut (' + lt + ') · aucune marge'; meCls = 'cline'; } else { meTxt = 'Hors du cut (' + lt + ') · ' + cp + ' de retard'; meCls = 'cout'; } }
+    return { line, lineTxt: lt, n, meTxt, meCls }; },
   // Projection du cut pendant les tours 1 et 2 : 50e place provisoire
   cutProjection(T) { if (T.cut || T.phase > 2) { return null; } const n = T.phase; const el = this.players(T).filter((p) => !(p.abd && p.abd <= n) && this.playedAll(p, n)); const ord = this.order(el, n); const p = ord[Math.min(ord.length, TOUR_CFG.cut) - 1]; return p ? this.signed(this.sumR(p, 1, n, 'net')) : ''; }
 };
@@ -1283,7 +1293,11 @@ const LEAGUE = {
       none.forEach((p) => { rows.push(mk(p, 0, false, sect)); }); };
     place(inQ, view, 'in'); const nIn = rows.length; place(outQ, a, 'cut', nIn); all.filter(isAbd).forEach((p) => { rows.push(mk(p, 0, false, 'abd')); });
     const meIdx = rows.findIndex((r) => r.me);
-    return { rows, view, mode, rounds: t.rounds, cutOn, nIn, cutLine: T.cut ? TOUR.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, me: meIdx >= 0 ? rows[meIdx] : null, total: all.length, fin }; },
+    // V71 : cut provisoire jusqu'à sa publication (comme au Greencut Tour)
+    let cw = null; if (a && !T.cut && view <= a && view === P) { const nt = (p) => { let s = 0; let k = 0; for (let r = 1; r <= view; r++) { if (p.rounds[r - 1]) { s += p.rounds[r - 1].net; k++; } } return { s, k }; }; const has = live.filter((p) => nt(p).k > 0); const meP = has.find((p) => p.me);
+      cw = TOUR.cutWatch(has.map((p) => nt(p).s), meP ? nt(meP).s : null, t.cut);
+      if (cw) { cw.idx = mode === 'net' ? rows.findIndex((r) => r.sect === 'in' && r.thru > 0 && nt(all.find((p) => p.id === r.id)).s > cw.line) : -1; cw.label = 'Cut provisoire à ' + cw.lineTxt + ' · les ' + cw.n + ' premiers après le tour ' + a + ' sont qualifiés'; } }
+    return { cw, rows, view, mode, rounds: t.rounds, cutOn, nIn, cutLine: T.cut ? TOUR.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, me: meIdx >= 0 ? rows[meIdx] : null, total: all.length, fin }; },
   heroGolf() { return GOLF_NAMES[profileGet().golf]; },
   norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); },
   // leagues actives : un tournoi en cours ou à venir ; la league de « Mon golf » en premier, puis par date du prochain tournoi
