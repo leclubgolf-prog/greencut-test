@@ -1294,6 +1294,19 @@ const LEAGUE = {
 };
 // Carte de tournoi abandonnée (page ou appli fermée en cours de carte) : la carte ne compte pas, la mise est perdue,
 // les jetons restants reviennent sur le solde (règle du 25/11/2026). Appelée au chargement de la table, du Tour et du Mode de jeu.
+// V69 : état de jeu affiché sur l'écran Mode de jeu et les pages Tour / League (2 états seulement, jamais cliquable) :
+// « En cours » (partie ou carte entamée) ou « Commencer une partie » (avec « · tour n » quand un tour de tournoi est ouvert au joueur).
+function playStatus() {
+  const live = (s) => !!(s && s.h && !s.gate && !s.quit && !s.finishedEarly && !(s.h.hole >= 18 && s.h.phase === 'done'));
+  const rd = (st) => { try { const r = st ? JSON.parse(st.getItem(GAME_KEY) || 'null') : null; return r && r.v === 1 && r.s && Date.now() - (r.t || 0) <= 12 * 3600 * 1000 && live(r.s) ? r.s : null; } catch (x) { return null; } };
+  const cl = typeof localStorage !== 'undefined' ? rd(localStorage) : null; const ss = typeof sessionStorage !== 'undefined' ? rd(sessionStorage) : null;
+  const mk = (on, round) => ({ on, txt: on ? 'En cours' : 'Commencer une partie' + (round ? ' · tour ' + round : ''), cls: 'gc-state' + (on ? ' on' : '') });
+  const T = TOUR.load(); const tr = T.phase <= 4 && TOUR.canPlay(T).ok ? T.phase : 0;
+  const S = LEAGUE.load(); const lgOf = (tid) => { const ft = LEAGUE.findTour(tid); return ft && LEAGUE.canPlay(S, tid).ok ? LEAGUE.phaseOf(S, ft.t) : 0; };
+  let lr = 0; LEAGUE_CFG.forEach((l) => l.tours.forEach((t) => { if (!lr) { lr = lgOf(t.id); } }));
+  return { classic: mk(!!(cl && !cl.tour), 0), tour: mk(!!(ss && ss.tour && !ss.lg), tr), league: mk(!!(ss && ss.lg), lr),
+    leagueTour: (tid) => mk(!!(ss && ss.lg === tid), lgOf(tid)) };
+}
 function settleAbandoned() {
   if (typeof localStorage === 'undefined') { return ''; }
   try {
@@ -1308,6 +1321,7 @@ window.GreencutEngine = {
   version: '1.2.0',
   initials: initialsOf,
   settleAbandoned,
+  playStatus,
   tour: TOUR,
   league: LEAGUE,
   wallet: WALLET,

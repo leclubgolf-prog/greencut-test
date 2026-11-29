@@ -163,6 +163,9 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lbabd{color:#b9acd6;font-weight:700;border-top:2px solid #b9acd666;text-align:center;font-size:13px;padding:4px;background:#ffffff08}
 .lbr.pin{position:sticky;top:0;z-index:2;background:#1b2a4d;border:1px solid #dfe6f0;border-radius:8px;margin:4px 0 6px;box-shadow:0 6px 14px #0008}.lbr.pin .pn{color:#ffffff}
 .sep{width:8px}
+
+/* V69 : état de jeu (jamais cliquable) : « Commencer une partie » (gris) ou « En cours » (turquoise) */
+.gc-state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#cbbfe6;cursor:default;user-select:none;white-space:nowrap;line-height:20px}.gc-state .dot{width:10px;height:10px;border-radius:50%;background:#cbbfe6;flex:none}.gc-state.on{color:#5eead4}.gc-state.on .dot{background:#5eead4;box-shadow:0 0 8px #5eead4}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -348,6 +351,9 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lbabd{color:#b9acd6;font-weight:700;border-top:2px solid #b9acd666;text-align:center;font-size:13px;padding:4px;background:#ffffff08}
 .lbr.pin{position:sticky;top:0;z-index:2;background:#1b2a4d;border:1px solid #dfe6f0;border-radius:8px;margin:4px 0 6px;box-shadow:0 6px 14px #0008}.lbr.pin .pn{color:#ffffff}
 .sep{width:8px}
+
+/* V69 : état de jeu (jamais cliquable) : « Commencer une partie » (gris) ou « En cours » (turquoise) */
+.gc-state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#cbbfe6;cursor:default;user-select:none;white-space:nowrap;line-height:20px}.gc-state .dot{width:10px;height:10px;border-radius:50%;background:#cbbfe6;flex:none}.gc-state.on{color:#5eead4}.gc-state.on .dot{background:#5eead4;box-shadow:0 0 8px #5eead4}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -377,7 +383,7 @@ a.me:hover{background:#ffd16614}
 .logo{min-height:44px;align-items:center}
 </style>
 <style id="gc-desk">html,body{margin:0;background:#0b0618}body{overflow-x:hidden}#gc-stage{position:relative;margin:0 auto;overflow:hidden}#app{position:absolute;left:0;top:0;transform-origin:0 0}</style>
-<script src="./support.js?v=V68"></script><script src="./engine.js?v=V68"></script>
+<script src="./support.js?v=V69"></script><script src="./engine.js?v=V69"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="gc-stage"><div id="app"></div></div>
 <script id="tv" type="text/plain">
@@ -501,7 +507,7 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{tabTours}}" hint-placeholder-val="{{ true }}">
 <section class="panel hero">
-<div class="row-w"><span class="{{phaseCls}}">{{phaseChip}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
+<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
 <h1 class="h2">{{t.name}}</h1>
 <p class="p">{{t.dates}} · {{t.roundsTxt}} · {{lgCourse}}</p>
 <div class="days4"><sc-for list="{{tDays}}" as="d" hint-placeholder-count="4"><div class="dtile"><div class="lbl">Tour {{d.r}}</div><div class="sm-t">{{d.txt}}</div></div></sc-for></div>
@@ -722,7 +728,7 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{tabTours}}" hint-placeholder-val="{{ true }}">
 <section class="panel hero">
-<div class="row-w"><span class="{{phaseCls}}">{{phaseChip}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
+<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
 <h1 class="h2">{{t.name}}</h1>
 <p class="p">{{t.dates}} · {{t.roundsTxt}} · {{lgCourse}}</p>
 <div class="days4"><sc-for list="{{tDays}}" as="d" hint-placeholder-count="4"><div class="dtile"><div class="lbl">Tour {{d.r}}</div><div class="sm-t">{{d.txt}}</div></div></sc-for></div>
@@ -933,7 +939,7 @@ return {
   reset: () => { const S2 = L.reset(); this.setState({ S: S2, id: '', askReset: false, consent: false, msg: ['Leagues remises à zéro : aucune demande, aucune adhésion, aucune inscription.'] }); this.route('', ''); },
   msg: s.msg.map((x) => ({ m: x })), hasMsg: s.msg.length > 0,
   // V66
-  phaseChip, phaseCls: 'chip ' + (X && X.live ? 'c-live' : 'c-open'), phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
+  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
   notStarted: !X || X.p === 0, started: !!(X && X.p >= 1), finished: !!(X && X.fin), res: res || { lots: [], draws: [], winner: '', hero: '', pool: 0 }, hasResDraw: !!(res && res.draws.length),
   cutLineTxt: bd && bd.cutOn ? 'Ligne de cut : ' + bd.cutN + ' joueurs qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '.' : (tt.cut ? 'Le cut sera fait à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cutTxt.replace(/^Cut : /, '') : 'Sans cut : tous les inscrits jouent tous les tours.'),
   rTabs, bRows, bHeads: Array.from({ length: tt.rounds || 0 }, (_, i) => ({ h: 'T' + (i + 1) })), bNet: s.bMode !== 'brut', bNetCls: s.bMode !== 'brut' ? 'on' : '', bBrutCls: s.bMode === 'brut' ? 'on' : '', setNet: set({ bMode: 'net' }), setBrut: set({ bMode: 'brut' }),

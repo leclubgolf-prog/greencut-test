@@ -103,6 +103,9 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lbr.pin{position:sticky;top:0;z-index:2;background:#3b3216;border:1px solid #ffd166;border-radius:8px;margin:4px 0 6px;box-shadow:0 6px 14px #0008}.lbr.pin .pn{color:#ffd166}
 .clk-more{display:contents}.clk-t{color:#5eead4}
 .playbar{display:none}
+
+/* V69 : état de jeu (jamais cliquable) : « Commencer une partie » (gris) ou « En cours » (turquoise) */
+.gc-state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#cbbfe6;cursor:default;user-select:none;white-space:nowrap;line-height:20px}.gc-state .dot{width:10px;height:10px;border-radius:50%;background:#cbbfe6;flex:none}.gc-state.on{color:#5eead4}.gc-state.on .dot{background:#5eead4;box-shadow:0 0 8px #5eead4}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -228,6 +231,9 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lbr.pin{position:sticky;top:0;z-index:2;background:#3b3216;border:1px solid #ffd166;border-radius:8px;margin:4px 0 6px;box-shadow:0 6px 14px #0008}.lbr.pin .pn{color:#ffd166}
 .clk-more{display:contents}.clk-t{color:#5eead4}
 .playbar{display:none}
+
+/* V69 : état de jeu (jamais cliquable) : « Commencer une partie » (gris) ou « En cours » (turquoise) */
+.gc-state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#cbbfe6;cursor:default;user-select:none;white-space:nowrap;line-height:20px}.gc-state .dot{width:10px;height:10px;border-radius:50%;background:#cbbfe6;flex:none}.gc-state.on{color:#5eead4}.gc-state.on .dot{background:#5eead4;box-shadow:0 0 8px #5eead4}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -257,7 +263,7 @@ a.me:hover{background:#ffd16614}
 .logo{min-height:44px;align-items:center}
 </style>
 <style id="gc-desk">html,body{margin:0;background:#0b0618}body{overflow-x:hidden}#gc-stage{position:relative;margin:0 auto;overflow:hidden}#app{position:absolute;left:0;top:0;transform-origin:0 0}</style>
-<script src="./support.js?v=V68"></script><script src="./engine.js?v=V68"></script>
+<script src="./support.js?v=V69"></script><script src="./engine.js?v=V69"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="gc-stage"><div id="app"></div></div>
 <script id="tv" type="text/plain">
@@ -300,7 +306,7 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <section class="panel hero">
-<div class="row-w"><span class="{{statusCls}}">{{statusChip}}</span><span class="muted sm-t">Tournoi test du Greencut Tour</span></div>
+<div class="row-w"><span class="{{stT.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stT.txt}}</span><span class="muted sm-t">Tournoi test du Greencut Tour</span></div>
 <h1 class="h1">{{tourName}}</h1>
 <div class="row-w"><span class="muted">présenté par</span><a class="pmark dark" href="{{partnerUrl}}" target="_blank" rel="noopener" title="Site officiel Callaway (nouvel onglet)" aria-label="Callaway, site officiel (nouvel onglet)"><b>CALLAWAY</b><i>logo officiel fourni par la marque</i></a></div>
 <p class="muted lead">Du 21 au 24 janvier 2027, la semaine où les pros du DP World Tour jouent ce parcours. Vous jouez sa carte de score réelle : <b class="hi">parcours Majlis, Dubaï · Par 72</b>.</p>
@@ -450,7 +456,7 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <section class="panel hero">
-<div class="row-w"><span class="{{statusCls}}">{{statusChip}}</span><span class="muted sm-t">Tournoi test du Greencut Tour</span></div>
+<div class="row-w"><span class="{{stT.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stT.txt}}</span><span class="muted sm-t">Tournoi test du Greencut Tour</span></div>
 <h1 class="h1">{{tourName}}</h1>
 <div class="row-w"><span class="muted">présenté par</span><a class="pmark dark" href="{{partnerUrl}}" target="_blank" rel="noopener" title="Site officiel Callaway (nouvel onglet)" aria-label="Callaway, site officiel (nouvel onglet)"><b>CALLAWAY</b><i>logo officiel fourni par la marque</i></a></div>
 <p class="muted lead">Du 21 au 24 janvier 2027, la semaine où les pros du DP World Tour jouent ce parcours. Vous jouez sa carte de score réelle : <b class="hi">parcours Majlis, Dubaï · Par 72</b>.</p>
@@ -632,7 +638,7 @@ return {
   showPlayBar: s.scr === 'home' && cp.ok && !s.cardSeen,
   isHome: s.scr === 'home', isBoard: s.scr === 'board', isRules: s.scr === 'rules', isPurse: s.scr === 'purse', isCal: s.scr === 'cal', isCards: s.scr === 'cards', isSc: s.scr === 'sc',
   nav, tabs, gameHref, modeHref: this.tourLink('mode'), resetWallet, demoTxt: f(GreencutEngine.wallet.demo.pts) + ' pts · ' + f(GreencutEngine.wallet.demo.fees) + ' fees', pin: pin || {}, hasPin: !!pin, pinNote, playHref, markPlay, tourName: C.name, partnerUrl: C.partnerUrl, dates: C.dates, me: T.hero.name, golf: T.hero.golf, solde: f(s.w.pts) + ' pts', fees: f(s.w.fees) + ' fees',
-  phaseLbl: U.phaseLabel(T), statusChip: ph > 4 ? 'Tournoi terminé · résultats publiés' : (U.bestCard(T, ph) ? 'Tour ' + ph + ' sur 4 · carte jouée' : (U.canPlay(T).ok ? 'Commencez votre partie' : 'Tour ' + ph + ' sur 4')), statusCls: ph > 4 ? 'chip c-done' : 'chip c-live',
+  phaseLbl: U.phaseLabel(T), stT: GreencutEngine.playStatus().tour,
   nextLbl: U.nextLabel(T), canNext: ph <= 4, isOver: ph > 4, msg: s.msg.map((m) => ({ m })), hasMsg: s.msg.length > 0, next, askReset: s.askReset, wantReset: set({ askReset: true }), noReset: set({ askReset: false }), reset,
   days, meTxt, cutTxt, resTxt, hasRes: !!R, canPlay: cp.ok, cantPlay: !cp.ok, playTxt, whyNot: cp.why, stake, cards, hasCards: cards.length > 0, noCards: cards.length === 0,
   goBoard: go('board'), goCards: go('cards'), goSc: go('sc'), goCal: go('cal'), goPurse: go('purse'), goRules: go('rules'), goHome: go('home'),
