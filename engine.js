@@ -714,7 +714,15 @@ if (myTurn && typeof v.turnTxt === 'string') { const base = v.turnTxt.split(' ·
   if (v.doneCols !== undefined) { v.doneCols = '1fr'; } v.nextFs = '15px'; } }
 // un seul avertissement, après 2 tours d’affilée sans action (V51)
 // fenêtre de mise / fin de partie (V58) : on peut la fermer (✕) ; un bouton la rouvre
-v.gateClose = () => this.setState({ gateHide: true });
+// V68 (retour de Cédric du 29/11) : fermer la fenêtre « Nouvelle partie classique » (ou « Mode tournoi / league · carte du tour n »)
+// confirme qu'on ne rejoint pas la table : retour à l'écran Mode de jeu (partie classique), à la page Greencut Tour ou à la league.
+// Aucune mise n'est engagée tant que la fenêtre est ouverte (jetons déjà rendus en fin de partie ou après un abandon).
+// Partie à plusieurs : inchangé (la fenêtre se ferme et un bouton la rouvre).
+v.gateClose = () => { const k = this.state; if (this._mpOn || this._mpSend || !k.gate || typeof window === 'undefined') { this.setState({ gateHide: true }); return; }
+  const to = k.tour ? (v.tourHref || this.tourLink(k.lg ? 'league' : 'tour')) : this.tourLink('mode');
+  try { if (typeof k.pts === 'number') { WALLET.set({ pts: k.pts, fees: k.fees }); } } catch (x) { /* stockage */ }
+  this._leaving = true; window.location.href = to; };
+v.gateCloseLbl = (this._mpOn || this._mpSend || !s.gate) ? 'Fermer cette fenêtre' : (s.tour ? (s.lg ? 'Fermer : retour à la league' : 'Fermer : retour au Greencut Tour') : 'Fermer : retour au choix du mode de jeu');
 v.gateReopen = () => this.setState({ gateHide: false });
 v.gateReopenLbl = s.tour ? 'Jouer une carte ▶\uFE0E' : 'Nouvelle partie ▶\uFE0E'; // V65 : triangle suivi du sélecteur texte U+FE0E (sinon emoji sur iPhone)
 v.gateHidden = !!(s.gateHide && (v.gate || v.gateOver || v.gateHidden));
@@ -809,7 +817,7 @@ return v;
 leaguePatch(v) {
 const s = this.state; const S = LEAGUE.load(); const ft = LEAGUE.findTour(s.lg); if (!ft) { return v; } const { l, t } = ft; const cp = LEAGUE.canPlay(S, s.lg); const T = LEAGUE.tst(S, s.lg); const U = TOUR; const f = (n) => this.fmt(n);
 const r = Math.max(1, Math.min(T.phase, t.rounds)); const base = this.tourLink('league'); const href = base + (base.indexOf('#') < 0 ? '#l=' + l.id + '/tours' : '');
-Object.assign(v, { tourOn: true, tourHref: href, tourBackLbl: '← Retour à la League', tourGateLbl: '← Retour à la league', modeBadge: 'MODE LEAGUE · ' + COURSE_DATA[l.course].short.toUpperCase(), tourChipLbl: '← League · ' + t.name.replace(/^Coupe /, '') + ' · tour ' + r, tourChipTip: 'Retour à la ' + l.name + ' (la carte en cours n’est pas déposée si vous quittez la table)', tourChip: 'LEAGUE · TOUR ' + r, tourRound: String(r), leagueOn: true });
+Object.assign(v, { tourOn: true, tourHref: href, tourBackLbl: '← Retour à la League', tourGateLbl: '← Retour à la league', modeBadge: 'MODE LEAGUE · ' + COURSE_DATA[l.course].short.toUpperCase(), tourChipLbl: '← League · tour ' + r, tourChipTip: 'Retour à la ' + l.name + ' (la carte en cours n’est pas déposée si vous quittez la table)', tourChip: 'LEAGUE · TOUR ' + r, tourRound: String(r), leagueOn: true });
 const c = s.tourCard; const st = s.pts >= 10000 ? 'Je confirme : 10 000 pts' : 'Convertir 100 fees et jouer'; const crs = COURSE_DATA[l.course];
 if (s.gate) {
   if (!cp.ok && !(s.tourDone && c)) { v.gateTitle = 'Carte de league impossible'; v.gateIntro = cp.why; v.gateTxt = ''; v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; }
@@ -1255,7 +1263,7 @@ const LEAGUE = {
     T.phase = p + 1; if (!msg.length) { msg.push('Tour ' + T.phase + ' ouvert : ' + this.dayTxt(t.start, T.phase - 1) + '.'); } T.log = T.log.concat(msg); this.save(S); return { S, msg }; },
   resetTour(S, tid) { if (S.t) { delete S.t[tid]; } this.save(S); return S; },
   nextLabel(S, t) { const p = this.phaseOf(S, t); if (p === 0) { return 'Passer au tour 1 (' + this.dayTxt(t.start) + ')'; } if (p > t.rounds) { return ''; } if (p === t.rounds) { return 'Clore le tournoi et publier les résultats'; } return (this.cutAfter(t) === p ? 'Publier le cut et passer au tour ' : 'Passer au tour ') + (p + 1) + ' (' + this.dayTxt(t.start, p) + ')'; },
-  phaseTxt(S, t) { const p = this.phaseOf(S, t); if (p === 0) { return 'Avant le tournoi · inscriptions ouvertes'; } if (p > t.rounds) { return 'Tournoi terminé · résultats publiés'; } return 'Tour ' + p + ' en cours · ' + this.dayTxt(t.start, p - 1); },
+  phaseTxt(S, t) { const p = this.phaseOf(S, t); if (p === 0) { return 'Avant le tournoi · inscriptions ouvertes'; } if (p > t.rounds) { return 'Tournoi terminé · résultats publiés'; } return 'Tour ' + p + ' ouvert · ' + this.dayTxt(t.start, p - 1); },
   // classement d'un tour : net (officiel) ou brut ; ligne de cut ; abandons en bas ; pas de colonne points
   standings(S, tid, o) { o = o || {}; const { l, t } = this.findTour(tid); const T = this.tst(S, tid); const P = Math.max(1, Math.min(T.phase, t.rounds)); const view = Math.max(1, Math.min(o.round || P, P)); const mode = o.mode === 'brut' ? 'brut' : 'net';
     const all = this.players(S, l, t); const a = this.cutAfter(t); const cutOn = !!T.cut && view > a;
@@ -1264,9 +1272,12 @@ const LEAGUE = {
     const key = (p, n) => { const x = tot(p, n); const L = p.rounds[Math.min(n, x.k) - 1] || { b9: 99, dep: 9999, net: 0, brut: 0 }; return [x.s, L[mode], L.b9, L.dep]; };
     const live = all.filter((p) => !isAbd(p)); const inQ = cutOn ? live.filter((p) => this.qualified(S, t, p.id)) : live; const outQ = cutOn ? live.filter((p) => !this.qualified(S, t, p.id)) : [];
     const rows = []; const fin = !!T.res && view === t.rounds;
+    // V67 : progression ▲ / régression ▼ depuis le tour précédent (comme au Greencut Tour)
+    const prevPos = {}; if (view >= 2) { const pv = view - 1; live.filter((p) => tot(p, pv).k === pv && (!T.cut || pv <= a || this.qualified(S, t, p.id))).sort((x, y) => TOUR.cmp(key(x, pv), key(y, pv)) || (x.id < y.id ? -1 : 1)).forEach((p, i) => { prevPos[p.id] = i + 1; }); }
     const mk = (p, pos, tie, sect) => { const cells = []; for (let r = 1; r <= t.rounds; r++) { const x = p.rounds[r - 1]; let c = ''; if (r > view) { c = ''; } else if (sect === 'cut' && r > a) { c = 'CUT'; } else if (p.abd && r >= p.abd && p.abd < T.phase) { c = 'ABD'; } else if (x) { c = TOUR.signed(x[mode]); } else { c = r === T.phase ? '—' : ''; } cells.push({ c }); }
       const n = sect === 'cut' ? a : view; const x = tot(p, n); const lot = fin && sect === 'in' && pos ? this.lotFor(t, pos) : '';
-      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: x.k ? TOUR.signed(x.s) : '—', sect, lot, cls: (p.me ? 'mine ' : '') + sect }; };
+      const mv = sect === 'in' && pos && prevPos[p.id] && x.k === view ? prevPos[p.id] - pos : 0;
+      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: x.k ? TOUR.signed(x.s) : '—', thru: x.k, sect, lot, move: mv > 0 ? '▲' + mv : (mv < 0 ? '▼' + (-mv) : ''), moveCls: mv > 0 ? 'up' : (mv < 0 ? 'dn' : ''), cls: (p.me ? 'mine ' : '') + sect }; };
     const place = (list, n, sect, start) => { const has = list.filter((p) => tot(p, n).k > 0); const none = list.filter((p) => tot(p, n).k === 0);
       const ord = has.slice().sort((x, y) => TOUR.cmp(key(x, n), key(y, n)) || (x.id < y.id ? -1 : 1)); let k = (start || 0) + 1;
       ord.forEach((p, i) => { const tie = !fin && ord.some((q, j) => j !== i && tot(q, n).s === tot(p, n).s); const first = ord.findIndex((q) => tot(q, n).s === tot(p, n).s); rows.push(mk(p, fin ? k + i : (start || 0) + first + 1, tie, sect)); });

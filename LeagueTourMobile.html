@@ -144,14 +144,25 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lcard>.btn{margin-top:auto}.lcard .lnext{margin-bottom:4px}
 
 /* V66 : tournoi joué */
-.lbt td{padding:5px 6px}.lbt .pn{font-weight:700;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}.lbt .pg{font-size:12px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
-.lbt tr.mine td{background:#c9d4e326}.lbt tr.mine .pn{color:#ffd166}.lbt th:first-child{width:56px}.lbt th.ctr,.lbt td.ctr{width:64px}.lbt th:nth-child(2){width:auto}.lbt tr.cut td,.lbt tr.abd td{color:#b9acd6}.lbt .plot{font-size:12px;line-height:15px;color:#ffd166}
-.lbt tr.cut1 td,.lbt tr.abd1 td{border-top:2px dashed #ff9ad0}.lbt .plot:empty{display:none}
-.mepin{display:flex;align-items:center;gap:10px;border:1px solid #ffd166;border-radius:10px;padding:6px 12px;background:#ffd16614;flex-wrap:wrap}.mepin b{color:#ffd166}
 .mycards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mycards li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #c9d4e340;border-radius:10px;padding:8px 12px}
 .mycards li.kept{border-color:#5eead4}.mycards li.abd{border-color:#ff9ad0}.mc1,.mc2{display:flex;flex-direction:column;min-width:0}.mc2{align-items:flex-end;text-align:right}.mycards .kp{font-weight:700;font-size:13px}.mycards li.kept .kp{color:#5eead4}.mycards li.abd .kp{color:#ff9ad0}
 .rlots li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px;align-items:baseline}.rlots li.mine .rn{color:#ffd166}.rlots .rl{color:#f3eefc}
 .res-p{border-color:#ffd166}
+
+/* V67 : classement au même design que le Greencut Tour, code couleur argent de la league */
+.lb{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.lbr{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 56px 84px;align-items:center;gap:0 6px;padding:5px 8px;border-bottom:1px solid #ffffff12}
+.lb.r1 .lbr{grid-template-columns:52px 44px minmax(0,1fr) 56px 84px}.lb.r2 .lbr{grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 84px}.lb.r3 .lbr{grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 84px}
+.lbh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9acd6;font-weight:700;border-bottom:1px solid #dfe6f066}
+.c-pos,.c-r{text-align:center;white-space:nowrap}.c-tot{text-align:right;white-space:nowrap}.c-mv{font-size:12px;font-weight:700;white-space:nowrap}.c-mv.up{color:#5eead4}.c-mv.dn{color:#ff7a3d}
+.c-nm{display:flex;flex-direction:column;min-width:0}.c-nm .pn{font-weight:700;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-nm .pg{font-size:12px;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-nm .plot{font-size:12px;line-height:15px;color:#ffd166}.c-nm .plot:empty{display:none}
+.lbr .cc{display:none}
+.lbr.me{background:#dfe6f01f;border-radius:8px}.lbr.me .pn{color:#ffffff}.lbr.out{color:#b9acd6}
+.lbcut{color:#ff7a3d;font-weight:700;border-top:2px dashed #ff7a3d;border-bottom:2px dashed #ff7a3d;text-align:center;font-size:13px;padding:4px}
+.lbabd{color:#b9acd6;font-weight:700;border-top:2px solid #b9acd666;text-align:center;font-size:13px;padding:4px;background:#ffffff08}
+.lbr.pin{position:sticky;top:0;z-index:2;background:#1b2a4d;border:1px solid #dfe6f0;border-radius:8px;margin:4px 0 6px;box-shadow:0 6px 14px #0008}.lbr.pin .pn{color:#ffffff}
+.sep{width:8px}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -217,9 +228,11 @@ a.me:hover{background:#ffd16614}
 .srch input{font-size:16px}
 .lt table th,.lt table td{padding:5px 3px;font-size:12.5px}.lt table th{letter-spacing:0}
 
-.lbt th,.lbt td{padding:4px 3px;font-size:12px}.lbt .pn,.lbt .pg{max-width:120px}.rlots li{grid-template-columns:44px minmax(0,1fr)}.rlots .rl{grid-column:2}.mc2{align-items:flex-start;text-align:left}
+.rlots li{grid-template-columns:44px minmax(0,1fr)}.rlots .rl{grid-column:2}.mc2{align-items:flex-start;text-align:left}
 
 .clock .btn{white-space:normal;max-width:100%;height:auto;min-height:44px;line-height:22px;padding:6px 12px;text-align:left}
+
+.lbr,.lb.r1 .lbr,.lb.r2 .lbr,.lb.r3 .lbr{grid-template-columns:38px 30px minmax(0,1fr) 40px 58px;padding:5px 4px;gap:0 4px}.lbr .rc{display:none}.lbr .cc{display:block}.lbh{font-size:11px;letter-spacing:0}.sep{width:2px}
 </style>
 <style media="(orientation: landscape)" data-o="h">body{margin:0;background:#0b0618}
 .gt{background:#071029!important;font-family:"Titillium Web",system-ui,sans-serif;color:#f3eefc;background:#0b0618;font-size:15px;line-height:22px;display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -359,14 +372,25 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lcard>.btn{margin-top:auto}.lcard .lnext{margin-bottom:4px}
 
 /* V66 : tournoi joué */
-.lbt td{padding:5px 6px}.lbt .pn{font-weight:700;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}.lbt .pg{font-size:12px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
-.lbt tr.mine td{background:#c9d4e326}.lbt tr.mine .pn{color:#ffd166}.lbt th:first-child{width:56px}.lbt th.ctr,.lbt td.ctr{width:64px}.lbt th:nth-child(2){width:auto}.lbt tr.cut td,.lbt tr.abd td{color:#b9acd6}.lbt .plot{font-size:12px;line-height:15px;color:#ffd166}
-.lbt tr.cut1 td,.lbt tr.abd1 td{border-top:2px dashed #ff9ad0}.lbt .plot:empty{display:none}
-.mepin{display:flex;align-items:center;gap:10px;border:1px solid #ffd166;border-radius:10px;padding:6px 12px;background:#ffd16614;flex-wrap:wrap}.mepin b{color:#ffd166}
 .mycards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mycards li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #c9d4e340;border-radius:10px;padding:8px 12px}
 .mycards li.kept{border-color:#5eead4}.mycards li.abd{border-color:#ff9ad0}.mc1,.mc2{display:flex;flex-direction:column;min-width:0}.mc2{align-items:flex-end;text-align:right}.mycards .kp{font-weight:700;font-size:13px}.mycards li.kept .kp{color:#5eead4}.mycards li.abd .kp{color:#ff9ad0}
 .rlots li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px;align-items:baseline}.rlots li.mine .rn{color:#ffd166}.rlots .rl{color:#f3eefc}
 .res-p{border-color:#ffd166}
+
+/* V67 : classement au même design que le Greencut Tour, code couleur argent de la league */
+.lb{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.lbr{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 56px 84px;align-items:center;gap:0 6px;padding:5px 8px;border-bottom:1px solid #ffffff12}
+.lb.r1 .lbr{grid-template-columns:52px 44px minmax(0,1fr) 56px 84px}.lb.r2 .lbr{grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 84px}.lb.r3 .lbr{grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 84px}
+.lbh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9acd6;font-weight:700;border-bottom:1px solid #dfe6f066}
+.c-pos,.c-r{text-align:center;white-space:nowrap}.c-tot{text-align:right;white-space:nowrap}.c-mv{font-size:12px;font-weight:700;white-space:nowrap}.c-mv.up{color:#5eead4}.c-mv.dn{color:#ff7a3d}
+.c-nm{display:flex;flex-direction:column;min-width:0}.c-nm .pn{font-weight:700;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-nm .pg{font-size:12px;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-nm .plot{font-size:12px;line-height:15px;color:#ffd166}.c-nm .plot:empty{display:none}
+.lbr .cc{display:none}
+.lbr.me{background:#dfe6f01f;border-radius:8px}.lbr.me .pn{color:#ffffff}.lbr.out{color:#b9acd6}
+.lbcut{color:#ff7a3d;font-weight:700;border-top:2px dashed #ff7a3d;border-bottom:2px dashed #ff7a3d;text-align:center;font-size:13px;padding:4px}
+.lbabd{color:#b9acd6;font-weight:700;border-top:2px solid #b9acd666;text-align:center;font-size:13px;padding:4px;background:#ffffff08}
+.lbr.pin{position:sticky;top:0;z-index:2;background:#1b2a4d;border:1px solid #dfe6f0;border-radius:8px;margin:4px 0 6px;box-shadow:0 6px 14px #0008}.lbr.pin .pn{color:#ffffff}
+.sep{width:8px}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -420,12 +444,13 @@ a.me:hover{background:#ffd16614}
 .reg{grid-template-columns:repeat(3,minmax(0,1fr))}.rules5 li{grid-template-columns:140px minmax(0,1fr)}
 .days4{gap:8px}
 
-.lbt th,.lbt td{padding:4px 4px;font-size:12.5px}.lbt .pn,.lbt .pg{max-width:200px}
 
 .clock .btn{white-space:normal;max-width:100%;height:auto;line-height:22px}
+
+.lbr{padding:3px 6px;grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 50px 70px}.lb.r1 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 70px}.lb.r2 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 70px}.lb.r3 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 70px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V66"></script><script src="./engine.js?v=V66"></script>
+<script src="./support.js?v=V68"></script><script src="./engine.js?v=V68"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -590,17 +615,16 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{tabBoard}}" hint-placeholder-val="{{ false }}">
 <section class="panel">
-<h2 class="h2">Classement</h2>
-<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note">Le classement s’ouvre au tour 1, le {{firstDay}} : officiel au net, avec la vue brute pour information, la ligne de cut et votre ligne en haut.</p>
+<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><h2 class="h2">Classement</h2><p class="note">Le classement s’ouvre au tour 1, le {{firstDay}} : officiel au net, avec la vue brute pour information, la ligne de cut et votre ligne en haut.</p>
 <div class="lbl">{{regTitle}}</div>
 <ul class="reg"><sc-for list="{{regList}}" as="r" hint-placeholder-count="9"><li class="{{r.cls}}"><b>{{r.name}}</b><span class="muted sm-t">{{r.golf}}</span></li></sc-for></ul></sc-if>
 <sc-if value="{{started}}" hint-placeholder-val="{{ false }}">
-<div class="bhead"><div class="row-w"><sc-for list="{{rTabs}}" as="b" hint-placeholder-count="2"><button class="tab {{b.cls}}" onClick="{{b.go}}">{{b.label}}</button></sc-for></div><div class="row-w"><button class="tab {{bNetCls}}" onClick="{{setNet}}">Net</button><button class="tab {{bBrutCls}}" onClick="{{setBrut}}">Brut</button></div></div>
-<div class="lbl">{{bTitle}}</div>
-<p class="p sm-t muted">{{cutLineTxt}} Tirets roses : sous la ligne, cut manqué puis abandons (ABD). Net = coups + bonus de jetons, par rapport au par. Départage : brut cumulé, net du dernier tour, 9 derniers trous, heure de dépôt.</p>
-<sc-if value="{{hasMeRow}}" hint-placeholder-val="{{ false }}"><div class="mepin"><span class="lbl">Votre ligne</span><b>{{meRow.pos}}</b><span>{{meRow.name}}</span><b>{{meRow.tot}}</b></div></sc-if>
-<div class="tbl-w"><table class="lbt" aria-label="Classement du tournoi"><thead><tr><th class="ctr">Pos</th><th>Joueur</th><sc-for list="{{bHeads}}" as="h" hint-placeholder-count="4"><th class="ctr">{{h.h}}</th></sc-for><th class="ctr">Total</th></tr></thead>
-<tbody><sc-for list="{{bRows}}" as="r" hint-placeholder-count="12"><tr class="{{r.cls}}"><td class="ctr"><b>{{r.pos}}</b></td><td><div class="pn">{{r.name}}</div><div class="pg muted">{{r.golf}}</div><div class="plot">{{r.lot}}</div></td><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><td class="ctr">{{c.c}}</td></sc-for><td class="ctr"><b>{{r.tot}}</b></td></tr></sc-for></tbody></table></div>
+<div class="bhead"><h2 class="h2">{{bTitle}}</h2><div class="row-w"><sc-for list="{{rTabs}}" as="b" hint-placeholder-count="2"><button class="tab {{b.cls}}" onClick="{{b.go}}">{{b.label}}</button></sc-for><span class="sep"></span><button class="tab {{bNetCls}}" onClick="{{setNet}}">NET</button><button class="tab {{bBrutCls}}" onClick="{{setBrut}}">BRUT</button></div></div>
+<p class="muted sm-t">{{boardNote}}</p>
+<div class="lb {{rCls}}" role="table" aria-label="Classement du tournoi"><div class="lbr lbh" role="row"><span class="c-pos">Pos</span><span class="c-mv"></span><span class="c-nm">Joueur</span><sc-for list="{{bHeads}}" as="h" hint-placeholder-count="4"><span class="c-r rc">{{h.h}}</span></sc-for><span class="c-r cc">{{curLbl}}</span><span class="c-tot">Total {{modeLbl}}</span></div>
+<sc-if value="{{hasMeRow}}" hint-placeholder-val="{{ false }}"><div class="lbr me pin" role="row" aria-label="Votre position"><span class="c-pos b">{{pin.pos}}</span><span class="c-mv {{pin.moveCls}}">{{pin.move}}</span><span class="c-nm"><span class="pn">Vous · {{pin.name}}</span><span class="muted pg">{{pin.note}}</span></span><sc-for list="{{pin.cells}}" as="c" hint-placeholder-count="4"><span class="c-r rc">{{c.c}}</span></sc-for><span class="c-r cc">{{pin.cur}}</span><span class="c-tot b">{{pin.tot}}</span></div></sc-if>
+<sc-for list="{{bRows}}" as="r" hint-placeholder-count="12"><sc-if value="{{r.cutBefore}}" hint-placeholder-val="{{ false }}"><div class="lbcut">Ligne du cut · non qualifiés dessous</div></sc-if><sc-if value="{{r.abdBefore}}" hint-placeholder-val="{{ false }}"><div class="lbabd">Abandons (ABD) · aucun lot</div></sc-if><div class="lbr {{r.rc}}" role="row"><span class="c-pos b">{{r.pos}}</span><span class="c-mv {{r.moveCls}}">{{r.move}}</span><span class="c-nm"><span class="pn">{{r.name}}</span><span class="muted pg">{{r.golf}}</span><span class="plot">{{r.lot}}</span></span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><span class="c-r rc">{{c.c}}</span></sc-for><span class="c-r cc">{{r.cur}}</span><span class="c-tot b">{{r.tot}}</span></div></sc-for></div>
+<p class="muted sm-t">▲ ▼ : places gagnées ou perdues depuis le tour précédent. Net = coups + bonus de jetons, par rapport au par. Départage : brut cumulé, net du dernier tour, 9 derniers trous, heure de dépôt.</p>
 </sc-if>
 </section>
 </sc-if>
@@ -812,17 +836,16 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{tabBoard}}" hint-placeholder-val="{{ false }}">
 <section class="panel">
-<h2 class="h2">Classement</h2>
-<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note">Le classement s’ouvre au tour 1, le {{firstDay}} : officiel au net, avec la vue brute pour information, la ligne de cut et votre ligne en haut.</p>
+<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><h2 class="h2">Classement</h2><p class="note">Le classement s’ouvre au tour 1, le {{firstDay}} : officiel au net, avec la vue brute pour information, la ligne de cut et votre ligne en haut.</p>
 <div class="lbl">{{regTitle}}</div>
 <ul class="reg"><sc-for list="{{regList}}" as="r" hint-placeholder-count="9"><li class="{{r.cls}}"><b>{{r.name}}</b><span class="muted sm-t">{{r.golf}}</span></li></sc-for></ul></sc-if>
 <sc-if value="{{started}}" hint-placeholder-val="{{ false }}">
-<div class="bhead"><div class="row-w"><sc-for list="{{rTabs}}" as="b" hint-placeholder-count="2"><button class="tab {{b.cls}}" onClick="{{b.go}}">{{b.label}}</button></sc-for></div><div class="row-w"><button class="tab {{bNetCls}}" onClick="{{setNet}}">Net</button><button class="tab {{bBrutCls}}" onClick="{{setBrut}}">Brut</button></div></div>
-<div class="lbl">{{bTitle}}</div>
-<p class="p sm-t muted">{{cutLineTxt}} Tirets roses : sous la ligne, cut manqué puis abandons (ABD). Net = coups + bonus de jetons, par rapport au par. Départage : brut cumulé, net du dernier tour, 9 derniers trous, heure de dépôt.</p>
-<sc-if value="{{hasMeRow}}" hint-placeholder-val="{{ false }}"><div class="mepin"><span class="lbl">Votre ligne</span><b>{{meRow.pos}}</b><span>{{meRow.name}}</span><b>{{meRow.tot}}</b></div></sc-if>
-<div class="tbl-w"><table class="lbt" aria-label="Classement du tournoi"><thead><tr><th class="ctr">Pos</th><th>Joueur</th><sc-for list="{{bHeads}}" as="h" hint-placeholder-count="4"><th class="ctr">{{h.h}}</th></sc-for><th class="ctr">Total</th></tr></thead>
-<tbody><sc-for list="{{bRows}}" as="r" hint-placeholder-count="12"><tr class="{{r.cls}}"><td class="ctr"><b>{{r.pos}}</b></td><td><div class="pn">{{r.name}}</div><div class="pg muted">{{r.golf}}</div><div class="plot">{{r.lot}}</div></td><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><td class="ctr">{{c.c}}</td></sc-for><td class="ctr"><b>{{r.tot}}</b></td></tr></sc-for></tbody></table></div>
+<div class="bhead"><h2 class="h2">{{bTitle}}</h2><div class="row-w"><sc-for list="{{rTabs}}" as="b" hint-placeholder-count="2"><button class="tab {{b.cls}}" onClick="{{b.go}}">{{b.label}}</button></sc-for><span class="sep"></span><button class="tab {{bNetCls}}" onClick="{{setNet}}">NET</button><button class="tab {{bBrutCls}}" onClick="{{setBrut}}">BRUT</button></div></div>
+<p class="muted sm-t">{{boardNote}}</p>
+<div class="lb {{rCls}}" role="table" aria-label="Classement du tournoi"><div class="lbr lbh" role="row"><span class="c-pos">Pos</span><span class="c-mv"></span><span class="c-nm">Joueur</span><sc-for list="{{bHeads}}" as="h" hint-placeholder-count="4"><span class="c-r rc">{{h.h}}</span></sc-for><span class="c-r cc">{{curLbl}}</span><span class="c-tot">Total {{modeLbl}}</span></div>
+<sc-if value="{{hasMeRow}}" hint-placeholder-val="{{ false }}"><div class="lbr me pin" role="row" aria-label="Votre position"><span class="c-pos b">{{pin.pos}}</span><span class="c-mv {{pin.moveCls}}">{{pin.move}}</span><span class="c-nm"><span class="pn">Vous · {{pin.name}}</span><span class="muted pg">{{pin.note}}</span></span><sc-for list="{{pin.cells}}" as="c" hint-placeholder-count="4"><span class="c-r rc">{{c.c}}</span></sc-for><span class="c-r cc">{{pin.cur}}</span><span class="c-tot b">{{pin.tot}}</span></div></sc-if>
+<sc-for list="{{bRows}}" as="r" hint-placeholder-count="12"><sc-if value="{{r.cutBefore}}" hint-placeholder-val="{{ false }}"><div class="lbcut">Ligne du cut · non qualifiés dessous</div></sc-if><sc-if value="{{r.abdBefore}}" hint-placeholder-val="{{ false }}"><div class="lbabd">Abandons (ABD) · aucun lot</div></sc-if><div class="lbr {{r.rc}}" role="row"><span class="c-pos b">{{r.pos}}</span><span class="c-mv {{r.moveCls}}">{{r.move}}</span><span class="c-nm"><span class="pn">{{r.name}}</span><span class="muted pg">{{r.golf}}</span><span class="plot">{{r.lot}}</span></span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><span class="c-r rc">{{c.c}}</span></sc-for><span class="c-r cc">{{r.cur}}</span><span class="c-tot b">{{r.tot}}</span></div></sc-for></div>
+<p class="muted sm-t">▲ ▼ : places gagnées ou perdues depuis le tour précédent. Net = coups + bonus de jetons, par rapport au par. Départage : brut cumulé, net du dernier tour, 9 derniers trous, heure de dépôt.</p>
 </sc-if>
 </section>
 </sc-if>
@@ -927,15 +950,18 @@ const playCard = () => { const S2 = L.load(); const c = L.canPlay(S2, tt.id); if
 const bd = X && X.p >= 1 ? L.standings(S, tt.id, { round: s.bRound || 0, mode: s.bMode }) : null;
 const ord = (n) => n + (n === 1 ? 'er' : 'e');
 const rTabs = bd ? Array.from({ length: Math.min(X.p, tt.rounds) }, (_, i) => ({ label: 'Tour ' + (i + 1), cls: bd.view === i + 1 ? 'on' : '', go: () => this.setState({ bRound: i + 1 }) })) : [];
-const bRows = bd ? bd.rows.map((r, i) => ({ pos: r.pos || (r.sect === 'abd' ? 'ABD' : '—'), name: r.me ? r.name + ' (vous)' : r.name, golf: r.golf, cells: r.cells.slice(0, tt.rounds), tot: r.tot, lot: r.lot, cls: r.cls + (bd.cutOn && i === bd.nIn && r.sect !== 'in' ? ' cut1' : '') + (r.sect === 'abd' && i > 0 && bd.rows[i - 1].sect !== 'abd' ? ' abd1' : '') })) : [];
+const sepCut = bd && bd.cutOn ? bd.nIn : -1; const sepAbd = bd ? bd.rows.findIndex((r) => r.sect === 'abd') : -1;
+const rowOf = (r) => ({ pos: r.pos || (r.sect === 'abd' ? 'ABD' : '—'), move: r.move, moveCls: r.moveCls, name: r.name, golf: r.golf, cells: r.cells.slice(0, tt.rounds), cur: r.cells[bd.view - 1] ? r.cells[bd.view - 1].c : '', tot: r.tot, lot: r.lot });
+const bRows = bd ? bd.rows.map((r, i) => Object.assign(rowOf(r), { rc: 'row' + (r.me ? ' me' : '') + (r.sect !== 'in' ? ' out' : ''), cutBefore: i === sepCut && sepCut > 0, abdBefore: i === sepAbd && sepAbd >= 0 })) : [];
 const meRow = bd && bd.me ? bd.me : null;
+const pin = meRow ? Object.assign(rowOf(meRow), { note: (meRow.golf || '') + (meRow.sect === 'abd' ? ' · Abandon (ABD)' : (meRow.sect === 'cut' ? ' · Cut manqué' : (meRow.thru ? '' : ' · Pas encore de carte jouée'))) }) : { cells: [] };
 const myPosTxt = !X || X.p < 1 || !tt.inn ? '' : (meRow && meRow.sect === 'abd' ? 'Abandon (ABD) : vous ne jouez plus ce tournoi.' : (meRow && meRow.sect === 'cut' ? 'Cut manqué : vous terminez à ' + meRow.tot + ' après le tour ' + L.cutAfter(tt) + '.' : (meRow && meRow.tot !== '—' ? 'Votre position : ' + meRow.pos + (/^T/.test(meRow.pos) ? ' (ex æquo)' : '') + ' à ' + meRow.tot + (X.fin ? ' · classement final' : ' · après le tour ' + bd.view) : 'Pas encore de carte déposée pour ce tournoi.')));
 const myCards = []; if (X) { for (let r = 1; r <= tt.rounds; r++) { const cs = (X.T.cards[r] || []).filter((c) => c.done); const b = L.bestCard(S, tt, r); cs.forEach((c) => { myCards.push({ r: 'Tour ' + r + ' · carte ' + c.n, when: L.dayTxt(tt.start, r - 1) + ' · déposée à ' + GreencutEngine.tour.hhmm(c.dep), net: TOURS(c.net), brut: TOURS(c.brut), bonus: TOURS(c.bonus), kept: b === c, keptLbl: b === c ? 'Retenue ✓' : 'Non retenue', cls: b === c ? 'kept' : '' }); }); if (X.T.abd === r) { myCards.push({ r: 'Tour ' + r, when: L.dayTxt(tt.start, r - 1), net: 'ABD', brut: '', bonus: '', kept: false, keptLbl: 'Abandon', cls: 'abd' }); } } }
 const R = X && X.R; const res = !R ? null : { winner: R.winner + ' · ' + TOURS(R.winnerNet), lots: R.lots.map((x) => ({ pos: ord(x.pos), name: x.id === 'me' ? x.name + ' (vous)' : x.name, golf: x.golf, lot: x.lot, net: TOURS(x.net), cls: x.id === 'me' ? 'mine' : '' })), draws: R.draws.map((x) => ({ name: x.id === 'me' ? x.name + ' (vous)' : x.name, golf: x.golf, lot: x.lot, cls: x.id === 'me' ? 'mine' : '' })), pool: R.drawPool,
   hero: R.heroPos ? 'Vous terminez ' + ord(R.heroPos) + ' sur ' + R.finishers + '.' + (R.heroLot ? ' Votre lot : ' + R.heroLot + ' (à retirer au ' + l.golf + ' sur présentation de votre carte LeClub Golf).' : '') + (R.heroDraw ? ' Tiré(e) au sort : ' + R.heroDraw + ' !' : '') : (tt.inn ? 'Vous n’êtes pas classé(e) à l’arrivée (cut manqué ou abandon).' : 'Vous n’étiez pas inscrit(e) à ce tournoi.') };
 const playTitle = !X ? '' : (X.fin ? 'Tournoi terminé' : (X.p === 0 ? 'Jouer ma carte du tour 1' : (X.cp.ok ? 'Jouer ma carte du tour ' + X.p : 'Plus de carte à jouer au tour ' + X.p)));
 const playTxt = !X ? '' : (X.p === 0 ? 'À partir du ' + (tt.days[0] ? tt.days[0].txt : '') + '. Une carte = une partie Greencut de 18 trous sur le parcours du golf, à une table de 4 à 6 joueurs ; seule votre meilleure carte du tour (au net) compte.' : (X.fin ? 'Les résultats sont publiés ci-dessous et dans l’onglet Classement.' : (X.cp.ok ? 'Aujourd’hui, ' + L.dayTxt(tt.start, X.p - 1) + ' : jouez autant de cartes que vous voulez jusqu’à 23:59 ; seule la meilleure au net compte. Sans carte déposée : abandon (ABD).' : X.cp.why)));
-const phaseChip = !X ? '' : (X.p === 0 ? (tt.regOpen ? 'Inscriptions ouvertes' : 'Inscriptions closes') : (X.fin ? 'Tournoi terminé' : 'Tour ' + X.p + ' en cours'));
+const phaseChip = !X ? '' : (X.p === 0 ? (tt.regOpen ? 'Inscriptions ouvertes' : 'Inscriptions closes') : (X.fin ? 'Tournoi terminé' : (L.bestCard(S, tt, X.p) ? 'Tour ' + X.p + ' · carte jouée' : (X.cp.ok ? 'Commencez votre partie' : 'Tour ' + X.p))));
 const rules = !l ? [] : [
   ['Tours', tt.roundsTxt + ', un par jour, jours consécutifs (' + tt.dates + ').'], ['Accès', 'Membres validés de la league, inscrits au tournoi (' + tt.places + ' places, premier inscrit premier servi, liste d’attente au-delà).'],
   ['Parcours', 'La carte de score du golf (' + info.name + ', Par ' + info.par + '), validée par Greencut.' + (l.holes === 9 ? ' Golf de 9 trous joué deux fois : une vraie carte de 18 trous.' : '')],
@@ -984,8 +1010,8 @@ return {
   notStarted: !X || X.p === 0, started: !!(X && X.p >= 1), finished: !!(X && X.fin), res: res || { lots: [], draws: [], winner: '', hero: '', pool: 0 }, hasResDraw: !!(res && res.draws.length),
   cutLineTxt: bd && bd.cutOn ? 'Ligne de cut : ' + bd.cutN + ' joueurs qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '.' : (tt.cut ? 'Le cut sera fait à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cutTxt.replace(/^Cut : /, '') : 'Sans cut : tous les inscrits jouent tous les tours.'),
   rTabs, bRows, bHeads: Array.from({ length: tt.rounds || 0 }, (_, i) => ({ h: 'T' + (i + 1) })), bNet: s.bMode !== 'brut', bNetCls: s.bMode !== 'brut' ? 'on' : '', bBrutCls: s.bMode === 'brut' ? 'on' : '', setNet: set({ bMode: 'net' }), setBrut: set({ bMode: 'brut' }),
-  bTitle: bd ? (bd.fin ? 'Classement final' : 'Classement après le tour ' + bd.view + (bd.view === X.p && !X.fin ? ' (en cours)' : '')) + (s.bMode === 'brut' ? ' · brut (pour information)' : ' · net (officiel)') : '',
-  meRow: meRow ? { pos: meRow.pos || '—', tot: meRow.tot, name: meRow.name } : { pos: '', tot: '', name: '' }, hasMeRow: !!meRow,
+  bTitle: bd ? (bd.fin ? 'Classement final' : 'Classement après le tour ' + bd.view + (bd.view === X.p && !X.fin ? ' (en cours)' : '')) + (s.bMode === 'brut' ? ' · brut' : '') : '',
+  pin, rCls: 'r' + (tt.rounds || 1), curLbl: bd ? 'T' + bd.view : '', modeLbl: s.bMode === 'brut' ? 'BRUT' : 'NET', boardNote: bd ? (bd.cutOn ? 'Ligne du cut : ' + bd.cutN + ' qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '. ' : (tt.cut ? 'Cut à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cut + ' qualifiés. ' : 'Sans cut : tous les inscrits jouent tous les tours. ')) + bd.total + ' inscrits · ' + bd.rows.filter((r) => r.sect === 'abd').length + ' abandon(s). ' + (bd.fin ? 'Classement final au net.' : 'Classement officiel au net, brut pour information.') : '', hasMeRow: !!meRow,
   myCards, hasCards: myCards.length > 0, noCards: myCards.length === 0,
   nextLbl: X ? L.nextLabel(S, tt) : '', hasNext: !!(X && !X.fin), clkAdvance: () => { const r = L.advance(L.load(), tt.id); this.setState({ S: L.load(), msg: ['TEST : ' + r.msg.join(' ')], bRound: 0 }); },
   askTReset: !!s.askTReset, wantTReset: set({ askTReset: true }), noTReset: set({ askTReset: false }),

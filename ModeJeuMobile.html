@@ -152,7 +152,7 @@ a.me:hover{background:#ffd16614}
 .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card .sub{display:none}.h3{font-size:19px}.pts{font-size:12.5px;line-height:17px;padding-left:16px}.stx{font-size:12px;line-height:16px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V66"></script><script src="./engine.js?v=V66"></script>
+<script src="./support.js?v=V68"></script><script src="./engine.js?v=V68"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -279,7 +279,7 @@ const low = W.low(s.w);
 return {
   ...this.navMenu(s.menu, () => this.setState({ menu: !this.state.menu })), solde: f(s.w.pts) + ' pts',
   classicHref: this.tourLink('classic'), tourHref: this.tourLink('tour'), tourName: C.name, dates: C.dates,
-  statusChip: ph > 4 ? 'Terminé' : 'Tour ' + ph + ' en cours', statusCls: ph > 4 ? 'chip c-done' : 'chip c-live', tourStatus,
+  statusChip: ph > 4 ? 'Terminé' : (U.bestCard(T, ph) ? 'Tour ' + ph + ' · carte jouée' : (cp.ok ? 'Commencez votre partie' : 'Tour ' + ph)), statusCls: ph > 4 ? 'chip c-done' : 'chip c-live', tourStatus,
   ptsTxt: f(s.w.pts) + ' pts', feesTxt: f(s.w.fees) + ' fees', low, demoTxt: f(W.demo.pts) + ' pts · ' + f(W.demo.fees) + ' fees',
   walletNote: 'Le même solde sert aux trois modes. Chaque partie ou carte de tournoi engage une mise de 10 000 pts, avec votre accord ; sous 10 000 pts, vous convertissez 100 fees en 10 000 pts.',
   resetWallet: () => { const w = W.reset(); this.setState({ w, msg: 'Solde de démonstration remis : ' + f(w.pts) + ' pts et ' + f(w.fees) + ' fees.' }); },

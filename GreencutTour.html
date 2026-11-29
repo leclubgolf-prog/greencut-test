@@ -257,7 +257,7 @@ a.me:hover{background:#ffd16614}
 .logo{min-height:44px;align-items:center}
 </style>
 <style id="gc-desk">html,body{margin:0;background:#0b0618}body{overflow-x:hidden}#gc-stage{position:relative;margin:0 auto;overflow:hidden}#app{position:absolute;left:0;top:0;transform-origin:0 0}</style>
-<script src="./support.js?v=V66"></script><script src="./engine.js?v=V66"></script>
+<script src="./support.js?v=V68"></script><script src="./engine.js?v=V68"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="gc-stage"><div id="app"></div></div>
 <script id="tv" type="text/plain">
@@ -592,7 +592,7 @@ const tabs = [['home', 'Accueil'], ['board', 'Classement'], ['rules', 'Règles']
 const gameHref = this.tourLink('game'); const playHref = gameHref + (gameHref.indexOf('?') >= 0 ? '&' : '?') + 'tour=1';
 const markPlay = () => { try { localStorage.setItem('greencut.tourgo', '1'); } catch (x) { /* rien */ } };
 // jours (tuiles) : terminé / en cours / à venir
-const days = C.days.map((d, i) => { const r = i + 1; const state = ph > r ? 'Terminé' : (ph === r ? 'En cours' : 'À venir'); const mine = T.hero.abd && r >= T.hero.abd ? 'ABD' : (U.bestCard(T, r) ? U.signed(U.bestCard(T, r).net) : (ph > r ? (r >= 3 && T.cut && !U.qualified(T, 'me') ? 'CUT' : '—') : ''));
+const days = C.days.map((d, i) => { const r = i + 1; const state = ph > r ? 'Terminé' : (ph === r ? 'Aujourd’hui' : 'À venir'); const mine = T.hero.abd && r >= T.hero.abd ? 'ABD' : (U.bestCard(T, r) ? U.signed(U.bestCard(T, r).net) : (ph > r ? (r >= 3 && T.cut && !U.qualified(T, 'me') ? 'CUT' : '—') : ''));
   return { d: C.dayShort[i] + ' ' + (21 + i) + ' janv.', r: 'Tour ' + r, state, cls: ph === r ? 'c-live' : (ph > r ? 'c-done' : 'c-soon'), who: r <= 2 ? 'Tous les inscrits' : '50 qualifiés', mine: mine ? 'Ma carte : ' + mine : '', cut: r === 2, box: ph === r ? 'day on' : 'day' }; });
 // ma situation
 const meTxt = !me ? '' : (me.sect === 'abd' ? 'Abandon (ABD) au tour ' + T.hero.abd + ' : fin du tournoi pour vous, sans dotation.' : (me.sect === 'cut' ? 'Cut manqué : vous terminez ' + me.pos + ' des non-qualifiés à ' + me.tot + '.' : (me.thru ? 'Vous êtes ' + me.pos + ' à ' + me.tot + ' après ' + me.thru + ' tour' + (me.thru > 1 ? 's' : '') + '.' : 'Vous n’avez pas encore de carte dans ce tournoi.')));
@@ -632,7 +632,7 @@ return {
   showPlayBar: s.scr === 'home' && cp.ok && !s.cardSeen,
   isHome: s.scr === 'home', isBoard: s.scr === 'board', isRules: s.scr === 'rules', isPurse: s.scr === 'purse', isCal: s.scr === 'cal', isCards: s.scr === 'cards', isSc: s.scr === 'sc',
   nav, tabs, gameHref, modeHref: this.tourLink('mode'), resetWallet, demoTxt: f(GreencutEngine.wallet.demo.pts) + ' pts · ' + f(GreencutEngine.wallet.demo.fees) + ' fees', pin: pin || {}, hasPin: !!pin, pinNote, playHref, markPlay, tourName: C.name, partnerUrl: C.partnerUrl, dates: C.dates, me: T.hero.name, golf: T.hero.golf, solde: f(s.w.pts) + ' pts', fees: f(s.w.fees) + ' fees',
-  phaseLbl: U.phaseLabel(T), statusChip: ph > 4 ? 'Tournoi terminé · résultats publiés' : 'Tournoi en cours · tour ' + ph + ' sur 4', statusCls: ph > 4 ? 'chip c-done' : 'chip c-live',
+  phaseLbl: U.phaseLabel(T), statusChip: ph > 4 ? 'Tournoi terminé · résultats publiés' : (U.bestCard(T, ph) ? 'Tour ' + ph + ' sur 4 · carte jouée' : (U.canPlay(T).ok ? 'Commencez votre partie' : 'Tour ' + ph + ' sur 4')), statusCls: ph > 4 ? 'chip c-done' : 'chip c-live',
   nextLbl: U.nextLabel(T), canNext: ph <= 4, isOver: ph > 4, msg: s.msg.map((m) => ({ m })), hasMsg: s.msg.length > 0, next, askReset: s.askReset, wantReset: set({ askReset: true }), noReset: set({ askReset: false }), reset,
   days, meTxt, cutTxt, resTxt, hasRes: !!R, canPlay: cp.ok, cantPlay: !cp.ok, playTxt, whyNot: cp.why, stake, cards, hasCards: cards.length > 0, noCards: cards.length === 0,
   goBoard: go('board'), goCards: go('cards'), goSc: go('sc'), goCal: go('cal'), goPurse: go('purse'), goRules: go('rules'), goHome: go('home'),
