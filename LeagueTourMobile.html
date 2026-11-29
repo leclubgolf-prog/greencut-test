@@ -171,6 +171,16 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 /* V71 : cut provisoire (ligne dans le classement + statut sur la ligne « Vous ») */
 .lbproj{color:#ff7a3d;font-weight:700;border-top:2px dashed #ff7a3d;text-align:center;font-size:13px;padding:4px;margin-top:2px}
 .cutst{display:block;font-size:12px;font-weight:700;margin-top:2px;white-space:normal}.cutst.cin{color:#0b7a62}.cutst.cline{color:#8a5a00}.cutst.cout{color:#c0391b}
+/* V72 : accueil de la league au format du Greencut Tour, 3 blocs bien distincts (bleu nuit profond, ardoise, bleu vif) */
+.lg-hero{background:#071230;border:1px solid #dfe6f066}
+.lg-sit{background:#1d2b48;border:1px solid #9fb0cc88}
+.lg-play{background:#0f2d6b;border:1px solid #6f9bff88}
+.silv{color:#dfe6f0}
+.lgmark{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #dfe6f0aa;border-radius:6px;padding:3px 14px;min-height:44px;background:#0a1736}
+.lgmark b{font-weight:700;font-size:16px;letter-spacing:.08em;color:#fff;line-height:22px;text-transform:uppercase}
+.lgmark i{font-style:normal;font-size:11px;letter-spacing:.04em;color:#c9d4e3;line-height:14px}
+.lg-sit .btn-s{border-color:#dfe6f0}
+.lg-hero .day.on{border-color:#5eead4;background:#5eead40f}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -241,6 +251,9 @@ a.me:hover{background:#ffd16614}
 .clock .btn{white-space:normal;max-width:100%;height:auto;min-height:44px;line-height:22px;padding:6px 12px;text-align:left}
 
 .lbr,.lb.r1 .lbr,.lb.r2 .lbr,.lb.r3 .lbr{grid-template-columns:38px 30px minmax(0,1fr) 40px 58px;padding:5px 4px;gap:0 4px}.lbr .rc{display:none}.lbr .cc{display:block}.lbh{font-size:11px;letter-spacing:0}.sep{width:2px}
+
+/* V72 : marque du golf compacte */
+.lgmark{min-height:36px;padding:2px 10px}.lgmark b{font-size:13px;letter-spacing:.04em;line-height:18px}.lgmark i{font-size:10px;line-height:12px}
 </style>
 <style media="(orientation: landscape)" data-o="h">body{margin:0;background:#0b0618}
 .gt{background:#071029!important;font-family:"Titillium Web",system-ui,sans-serif;color:#f3eefc;background:#0b0618;font-size:15px;line-height:22px;display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -407,6 +420,16 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 /* V71 : cut provisoire (ligne dans le classement + statut sur la ligne « Vous ») */
 .lbproj{color:#ff7a3d;font-weight:700;border-top:2px dashed #ff7a3d;text-align:center;font-size:13px;padding:4px;margin-top:2px}
 .cutst{display:block;font-size:12px;font-weight:700;margin-top:2px;white-space:normal}.cutst.cin{color:#0b7a62}.cutst.cline{color:#8a5a00}.cutst.cout{color:#c0391b}
+/* V72 : accueil de la league au format du Greencut Tour, 3 blocs bien distincts (bleu nuit profond, ardoise, bleu vif) */
+.lg-hero{background:#071230;border:1px solid #dfe6f066}
+.lg-sit{background:#1d2b48;border:1px solid #9fb0cc88}
+.lg-play{background:#0f2d6b;border:1px solid #6f9bff88}
+.silv{color:#dfe6f0}
+.lgmark{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #dfe6f0aa;border-radius:6px;padding:3px 14px;min-height:44px;background:#0a1736}
+.lgmark b{font-weight:700;font-size:16px;letter-spacing:.08em;color:#fff;line-height:22px;text-transform:uppercase}
+.lgmark i{font-style:normal;font-size:11px;letter-spacing:.04em;color:#c9d4e3;line-height:14px}
+.lg-sit .btn-s{border-color:#dfe6f0}
+.lg-hero .day.on{border-color:#5eead4;background:#5eead40f}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -464,9 +487,12 @@ a.me:hover{background:#ffd16614}
 .clock .btn{white-space:normal;max-width:100%;height:auto;line-height:22px}
 
 .lbr{padding:3px 6px;grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 50px 70px}.lb.r1 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 70px}.lb.r2 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 70px}.lb.r3 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 70px}
+
+/* V72 : marque du golf compacte */
+.lgmark{min-height:36px;padding:2px 10px}.lgmark b{font-size:13px;letter-spacing:.04em;line-height:18px}.lgmark i{font-size:10px;line-height:12px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V71"></script><script src="./engine.js?v=V71"></script>
+<script src="./support.js?v=V72"></script><script src="./engine.js?v=V72"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -587,18 +613,13 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{tabTours}}" hint-placeholder-val="{{ true }}">
-<section class="panel hero">
-<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
-<h1 class="h2">{{t.name}}</h1>
-<p class="p">{{t.dates}} · {{t.roundsTxt}} · {{lgCourse}}</p>
-<div class="days4"><sc-for list="{{tDays}}" as="d" hint-placeholder-count="4"><div class="dtile"><div class="lbl">Tour {{d.r}}</div><div class="sm-t">{{d.txt}}</div></div></sc-for></div>
-<p class="p sm-t">{{t.cutTxt}}</p>
-<p class="p sm-t">{{t.closeTxt}} · {{t.rewardTxt}}.</p>
-<sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
-<sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
-<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
-<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
-<sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
+<section class="panel hero lg-hero">
+<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><span class="muted sm-t">Tournoi de la {{lgName}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
+<h1 class="h1">{{t.name}}</h1>
+<div class="row-w"><span class="muted">organisé par</span><span class="lgmark"><b>{{lgGolf}}</b><i>lots offerts par le golf</i></span></div>
+<p class="muted lead">{{t.dates}} · {{t.roundsTxt}}. Vous jouez sur le parcours du golf : <b class="hi">{{lgCourse}}</b>.</p>
+<div class="days"><sc-for list="{{lgDays}}" as="d" hint-placeholder-count="4"><div class="{{d.box}}"><div class="lbl">{{d.d}}</div><div class="sport dr">{{d.r}}</div><div class="drow"><span class="chip {{d.cls}}">{{d.state}}</span><span class="muted sm-t">{{d.who}}</span></div><div class="silv sm-t dm">{{d.mine}}</div></div><sc-if value="{{d.cut}}" hint-placeholder-val="{{ false }}"><div class="cutm"><span class="sport orange">CUT</span><span class="orange sm-t">{{d.top}}</span></div></sc-if></sc-for></div>
+<p class="p sm-t muted">{{t.cutTxt}} {{t.closeTxt}} · {{t.rewardTxt}}.</p>
 </section>
 <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}"><section class="panel res-p">
 <div class="lbl">Résultats · {{t.name}}</div>
@@ -609,19 +630,25 @@ a.me:hover{background:#ffd16614}
 <p class="note sm-t">Lots à retirer au golf sur présentation de votre carte LeClub Golf. Aucun point à gagner.</p>
 </section></sc-if>
 <section class="grid2">
-<div class="panel">
-<div class="lbl">Jouer pour le tournoi</div>
-<h2 class="h3">{{playTitle}}</h2>
-<p class="p">{{playTxt}}</p>
-<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g lplay" onClick="{{playCard}}">{{playLbl}}</button></div></sc-if>
-<sc-if value="{{hasMyPos}}" hint-placeholder-val="{{ false }}"><p class="ok3 mypos">{{myPosTxt}}</p></sc-if>
-<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
-<p class="p muted sm-t">Mise : 10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.</p>
+<div class="panel lg-sit">
+<div class="lbl">Ma situation</div>
+<div class="sit"><div class="big silv">{{sitPos}}</div><div><div class="sport tot">{{sitTot}}</div><div class="muted sm-t">total net</div></div></div>
+<p class="p">{{sitTxt}}</p>
+<sc-if value="{{hasSitCut}}" hint-placeholder-val="{{ true }}"><p class="p orange">{{sitCut}}</p></sc-if>
+<div class="row-w"><button class="btn btn-s" onClick="{{goBoardT}}">Voir le classement</button><button class="btn btn-s" onClick="{{goCardsT}}">Mes cartes</button></div>
 </div>
-<div class="panel">
-<div class="lbl">Ma league</div>
-<p class="p">{{lgWord}}</p>
-<p class="p sm-t muted">{{lgMeta}}</p>
+<div class="panel lg-play">
+<div class="lbl">{{playLblTop}}</div>
+<h2 class="h2">{{playTitle}}</h2>
+<p class="p">{{playTxt}}</p>
+<sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-p" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
+<sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
+<sc-if value="{{showInBadge}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
+<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
+<sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
+<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button></sc-if>
+<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
+<p class="p muted sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
 <div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
 </div>
 </section>
@@ -807,18 +834,13 @@ a.me:hover{background:#ffd16614}
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{tabTours}}" hint-placeholder-val="{{ true }}">
-<section class="panel hero">
-<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
-<h1 class="h2">{{t.name}}</h1>
-<p class="p">{{t.dates}} · {{t.roundsTxt}} · {{lgCourse}}</p>
-<div class="days4"><sc-for list="{{tDays}}" as="d" hint-placeholder-count="4"><div class="dtile"><div class="lbl">Tour {{d.r}}</div><div class="sm-t">{{d.txt}}</div></div></sc-for></div>
-<p class="p sm-t">{{t.cutTxt}}</p>
-<p class="p sm-t">{{t.closeTxt}} · {{t.rewardTxt}}.</p>
-<sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
-<sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
-<sc-if value="{{isIn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
-<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
-<sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
+<section class="panel hero lg-hero">
+<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><span class="muted sm-t">Tournoi de la {{lgName}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
+<h1 class="h1">{{t.name}}</h1>
+<div class="row-w"><span class="muted">organisé par</span><span class="lgmark"><b>{{lgGolf}}</b><i>lots offerts par le golf</i></span></div>
+<p class="muted lead">{{t.dates}} · {{t.roundsTxt}}. Vous jouez sur le parcours du golf : <b class="hi">{{lgCourse}}</b>.</p>
+<div class="days"><sc-for list="{{lgDays}}" as="d" hint-placeholder-count="4"><div class="{{d.box}}"><div class="lbl">{{d.d}}</div><div class="sport dr">{{d.r}}</div><div class="drow"><span class="chip {{d.cls}}">{{d.state}}</span><span class="muted sm-t">{{d.who}}</span></div><div class="silv sm-t dm">{{d.mine}}</div></div><sc-if value="{{d.cut}}" hint-placeholder-val="{{ false }}"><div class="cutm"><span class="sport orange">CUT</span><span class="orange sm-t">{{d.top}}</span></div></sc-if></sc-for></div>
+<p class="p sm-t muted">{{t.cutTxt}} {{t.closeTxt}} · {{t.rewardTxt}}.</p>
 </section>
 <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}"><section class="panel res-p">
 <div class="lbl">Résultats · {{t.name}}</div>
@@ -829,19 +851,25 @@ a.me:hover{background:#ffd16614}
 <p class="note sm-t">Lots à retirer au golf sur présentation de votre carte LeClub Golf. Aucun point à gagner.</p>
 </section></sc-if>
 <section class="grid2">
-<div class="panel">
-<div class="lbl">Jouer pour le tournoi</div>
-<h2 class="h3">{{playTitle}}</h2>
-<p class="p">{{playTxt}}</p>
-<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g lplay" onClick="{{playCard}}">{{playLbl}}</button></div></sc-if>
-<sc-if value="{{hasMyPos}}" hint-placeholder-val="{{ false }}"><p class="ok3 mypos">{{myPosTxt}}</p></sc-if>
-<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
-<p class="p muted sm-t">Mise : 10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.</p>
+<div class="panel lg-sit">
+<div class="lbl">Ma situation</div>
+<div class="sit"><div class="big silv">{{sitPos}}</div><div><div class="sport tot">{{sitTot}}</div><div class="muted sm-t">total net</div></div></div>
+<p class="p">{{sitTxt}}</p>
+<sc-if value="{{hasSitCut}}" hint-placeholder-val="{{ true }}"><p class="p orange">{{sitCut}}</p></sc-if>
+<div class="row-w"><button class="btn btn-s" onClick="{{goBoardT}}">Voir le classement</button><button class="btn btn-s" onClick="{{goCardsT}}">Mes cartes</button></div>
 </div>
-<div class="panel">
-<div class="lbl">Ma league</div>
-<p class="p">{{lgWord}}</p>
-<p class="p sm-t muted">{{lgMeta}}</p>
+<div class="panel lg-play">
+<div class="lbl">{{playLblTop}}</div>
+<h2 class="h2">{{playTitle}}</h2>
+<p class="p">{{playTxt}}</p>
+<sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-p" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
+<sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
+<sc-if value="{{showInBadge}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
+<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
+<sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
+<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button></sc-if>
+<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
+<p class="p muted sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
 <div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
 </div>
 </section>
@@ -968,6 +996,21 @@ const sepCut = bd && bd.cutOn ? bd.nIn : -1; const sepAbd = bd ? bd.rows.findInd
 const rowOf = (r) => ({ pos: r.pos || (r.sect === 'abd' ? 'ABD' : '—'), move: r.move, moveCls: r.moveCls, name: r.name, golf: r.golf, cells: r.cells.slice(0, tt.rounds), cur: r.cells[bd.view - 1] ? r.cells[bd.view - 1].c : '', tot: r.tot, lot: r.lot });
 const bRows = bd ? bd.rows.map((r, i) => Object.assign(rowOf(r), { rc: 'row' + (r.me ? ' me' : '') + (r.sect !== 'in' ? ' out' : ''), cutBefore: i === sepCut && sepCut > 0, abdBefore: i === sepAbd && sepAbd >= 0, projBefore: !!(bd.cw && bd.cw.idx === i && i > 0) })) : [];
 const meRow = bd && bd.me ? bd.me : null;
+// V72 : accueil de la league au format du Greencut Tour (bloc tournoi, Ma situation, Jouer pour le tournoi)
+const TH = X ? X.T : null; const aCut = l ? L.cutAfter(tt) : 0; const ph = X ? X.p : 0;
+const bdH = X && X.p >= 1 ? L.standings(S, tt.id, { round: 0, mode: 'net' }) : null; const meH = bdH && bdH.me ? bdH.me : null;
+const lgDays = !l ? [] : tt.days.map((dd, i) => { const r = i + 1; const x = L.day(tt.start, i); const b = L.bestCard(S, tt, r);
+  const mine = TH && TH.abd && r >= TH.abd ? 'ABD' : (b ? GreencutEngine.tour.signed(b.net) : (ph > r ? (aCut && r > aCut && TH && TH.cut && !L.qualified(S, tt, 'me') ? 'CUT' : (tt.inn ? '—' : '')) : ''));
+  const MC = { janvier: 'janv.', février: 'févr.', avril: 'avr.', juillet: 'juil.', septembre: 'sept.', octobre: 'oct.', novembre: 'nov.', décembre: 'déc.' };
+  return { d: x.w + ' ' + (x.d === 1 ? '1er' : x.d) + ' ' + (MC[x.m] || x.m), r: 'Tour ' + r, state: ph > r ? 'Terminé' : (ph === r ? 'Aujourd’hui' : 'À venir'), cls: ph === r ? 'c-live' : (ph > r ? 'c-done' : 'c-soon'),
+    who: !aCut || r <= aCut ? 'Tous les inscrits' : tt.cut + ' qualifiés', mine: mine && tt.inn ? 'Ma carte : ' + mine : '', cut: !!(aCut && r === aCut && r < tt.rounds), top: 'Top ' + tt.cut, box: ph === r ? 'day on' : 'day' }; });
+const sitPos = meH && meH.sect === 'abd' ? 'ABD' : (meH && meH.thru ? meH.pos : '—'); const sitTot = meH && meH.thru ? meH.tot : '—';
+const sitTxt = !l ? '' : (tt.wait ? 'Vous êtes en liste d’attente (n° ' + tt.waitPos + ') : la liste d’attente ne joue pas.' : (!tt.inn ? (ph === 0 ? 'Vous n’êtes pas encore inscrit à ce tournoi.' : 'Vous ne jouez pas ce tournoi (non inscrit).') : (ph === 0 ? 'Inscrit ✓ : le tour 1 commence ' + (tt.days[0] ? 'le ' + tt.days[0].txt : 'bientôt') + '.' : (meH && meH.sect === 'abd' ? 'Abandon (ABD) : fin du tournoi pour vous, sans lot.' : (meH && meH.sect === 'cut' ? 'Cut manqué : vous terminez à ' + meH.tot + ' après le tour ' + aCut + '.' : (meH && meH.thru ? (X.fin ? 'Classement final : vous terminez ' + meH.pos + ' à ' + meH.tot + '.' : 'Vous êtes ' + meH.pos + ' à ' + meH.tot + ' après ' + meH.thru + ' tour' + (meH.thru > 1 ? 's' : '') + '.') : 'Vous n’avez pas encore de carte dans ce tournoi.'))))));
+const sitCut = !l || (X && X.fin) ? '' : (!tt.cut ? 'Sans cut : tous les inscrits jouent tous les tours.' : (TH && TH.cut ? 'Cut publié : les ' + TH.cut.n + ' premiers à ' + GreencutEngine.tour.signed(TH.cut.line) + ' ou mieux jouent la suite.' : (bdH && bdH.cw ? 'Cut provisoire (' + bdH.cw.n + 'e place) : ' + bdH.cw.lineTxt + '.' + (bdH.cw.meTxt && tt.inn ? ' ' + bdH.cw.meTxt + '.' : '') : 'Cut : les ' + tt.cut + ' premiers après le tour ' + aCut + ' jouent la suite.')));
+const wl = GreencutEngine.wallet.get(); const fN = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
+const stake = wl.pts >= 10000 ? 'Mise : 10 000 pts pris sur votre solde (' + fN(wl.pts) + ' → ' + fN(wl.pts - 10000) + ' pts), avec votre accord à la table ; vos jetons restants sont recrédités.' : 'Solde ' + fN(wl.pts) + ' pts : à la table, vous convertirez 100 fees en 10 000 pts (avec votre accord).';
+const playLblTop = ph === 0 && !tt.inn ? 'S’inscrire au tournoi' : 'Jouer pour le tournoi';
+
 const cw = bd && bd.cw ? bd.cw : null; const nAbdB = bd ? bd.rows.filter((r) => r.sect === 'abd').length : 0; const closedB = bd ? X.p > bd.view : false;
 const boardNoteV71 = !bd ? '' : (bd.cutOn ? 'Ligne du cut : ' + bd.cutN + ' qualifiés à ' + bd.cutLine + '. ' : (cw ? 'Cut provisoire : ' + cw.lineTxt + ' (' + cw.n + 'e place). ' : (tt.cut ? 'Cut à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cut + ' qualifiés. ' : 'Sans cut : tous les inscrits jouent tous les tours. '))) + bd.total + ' inscrits · ' + nAbdB + ' abandon' + (nAbdB > 1 ? 's' : '') + '. ' + (bd.fin ? 'Classement final au net. « — » : tour non joué (cut manqué ou abandon).' : (closedB ? 'Classement officiel au net. « — » : pas de carte pour ce tour (cut manqué ou abandon).' : 'Classement officiel au net. « — » : pas encore de carte jouée pour ce tour (une carte est déposée automatiquement à la fin de ses 18 trous).'));
 const pin = meRow ? Object.assign(rowOf(meRow), { note: (meRow.golf || '') + (meRow.sect === 'abd' ? ' · Abandon (ABD)' : (meRow.sect === 'cut' ? ' · Cut manqué' : (meRow.thru ? '' : ' · Pas encore de carte jouée'))) }) : { cells: [] };
@@ -1022,7 +1065,7 @@ return {
   reset: () => { const S2 = L.reset(); this.setState({ S: S2, id: '', askReset: false, consent: false, msg: ['Leagues remises à zéro : aucune demande, aucune adhésion, aucune inscription.'] }); this.route('', ''); },
   msg: s.msg.map((x) => ({ m: x })), hasMsg: s.msg.length > 0,
   // V66
-  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
+  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
   notStarted: !X || X.p === 0, started: !!(X && X.p >= 1), finished: !!(X && X.fin), res: res || { lots: [], draws: [], winner: '', hero: '', pool: 0 }, hasResDraw: !!(res && res.draws.length),
   cutLineTxt: bd && bd.cutOn ? 'Ligne de cut : ' + bd.cutN + ' joueurs qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '.' : (tt.cut ? 'Le cut sera fait à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cutTxt.replace(/^Cut : /, '') : 'Sans cut : tous les inscrits jouent tous les tours.'),
   rTabs, bRows, bHeads: Array.from({ length: tt.rounds || 0 }, (_, i) => ({ h: 'T' + (i + 1) })), bNet: s.bMode !== 'brut', bNetCls: s.bMode !== 'brut' ? 'on' : '', bBrutCls: s.bMode === 'brut' ? 'on' : '', setNet: set({ bMode: 'net' }), setBrut: set({ bMode: 'brut' }),
