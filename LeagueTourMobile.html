@@ -456,7 +456,7 @@ a.me:hover{background:#ffd16614}
 .lbr{padding:3px 6px;grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 50px 70px}.lb.r1 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 70px}.lb.r2 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 70px}.lb.r3 .lbr{grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 70px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V69"></script><script src="./engine.js?v=V69"></script>
+<script src="./support.js?v=V70"></script><script src="./engine.js?v=V70"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -531,7 +531,7 @@ a.me:hover{background:#ffd16614}
 <div class="lbl">Comment ça marche</div>
 <div class="steps3"><sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><div class="step"><span class="badge">{{st.n}}</span><span>{{st.t}}</span></div></sc-for></div>
 <div class="lbl">Les règles en 3 lignes</div>
-<ul class="lots"><li>Mise de 10 000 pts par carte, prise sur votre solde avec votre accord ; vos jetons restants reviennent sur votre solde.</li><li>Autant de cartes que vous voulez par tour : seule la meilleure (au net) compte.</li><li>Lots offerts par le golf au classement ; aucun point à gagner.</li></ul>
+<ul class="lots"><li>Mise de 10 000 pts par carte, prise sur votre solde avec votre accord ; vos jetons restants sont recrédités.</li><li>Autant de cartes que vous voulez par tour : seule la meilleure (au net) compte.</li><li>Lots offerts par le golf au classement ; aucun point à gagner.</li></ul>
 </div>
 <div class="panel">
 <div class="lbl">Prochain tournoi</div>
@@ -570,7 +570,7 @@ a.me:hover{background:#ffd16614}
 <span class="st st-m">Demande validée par le golf</span>
 <h1 class="h2">Bienvenue dans la {{lgName}}</h1>
 <p class="p">Bonne nouvelle : le {{lgGolf}} a validé votre demande. Trois choses à savoir :</p>
-<div class="steps3"><div class="step"><span class="badge">1</span><span>Les tournois sont ceux du golf : au plus un par semaine, sur son parcours ({{lgCourse}}).</span></div><div class="step"><span class="badge">2</span><span>Chaque carte engage une mise de 10 000 pts, avec votre accord ; vos jetons restants vous sont rendus.</span></div><div class="step"><span class="badge">3</span><span>Les lots sont offerts par le golf et se retirent au golf sur présentation de votre carte LeClub Golf.</span></div></div>
+<div class="steps3"><div class="step"><span class="badge">1</span><span>Les tournois sont ceux du golf : au plus un par semaine, sur son parcours ({{lgCourse}}).</span></div><div class="step"><span class="badge">2</span><span>Chaque carte engage une mise de 10 000 pts, avec votre accord ; vos jetons restants sont recrédités.</span></div><div class="step"><span class="badge">3</span><span>Les lots sont offerts par le golf et se retirent au golf sur présentation de votre carte LeClub Golf.</span></div></div>
 <div class="row-w"><button class="btn btn-g" onClick="{{enterLeague}}">Entrer dans la league</button></div>
 </section>
 </sc-if>
@@ -608,7 +608,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g lplay" onClick="{{playCard}}">{{playLbl}}</button></div></sc-if>
 <sc-if value="{{hasMyPos}}" hint-placeholder-val="{{ false }}"><p class="ok3 mypos">{{myPosTxt}}</p></sc-if>
 <sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
-<p class="p muted sm-t">Mise : 10 000 pts par carte, avec votre accord ; vos jetons restants reviennent sur votre solde.</p>
+<p class="p muted sm-t">Mise : 10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.</p>
 </div>
 <div class="panel">
 <div class="lbl">Ma league</div>
@@ -752,7 +752,7 @@ a.me:hover{background:#ffd16614}
 <div class="lbl">Comment ça marche</div>
 <div class="steps3"><sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><div class="step"><span class="badge">{{st.n}}</span><span>{{st.t}}</span></div></sc-for></div>
 <div class="lbl">Les règles en 3 lignes</div>
-<ul class="lots"><li>Mise de 10 000 pts par carte, prise sur votre solde avec votre accord ; vos jetons restants reviennent sur votre solde.</li><li>Autant de cartes que vous voulez par tour : seule la meilleure (au net) compte.</li><li>Lots offerts par le golf au classement ; aucun point à gagner.</li></ul>
+<ul class="lots"><li>Mise de 10 000 pts par carte, prise sur votre solde avec votre accord ; vos jetons restants sont recrédités.</li><li>Autant de cartes que vous voulez par tour : seule la meilleure (au net) compte.</li><li>Lots offerts par le golf au classement ; aucun point à gagner.</li></ul>
 </div>
 <div class="panel">
 <div class="lbl">Prochain tournoi</div>
@@ -791,7 +791,7 @@ a.me:hover{background:#ffd16614}
 <span class="st st-m">Demande validée par le golf</span>
 <h1 class="h2">Bienvenue dans la {{lgName}}</h1>
 <p class="p">Bonne nouvelle : le {{lgGolf}} a validé votre demande. Trois choses à savoir :</p>
-<div class="steps3"><div class="step"><span class="badge">1</span><span>Les tournois sont ceux du golf : au plus un par semaine, sur son parcours ({{lgCourse}}).</span></div><div class="step"><span class="badge">2</span><span>Chaque carte engage une mise de 10 000 pts, avec votre accord ; vos jetons restants vous sont rendus.</span></div><div class="step"><span class="badge">3</span><span>Les lots sont offerts par le golf et se retirent au golf sur présentation de votre carte LeClub Golf.</span></div></div>
+<div class="steps3"><div class="step"><span class="badge">1</span><span>Les tournois sont ceux du golf : au plus un par semaine, sur son parcours ({{lgCourse}}).</span></div><div class="step"><span class="badge">2</span><span>Chaque carte engage une mise de 10 000 pts, avec votre accord ; vos jetons restants sont recrédités.</span></div><div class="step"><span class="badge">3</span><span>Les lots sont offerts par le golf et se retirent au golf sur présentation de votre carte LeClub Golf.</span></div></div>
 <div class="row-w"><button class="btn btn-g" onClick="{{enterLeague}}">Entrer dans la league</button></div>
 </section>
 </sc-if>
@@ -829,7 +829,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g lplay" onClick="{{playCard}}">{{playLbl}}</button></div></sc-if>
 <sc-if value="{{hasMyPos}}" hint-placeholder-val="{{ false }}"><p class="ok3 mypos">{{myPosTxt}}</p></sc-if>
 <sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
-<p class="p muted sm-t">Mise : 10 000 pts par carte, avec votre accord ; vos jetons restants reviennent sur votre solde.</p>
+<p class="p muted sm-t">Mise : 10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.</p>
 </div>
 <div class="panel">
 <div class="lbl">Ma league</div>
@@ -971,7 +971,7 @@ const phaseChip = !X ? '' : (X.p === 0 ? (tt.regOpen ? 'Inscriptions ouvertes' :
 const rules = !l ? [] : [
   ['Tours', tt.roundsTxt + ', un par jour, jours consécutifs (' + tt.dates + ').'], ['Accès', 'Membres validés de la league, inscrits au tournoi (' + tt.places + ' places, premier inscrit premier servi, liste d’attente au-delà).'],
   ['Parcours', 'La carte de score du golf (' + info.name + ', Par ' + info.par + '), validée par Greencut.' + (l.holes === 9 ? ' Golf de 9 trous joué deux fois : une vraie carte de 18 trous.' : '')],
-  ['Cartes par tour', 'Autant que vous voulez, de 00:00 à 23:59 : seule la meilleure au net compte.'], ['Mise', '10 000 pts par carte, avec votre accord ; vos jetons restants reviennent sur votre solde.'],
+  ['Cartes par tour', 'Autant que vous voulez, de 00:00 à 23:59 : seule la meilleure au net compte.'], ['Mise', '10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.'],
   ['Score', 'Net = coups + bonus de jetons de la table, par rapport au par ; total = somme des tours.'], ['Cut', tt.cutTxt],
   ['Départage', 'Net, puis brut cumulé, net du dernier tour joué, 9 derniers trous de ce tour, puis heure de dépôt de la carte retenue.'],
   ['Abandon (ABD)', 'Inscrit sans carte sur un tour : par + 4 sur les trous restants, plus de tour suivant, aucun lot.'],

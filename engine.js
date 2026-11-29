@@ -487,12 +487,12 @@ h.status[i] = this.term(rel[i], par).toUpperCase() + (how[i] === 'golf' ? '' : '
 log.push({ a: this.nm(i) + ' : ' + this.term(rel[i], par) + ' (' + how[i] + ')', b: this.signed(rel[i]) });
 }
 potLog.forEach((l) => { log.push(l); });
-const msg = h.noBet ? (h.out && h.out[0] ? 'Vous n’avez plus de jetons : par + 2 sur ce trou (' + (par + 2) + ' coups).' : 'Plus aucun adversaire n’a de jetons : trou joué sans mise. Votre score : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') : ((gains[0] > 0 ? 'Vous remportez ' + this.fmt(gains[0]) + ' jetons. ' : 'Vous ne remportez pas de pot. ') + 'Votre score sur le trou : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') + (h.folded[0] && !(h.out && h.out[0]) && ev[0].rel !== null && !h.noBet ? ' Vous vous êtes couché : ' + this.term(ev[0].rel, par) + ' + 1 point de pénalité.' : '');
+const msg = h.noBet ? (h.out && h.out[0] ? 'Vous n’avez plus de jetons : par + 2 sur ce trou (' + (par + 2) + ' coups).' : 'Les adversaires n’ont plus de jetons : trou joué sans mise. Votre score : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') : ((gains[0] > 0 ? 'Vous remportez ' + this.fmt(gains[0]) + ' jetons. ' : 'Vous ne remportez pas de pot. ') + 'Votre score sur le trou : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') + (h.folded[0] && !(h.out && h.out[0]) && ev[0].rel !== null && !h.noBet ? ' Vous vous êtes couché : ' + this.term(ev[0].rel, par) + ' + 1 point de pénalité.' : '');
 const rl = (i) => (ev[i].rel === null ? 'aucune combinaison' : ev[i].label + (ev[i].altLabel ? ' (ou aussi ' + ev[i].altLabel + ')' : '')) + ' = ' + this.term(rel[i], par) + ' (' + (par + rel[i]) + ' coups)';
 const who = (i) => (i === 0 ? 'Vous' : this.nm(i));
 const w0 = mainWinners[0]; const wl = [];
 if (h.noBet) {
-alive.forEach((i) => { wl.push({ n: who(i), role: 'SEUL AVEC DES JETONS', cls: 'w', res: rl(i), hand: '', why: 'Plus aucun adversaire n’a de jetons : le trou se joue sans mise, sans bluff possible (sans combinaison : par + 4).' }); });
+alive.forEach((i) => { wl.push({ n: who(i), role: 'SEUL AVEC DES JETONS', cls: 'w', res: rl(i), hand: '', why: 'Les adversaires n’ont plus de jetons : le trou se joue sans mise, sans bluff possible (sans combinaison : par + 4).' }); });
 } else if (alive.length === 1) {
 wl.push({ n: who(w0), role: 'Gagne le pot', cls: 'w', res: ev[w0].rel === null ? 'bluff gagnant' : rl(w0), hand: '', why: ev[w0].rel === null ? 'Tous les autres se sont couchés. Sans combinaison, un bluff gagnant vaut ' + (h.allin[w0] ? '1 coup (tapis)' : 'le par (' + par + ' coups)') + ' au lieu de par + 4.' : 'Tous les autres se sont couchés : le pot est gagné sans montrer les cartes.' });
 } else {
@@ -558,15 +558,15 @@ const canRaise = oppCap > h.cur; if (canRaise) { maxTo = Math.min(maxTo, oppCap)
 const size = Math.max(Math.min(minTo, maxTo), Math.min(maxTo, h.cur + Math.max(h.minRaise, this.round50(h.pot * 0.6))));
 let title; let why; let apply = false;
 if (toCall <= 0) {
-if (eq >= 0.55 && maxTo > h.cur && canRaise) { title = 'Miser ' + this.fmt(size); apply = true; why = 'Votre main est forte : misez pour faire payer les autres et grossir le pot.'; }
+if (eq >= 0.55 && maxTo > h.cur && canRaise) { title = 'Miser ' + this.fmt(size); apply = true; why = 'Main forte : misez pour faire payer les autres et grossir le pot.'; }
 else { title = 'Checker'; why = o.outs > 0 ? 'Rien à payer : checkez et voyez la carte suivante, il vous manque une carte utile.' : 'Rien à payer : checkez et voyez la suite gratuitement.'; }
-} else if (eq >= 0.6 && stack > toCall && canRaise) { title = 'Relancer à ' + this.fmt(size); apply = true; why = 'Main forte face à cette mise : relancez pour grossir le pot.'; }
+} else if (eq >= 0.6 && stack > toCall && canRaise) { title = 'Relancer à ' + this.fmt(size); apply = true; why = 'Main forte : relancez pour grossir le pot.'; }
 else if (eq >= odds + 0.08) { title = 'Suivre ' + this.fmt(Math.min(toCall, stack)); why = 'La cote du pot est bonne : vous payez ' + this.fmt(toCall) + ' pour tenter de gagner ' + this.fmt(h.pot) + '.'; }
 else if (eq >= odds - 0.04) { title = 'Suivre (limite)'; why = 'Décision serrée : le prix est juste à la hauteur de vos chances. Gardez un œil sur votre pile.'; }
 else { title = 'Se coucher'; why = 'La mise est trop chère pour vos chances (' + Math.round(odds * 100) + ' % requis, environ ' + Math.round(eq * 100) + ' % estimés). Se coucher coûte + 1 coup au golf, mais vous gardez vos jetons.'; }
 if (title === 'Se coucher' && ev.rel !== null && ev.rel <= -2) { title = 'Suivre (limite)'; why = 'Vous avez une combinaison très forte (' + this.term(ev.rel, par) + ') : même face à une grosse mise, elle gagne très souvent. Surveillez seulement votre pile.'; }
-let alt = null; if (apply && stack > size - h.rb[0]) { alt = { title: 'Tapis ' + this.fmt(stack), size: h.rb[0] + stack }; why += ' Vous pouvez aussi faire tapis (' + this.fmt(stack) + ') : c’est à vous de décider.'; }
-const tips = ['Au pré-flop, vous ne voyez que vos 2 cartes : jouez prudemment tant que le flop n’est pas posé.', 'Une combinaison doit utiliser au moins une carte de votre main : le flop seul ne vaut rien.', 'À score égal, la combinaison golf bat la combinaison poker.', 'Dernier tour de mises : les cartes ne changeront plus. Si tout le monde se couche, un bluff gagnant vaut le par.'];
+let alt = null; if (apply && stack > size - h.rb[0]) { alt = { title: 'Tapis ' + this.fmt(stack), size: h.rb[0] + stack }; why += ' Vous pouvez aussi faire tapis (' + this.fmt(stack) + ').'; }
+const tips = ['Au pré-flop, vous ne voyez que vos 2 cartes : soyez prudent.', 'Utilisez au moins une carte de votre main : le flop seul ne vaut rien.', 'À score égal, la combinaison golf bat la combinaison poker.', 'Dernier tour de mises : les cartes ne changeront plus. Si tout le monde se couche, un bluff gagnant vaut le par.'];
 let outsTxt = 'Pas de combinaison à compléter pour l’instant.';
 if (shown >= 5) { outsTxt = 'Toutes les cartes sont posées : plus de carte à venir.'; }
 else if (shown >= 3 && o.outs > 0) { outsTxt = 'Il vous manque une carte : ' + o.outs + ' cartes utiles sur ' + (72 - 2 - shown) + ' restantes (environ ' + Math.round(o.p * 100) + ' %)' + (o.best ? ' · objectif : ' + o.best.chain + ' (' + this.term(o.best.coups - par, par) + ')' : '') + '.'; }
@@ -576,7 +576,6 @@ return { level, pct, sLabel, sDetail, eq: Math.round(eq * 100) + ' %', odds: toC
 net(s) { return s.stacks.map((v, i) => v - 10000 - 10000 * (s.h && s.h.rec ? s.h.rec[i] : 0)); }
 advance(reloadHero) {
 const s = this.state; const h = s.h; const st = s.stacks.slice(); const rec = h.rec.slice(); let fees = s.fees; let hist = s.hist;
-if (reloadHero) { st[0] += 10000; rec[0] += 1; fees -= 100; hist = [ { a: 'Recave en cours de partie', t: 'À l’instant', d: '−100 fees', e: '+10 000 pts', cls: 'hf' } ].concat(hist); }
 const mkPos = (md) => { const m = {}; this.board(md).rows.forEach((r, n) => { m[r.i] = n + 1; }); return m; }; const curPos = { net: mkPos('net'), brut: mkPos('brut') }; const trend = { net: {}, brut: {} }; if (s.prevPos) { ['net', 'brut'].forEach((md) => { Object.keys(curPos[md]).forEach((k) => { trend[md][k] = s.prevPos[md][k] - curPos[md][k]; }); }); }
 const d = this.deal(st, h.hole + 1, s.strokes, rec);
 this.setState(Object.assign({}, d, { hole: h.hole + 1, reload: false, fees, hist, prevPos: curPos, trend }));
@@ -653,7 +652,7 @@ const bank = st[0]; st[0] = 0; let hole = cur && cur.h ? cur.h.hole : h.hole; le
 for (let i = 0; i < NP; i++) { for (let k = 0; k < hole; k++) { if (typeof strokes[i][k] !== 'number' || isNaN(strokes[i][k])) { strokes[i][k] = this.pars()[k] + UNPLAYED; } } }
 while (hole < 18) { d = this.deal(st, hole + 1, strokes, h.rec); hole += 1; st = d.stacks; strokes = d.strokes; }
 const fin = d || cur || {}; const stacks = (fin.stacks || st).slice(); stacks[0] = bank;
-const hist = [ { a: 'Partie ' + (s.games || 1) + ' : couché pour le reste de la partie', t: 'À l’instant', d: 'Score enregistré', e: '', cls: 'hp' } ].concat(s.hist);
+const hist = [ { a: 'Partie ' + (s.games || 1) + ' : couché jusqu’à la fin', t: 'À l’instant', d: 'Score enregistré', e: '', cls: 'hp' } ].concat(s.hist);
 this.setState(Object.assign({}, fin, { stacks, strokes: fin.strokes || strokes, hole, reload: false, prevPos: null, trend: { net: {}, brut: {} }, finishedEarly: true, foldedRest: true, watch: false, askQuit: false, sheet: '', screen: 'board', hist }));
 } finally { this._pace = pace0; this._tok = (this._tok || 0) + 1; }
 if (!this.state.gate) { this.settle(); }
@@ -666,7 +665,7 @@ this._autoAct = true; try { this.heroAct(toCall > 0 ? 'fold' : 'call'); } finall
 this._idleKey = '';
 if (n < 3) { this.setState({ idle: n, tableMsg: 'Temps écoulé : ' + (toCall > 0 ? 'couché' : 'check') + ' automatique.' }); return; }
 const k = this.state; const c = Math.max(0, k.stacks[0]);
-const hist = [ { a: 'Carte de tournoi abandonnée (3 tours sans action) : mise perdue', t: 'À l’instant', d: c ? '+' + this.fmt(c) + ' pts rendus' : '0 pt rendu', e: '', cls: 'hf' } ].concat(k.hist);
+const hist = [ { a: 'Carte abandonnée (3 tours sans action) : mise perdue', t: 'À l’instant', d: c ? '+' + this.fmt(c) + ' pts recrédités' : '0 pt rendu', e: '', cls: 'hf' } ].concat(k.hist);
 this.setState({ idle: 0, quit: true, gate: true, refunded: true, abdReason: 'Carte abandonnée après 3 tours sans action', pts: k.pts + c, askQuit: false, sheet: '', screen: 'table', hist });
 }
 gamePatch(v) {
@@ -676,7 +675,7 @@ if (this._resumeKick && typeof setTimeout !== 'undefined') { this._resumeKick = 
 this.autoWatch();
 const live = this.isLive(s); if (this._abdMsg && live) { this._abdMsg = ''; } const elim = !!(s.stacks && s.stacks[0] <= 0); const left = s.h ? 18 - s.h.hole + (s.h.phase === 'done' ? 0 : 1) : 0;
 v.gameLive = live; v.canFoldRest = live && !elim && !this._mpOn && !this._mpSend;
-v.foldRestTxt = 'Vous vous couchez pour ' + (left > 1 ? 'les ' + left + ' trous restants' : 'le dernier trou') + ' : ' + (s.h && s.h.phase !== 'done' ? 'le trou en cours compte comme un coup couché (score de votre combinaison + 1, sinon par + 4), les suivants par + 2. ' : 'chacun compte par + 2. ') + 'Votre score est enregistré tout de suite et vos ' + this.fmt(s.stacks ? s.stacks[0] : 0) + ' pts de jetons reviennent sur votre solde. Ce n’est pas un abandon.' + (s.tour ? ' Votre carte est déposée au tournoi avec ce score.' : '');
+v.foldRestTxt = 'Vous vous couchez pour ' + (left > 1 ? 'les ' + left + ' trous restants' : 'le dernier trou') + ' : ' + (s.h && s.h.phase !== 'done' ? 'le trou en cours compte comme un coup couché (score de votre combinaison + 1, sinon par + 4), les suivants par + 2. ' : 'chacun compte par + 2. ') + 'Votre score est enregistré tout de suite et vos ' + this.fmt(s.stacks ? s.stacks[0] : 0) + ' pts de jetons sont recrédités. Ce n’est pas un abandon.' + (s.tour ? ' Votre carte est déposée avec ce score.' : '');
 v.hasLeave = !!s.leaveTo; v.leaveNote = s.leaveTo ? 'Vous allez quitter la table pour ' + this.leaveLabel(s.leaveTo) + ' : la partie en cours ne pourra pas être reprise.' : '';
 const to = s.leaveTo; const go = () => { if (to && typeof window !== 'undefined') { window.location.href = to; } };
 v.foldRestAct = () => { if (this.foldRest()) { go(); } };
@@ -690,13 +689,13 @@ v.saveClose = () => { const k = this.state; const d = (k.pseudoDraft || '').trim
   const q = this.state; this.setState(q.quit ? { screen: 'table', gate: true, sheet: '' } : { screen: 'table', sheet: '' }); }; v.shFold = s.sheet === 'fold';
 const refund = () => { const k = this.state; if (!k.quit || k.refunded) { return; } const c = Math.max(0, k.stacks ? k.stacks[0] : 0);
   if (this._mpQuit) { try { this._mpQuit(c); } catch (x) { /* multijoueur */ } }
-  let hist = k.hist; if (!k.tour && hist[0] && /abandonnée : mise perdue/.test(hist[0].a)) { hist = [ Object.assign({}, hist[0], { a: hist[0].a + ', jetons restants rendus', d: '+' + this.fmt(c) + ' pts rendus', cls: c ? 'hp' : 'hf' }) ].concat(hist.slice(1)); }
-  else if (c > 0) { hist = [ { a: (k.tour ? 'Carte de tournoi abandonnée' : 'Partie abandonnée') + ' : jetons restants rendus', t: 'À l’instant', d: '+' + this.fmt(c) + ' pts', e: '', cls: 'hp' } ].concat(hist); }
+  let hist = k.hist; if (!k.tour && hist[0] && /abandonnée : mise perdue/.test(hist[0].a)) { hist = [ Object.assign({}, hist[0], { a: hist[0].a + ', jetons restants recrédités', d: '+' + this.fmt(c) + ' pts recrédités', cls: c ? 'hp' : 'hf' }) ].concat(hist.slice(1)); }
+  else if (c > 0) { hist = [ { a: (k.tour ? 'Carte abandonnée' : 'Partie abandonnée') + ' : jetons restants recrédités', t: 'À l’instant', d: '+' + this.fmt(c) + ' pts', e: '', cls: 'hp' } ].concat(hist); }
   this.setState({ pts: k.pts + c, refunded: true, refundAmt: c, hist }); };
 if (typeof v.quitGame === 'function') { const q = v.quitGame; v.quitGame = () => { q(); refund(); this.gameClear(); go(); }; }
 if (typeof v.quitNow === 'function') { const q = v.quitNow; v.quitNow = () => { q(); refund(); this.gameClear(); go(); }; }
-if (s.tour && live && !elim) { v.quitNoElim = false; v.quitTour = true; v.quitTourTxt = 'Abandonner la carte : elle ne compte pas pour le tournoi et la mise de départ (10 000 pts) est perdue ; vos ' + this.fmt(s.stacks[0]) + ' pts de jetons reviennent sur votre solde. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.quitBtnLbl = 'Abandonner la carte'; }
-else if (live && !elim) { v.quitNoElim = false; v.quitTour = true; v.quitTourTxt = 'Quitter, c’est abandonner la partie : la mise de départ (10 000 pts) est perdue et la partie ne compte pas ; vos ' + this.fmt(s.stacks[0]) + ' pts de jetons restants reviennent sur votre solde (les jetons déjà misés sur le trou en cours restent dans le pot). Une nouvelle partie demandera une nouvelle mise de départ, avec votre accord.'; }
+if (s.tour && live && !elim) { v.quitNoElim = false; v.quitTour = true; v.quitTourTxt = 'Abandonner la carte : elle ne compte pas pour le tournoi et la mise de départ (10 000 pts) est perdue ; vos ' + this.fmt(s.stacks[0]) + ' pts de jetons sont recrédités. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.quitBtnLbl = 'Abandonner la carte'; }
+else if (live && !elim) { v.quitNoElim = false; v.quitTour = true; v.quitTourTxt = 'Quitter, c’est abandonner la partie : la mise de départ (10 000 pts) est perdue et la partie ne compte pas ; vos ' + this.fmt(s.stacks[0]) + ' pts de jetons restants sont recrédités (les jetons déjà misés sur le trou en cours restent dans le pot). Une nouvelle partie demandera une nouvelle mise de départ, avec votre accord.'; }
 else { v.quitTour = false; v.quitTourTxt = ''; }
 // Tournoi : 60 s pour jouer ; au bout de 3 tours d'affilée sans action, la carte est abandonnée (règle du 25/11/2026)
 const myTurn = !!(s.tour && live && s.h.phase === 'bet' && !s.aiPending && s.turnSeat === 0 && !(s.h.folded && s.h.folded[0]) && s.stacks[0] > 0);
@@ -731,13 +730,13 @@ v.gateHidden = !!(s.gateHide && (v.gate || v.gateOver || v.gateHidden));
 if (s.gate && !this._mpOn && !this._mpSend) { const reopen = () => this.setState({ gateHide: false });
   ['doFold', 'doCall', 'doRaise', 'doAllin', 'raiseGo', 'allinGo', 'applyGo', 'applyAlt', 'applyAdv', 'openRaise', 'foldRestAct', 'mFoldRest'].forEach((k) => { if (typeof v[k] === 'function') { v[k] = reopen; } });
   if (typeof v.actCls === 'string') { v.actCls = 'off'; } if (typeof v.raiseCls === 'string') { v.raiseCls = 'off'; }
-  if (typeof v.turnTxt === 'string' && v.turnTxt) { v.turnTxt = 'Partie pas encore commencée : confirmez d’abord la mise de départ'; v.turnCls = ''; }
+  if (typeof v.turnTxt === 'string' && v.turnTxt) { v.turnTxt = 'Partie en attente : confirmez d’abord la mise de départ'; v.turnCls = ''; }
   if (v.showAdvice !== undefined) { v.showAdvice = false; } }
 if (s.gateHide) { if (v.gate !== undefined) { v.gate = false; } if (v.gateOver !== undefined) { v.gateOver = false; } }
 // desktop (V57) : pas de ligne de conseil courte -> l'avertissement unique s'ajoute au message de la table
-if (s.tour && live && s.idle >= 2 && v.advLine === undefined && typeof v.tableMsg === 'string' && v.tableMsg.indexOf('Encore un tour sans jouer') < 0) { v.tableMsg = (v.tableMsg ? v.tableMsg + ' ' : '') + 'Encore un tour sans jouer et la carte sera abandonnée (jetons rendus).'; }
-if (s.tour && live && s.idle >= 2 && v.advLine === undefined && v.advTitle !== undefined && s.h && s.h.phase !== 'done') { v.advTitle = 'dernier avertissement'; v.advWhy = 'Encore un tour sans jouer et la carte sera abandonnée (jetons rendus).'; v.advCanApply = false; if (v.helpOn !== undefined) { v.helpOn = true; } }
-if (s.tour && live && s.idle >= 2 && typeof v.advLine === 'string') { v.advLine = 'Encore un tour sans jouer et la carte sera abandonnée (jetons rendus).'; v.advCanApply = false; v.advHasAlt = false; if (v.showAdvice !== undefined && s.h && s.h.phase !== 'done') { v.showAdvice = true; } }
+if (s.tour && live && s.idle >= 2 && v.advLine === undefined && typeof v.tableMsg === 'string' && v.tableMsg.indexOf('Encore un tour sans jouer') < 0) { v.tableMsg = (v.tableMsg ? v.tableMsg + ' ' : '') + 'Encore un tour sans jouer et la carte sera abandonnée (jetons recrédités).'; }
+if (s.tour && live && s.idle >= 2 && v.advLine === undefined && v.advTitle !== undefined && s.h && s.h.phase !== 'done') { v.advTitle = 'dernier avertissement'; v.advWhy = 'Encore un tour sans jouer et la carte sera abandonnée (jetons recrédités).'; v.advCanApply = false; if (v.helpOn !== undefined) { v.helpOn = true; } }
+if (s.tour && live && s.idle >= 2 && typeof v.advLine === 'string') { v.advLine = 'Encore un tour sans jouer et la carte sera abandonnée (jetons recrédités).'; v.advCanApply = false; v.advHasAlt = false; if (v.showAdvice !== undefined && s.h && s.h.phase !== 'done') { v.showAdvice = true; } }
 
 if (typeof v.cancelQuit === 'function') { const c = v.cancelQuit; v.cancelQuit = () => { c(); this.setState({ leaveTo: '' }); }; }
 if (typeof v.closeSheet === 'function') { const c = v.closeSheet; v.closeSheet = () => { c(); if (this.state.leaveTo) { this.setState({ leaveTo: '' }); } }; }
@@ -792,18 +791,18 @@ v = this.tourPatch0(v); if (v && this._abdMsg) { if (typeof v.gateIntro === 'str
 }
 tourPatch0(v) {
 v = this.gamePatch(v);
-if (v && s0q(this.state)) { const k = this.state; v.gateIntro = 'Vous avez quitté la table : la mise de départ (10 000 pts) est perdue ; ' + (k.refundAmt ? 'vos ' + this.fmt(k.refundAmt) + ' pts de jetons restants sont revenus sur votre solde.' : 'il ne vous restait aucun jeton à rendre.'); }
-const s = this.state; if (v) { v.modeBadge = 'MODE TOURNOI'; v.tourChipTip = 'Retour au Greencut Tour (la carte en cours n’est pas déposée si vous quittez la table)'; v.modeCls = s && s.tour ? (s.lg ? 'tourmode leaguemode' : 'tourmode') : 'classicmode'; v.modeHref = this.tourLink('mode'); v.classicHref = this.tourLink('classic'); v.lowFunds = !!(s && s.gate && s.pts < 10000 && (s.fees < 100 || s.expired)); v.lowLbl = 'Recharger le solde'; }
+if (v && s0q(this.state)) { const k = this.state; v.gateIntro = 'Vous avez quitté la table : la mise de départ (10 000 pts) est perdue ; ' + (k.refundAmt ? 'vos ' + this.fmt(k.refundAmt) + ' pts de jetons restants sont recrédités.' : 'il ne vous restait aucun jeton à rendre.'); }
+const s = this.state; if (v) { v.modeBadge = 'MODE TOURNOI'; v.tourChipTip = 'Retour au Greencut Tour (carte en cours non déposée si vous quittez la table)'; v.modeCls = s && s.tour ? (s.lg ? 'tourmode leaguemode' : 'tourmode') : 'classicmode'; v.modeHref = this.tourLink('mode'); v.classicHref = this.tourLink('classic'); v.lowFunds = !!(s && s.gate && s.pts < 10000 && (s.fees < 100 || s.expired)); v.lowLbl = 'Recharger le solde'; }
 if (!s || (!s.tour && !s.fresh)) { if (v) { v.tourOn = false; v.tourHref = this.tourLink('tour'); v.tourBackLbl = 'Greencut Tour'; } return v; }
 if (s.tour && s.lg) { return this.leaguePatch(v); }
 const U = TOUR; const T = U.load(); const cp = U.canPlay(T); const f = (n) => this.fmt(n);
 v.tourHref = this.tourLink('tour'); v.tourOn = !!s.tour; v.tourBackLbl = '← Retour au Greencut Tour'; v.tourGateLbl = '← Greencut Tour';
-if (!s.tour) { if (s.fresh && v.gateTitle !== undefined && !s.quit) { v.gateTitle = 'Nouvelle partie classique'; v.gateIntro = 'Mise de départ : 10 000 pts, prise sur votre solde avec votre accord ; vos jetons restants reviennent sur votre solde à la fin.'; } if (v.lowFunds && v.gateIntro !== undefined) { v.gateIntro += ' Solde insuffisant pour la mise (moins de 10 000 pts et moins de 100 fees) : pour continuer le test, rechargez le solde de démonstration.'; } return v; }
+if (!s.tour) { if (s.fresh && v.gateTitle !== undefined && !s.quit) { v.gateTitle = 'Nouvelle partie classique'; v.gateIntro = 'Mise de départ : 10 000 pts, prise sur votre solde avec votre accord ; vos jetons restants sont recrédités à la fin.'; } if (v.lowFunds && v.gateIntro !== undefined) { v.gateIntro += ' Solde insuffisant pour la mise (moins de 10 000 pts et moins de 100 fees) : pour continuer le test, rechargez le solde de démonstration.'; } return v; }
 const c = s.tourCard; const st = s.pts >= 10000 ? 'Je confirme : 10 000 pts' : 'Convertir 100 fees et jouer';
 if (s.gate) {
   if (!cp.ok) { v.gateTitle = 'Carte de tournoi impossible'; v.gateIntro = cp.why; v.gateTxt = ''; v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; }
-  else if (s.tourDone && c) { v.gateTitle = 'Carte déposée au tournoi'; v.gateIntro = 'Tour ' + c.round + ' · net ' + U.signed(c.net) + ' (brut ' + U.signed(c.brut) + ', bonus de jetons ' + U.signed(c.bonus) + '), déposée à ' + c.at + '. ' + (c.kept ? 'C’est votre carte retenue du jour.' : 'Votre meilleure carte du jour reste à ' + U.signed(c.best) + '.') + ' Vos jetons ont été rendus à votre solde. Vous pouvez rejouer une carte (nouvelle mise de 10 000 pts) ou revenir au Greencut Tour.'; v.startLabel = st; }
-  else if (s.quit) { v.gateTitle = 'Carte abandonnée'; v.gateIntro = (s.abdReason || 'Vous avez quitté la table') + ' : cette carte ne compte pas et sa mise de 10 000 pts est perdue ; vos jetons sont revenus sur votre solde. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.startLabel = st; }
+  else if (s.tourDone && c) { v.gateTitle = 'Carte déposée au tournoi'; v.gateIntro = 'Tour ' + c.round + ' · net ' + U.signed(c.net) + ' (brut ' + U.signed(c.brut) + ', bonus de jetons ' + U.signed(c.bonus) + '), déposée à ' + c.at + '. ' + (c.kept ? 'Carte retenue pour ce jour.' : 'Votre meilleure carte du jour reste à ' + U.signed(c.best) + '.') + ' Vos jetons ont été recrédités. Vous pouvez rejouer une carte (nouvelle mise de 10 000 pts) ou revenir au Greencut Tour.'; v.startLabel = st; }
+  else if (s.quit) { v.gateTitle = 'Carte abandonnée'; v.gateIntro = (s.abdReason || 'Vous avez quitté la table') + ' : la carte ne compte pas et la mise de 10 000 pts est perdue ; vos jetons sont recrédités. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.startLabel = st; }
   else { v.gateTitle = 'Mode tournoi · carte du tour ' + T.phase; v.gateIntro = TOUR_CFG.name + ' · parcours Majlis, Par 72 · ' + TOUR_CFG.days[T.phase - 1] + '. Votre solde : ' + f(s.pts) + ' pts. Seule votre meilleure carte du jour (au net) compte.'; v.startLabel = st; }
   if (cp.ok && typeof v.startGame === 'function') { const go = v.startGame; v.startGame = () => { const k = this.state; const can = k.pts >= 10000 || (!k.expired && k.fees >= 100); const n = k.nP; go(); if (can) { const T2 = TOUR.load(); TOUR.dropCard(T2); TOUR.startCard(T2, n); } }; }
 }
@@ -817,12 +816,12 @@ return v;
 leaguePatch(v) {
 const s = this.state; const S = LEAGUE.load(); const ft = LEAGUE.findTour(s.lg); if (!ft) { return v; } const { l, t } = ft; const cp = LEAGUE.canPlay(S, s.lg); const T = LEAGUE.tst(S, s.lg); const U = TOUR; const f = (n) => this.fmt(n);
 const r = Math.max(1, Math.min(T.phase, t.rounds)); const base = this.tourLink('league'); const href = base + (base.indexOf('#') < 0 ? '#l=' + l.id + '/tours' : '');
-Object.assign(v, { tourOn: true, tourHref: href, tourBackLbl: '← Retour à la League', tourGateLbl: '← Retour à la league', modeBadge: 'MODE LEAGUE · ' + COURSE_DATA[l.course].short.toUpperCase(), tourChipLbl: '← League · tour ' + r, tourChipTip: 'Retour à la ' + l.name + ' (la carte en cours n’est pas déposée si vous quittez la table)', tourChip: 'LEAGUE · TOUR ' + r, tourRound: String(r), leagueOn: true });
+Object.assign(v, { tourOn: true, tourHref: href, tourBackLbl: '← Retour à la League', tourGateLbl: '← League', modeBadge: 'MODE LEAGUE · ' + COURSE_DATA[l.course].short.toUpperCase(), tourChipLbl: '← League · tour ' + r, tourChipTip: 'Retour à la ' + l.name + ' (carte en cours non déposée si vous quittez la table)', tourChip: 'LEAGUE · TOUR ' + r, tourRound: String(r), leagueOn: true });
 const c = s.tourCard; const st = s.pts >= 10000 ? 'Je confirme : 10 000 pts' : 'Convertir 100 fees et jouer'; const crs = COURSE_DATA[l.course];
 if (s.gate) {
   if (!cp.ok && !(s.tourDone && c)) { v.gateTitle = 'Carte de league impossible'; v.gateIntro = cp.why; v.gateTxt = ''; v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; }
-  else if (s.tourDone && c) { v.gateTitle = 'Carte déposée · ' + t.name; v.gateIntro = 'Tour ' + c.round + ' · net ' + U.signed(c.net) + ' (brut ' + U.signed(c.brut) + ', bonus de jetons ' + U.signed(c.bonus) + '), déposée à ' + c.at + '. ' + (c.kept ? 'C’est votre carte retenue pour ce tour.' : 'Votre meilleure carte du tour reste à ' + U.signed(c.best) + '.') + ' Vos jetons ont été rendus à votre solde. Vous pouvez rejouer une carte tant que le tour est ouvert (nouvelle mise de 10 000 pts) ou revenir à la league pour voir le classement.'; v.startLabel = st; if (!cp.ok) { v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; } }
-  else if (s.quit) { v.gateTitle = 'Carte abandonnée'; v.gateIntro = (s.abdReason || 'Vous avez quitté la table') + ' : cette carte ne compte pas et sa mise de 10 000 pts est perdue ; vos jetons sont revenus sur votre solde. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.startLabel = st; }
+  else if (s.tourDone && c) { v.gateTitle = 'Carte déposée · ' + t.name; v.gateIntro = 'Tour ' + c.round + ' · net ' + U.signed(c.net) + ' (brut ' + U.signed(c.brut) + ', bonus de jetons ' + U.signed(c.bonus) + '), déposée à ' + c.at + '. ' + (c.kept ? 'Carte retenue pour ce tour.' : 'Votre meilleure carte du tour reste à ' + U.signed(c.best) + '.') + ' Vos jetons ont été recrédités. Vous pouvez rejouer une carte tant que le tour est ouvert (nouvelle mise de 10 000 pts) ou revenir à la league pour voir le classement.'; v.startLabel = st; if (!cp.ok) { v.startCls = 'off'; v.startGame = () => {}; v.startLabel = 'Tour fermé'; } }
+  else if (s.quit) { v.gateTitle = 'Carte abandonnée'; v.gateIntro = (s.abdReason || 'Vous avez quitté la table') + ' : la carte ne compte pas et la mise de 10 000 pts est perdue ; vos jetons sont recrédités. Vous pouvez rejouer une carte tant que le tour est ouvert.'; v.startLabel = st; }
   else { v.gateTitle = 'Mode league · carte du tour ' + r + (t.rounds > 1 ? ' sur ' + t.rounds : ''); v.gateIntro = t.name + ' · ' + crs.name + (l.holes === 9 ? ' (9 trous joués deux fois)' : '') + ', Par ' + LEAGUE.parOf(l) + ' · ' + LEAGUE.dayTxt(t.start, r - 1) + '. Votre solde : ' + f(s.pts) + ' pts. Vous pouvez jouer plusieurs cartes ce jour-là : seule la meilleure au net compte. Sans carte déposée avant la fin du tour : abandon (ABD).'; v.startLabel = st; }
   if (cp.ok && typeof v.startGame === 'function') { const go = v.startGame; v.startGame = () => { const k = this.state; const can = k.pts >= 10000 || (!k.expired && k.fees >= 100); const n = k.nP; go(); if (can) { const S2 = LEAGUE.load(); LEAGUE.dropCard(S2, k.lg); LEAGUE.startCard(S2, k.lg, n); } }; }
 }
@@ -1314,7 +1313,7 @@ function settleAbandoned() {
     const a = JSON.parse(localStorage.getItem(ABD_KEY) || 'null'); localStorage.removeItem(ABD_KEY); if (!a) { return ''; }
     const chips = Math.max(0, Math.round(a.chips || 0)); const w = WALLET.get(); w.pts += chips; WALLET.set(w);
     if (a.lg) { const S = LEAGUE.load(); LEAGUE.dropCard(S, a.lg); } else { const T = TOUR.load(); TOUR.dropCard(T); }
-    return 'Carte de tournoi abandonnée (page fermée en cours de partie) : elle ne compte pas et la mise de 10 000 pts est perdue ; vos ' + chips.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' pts de jetons sont revenus sur votre solde.';
+    return 'Carte de tournoi abandonnée (page fermée en cours de partie) : elle ne compte pas et la mise de 10 000 pts est perdue ; vos ' + chips.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' pts de jetons sont recrédités.';
   } catch (x) { return ''; }
 }
 window.GreencutEngine = {
