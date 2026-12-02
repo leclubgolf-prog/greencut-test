@@ -48,6 +48,9 @@
 .gc-state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#cbbfe6;cursor:default;user-select:none;white-space:nowrap;line-height:20px}.gc-state .dot{width:10px;height:10px;border-radius:50%;background:#cbbfe6;flex:none}.gc-state.on{color:#5eead4}.gc-state.on .dot{background:#5eead4;box-shadow:0 0 8px #5eead4}
 
 p.stx{margin:6px 0 0}
+
+/* V73 : bouton de test jamais plus large que l’écran */
+.btn-clk{max-width:100%;white-space:normal}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -127,6 +130,9 @@ a.me:hover{background:#ffd16614}
 .gc-state{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#cbbfe6;cursor:default;user-select:none;white-space:nowrap;line-height:20px}.gc-state .dot{width:10px;height:10px;border-radius:50%;background:#cbbfe6;flex:none}.gc-state.on{color:#5eead4}.gc-state.on .dot{background:#5eead4;box-shadow:0 0 8px #5eead4}
 
 p.stx{margin:6px 0 0}
+
+/* V73 : bouton de test jamais plus large que l’écran */
+.btn-clk{max-width:100%;white-space:normal}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -162,7 +168,7 @@ a.me:hover{background:#ffd16614}
 .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card .sub{display:none}.h3{font-size:19px}.pts{font-size:12.5px;line-height:17px;padding-left:16px}.stx{font-size:12px;line-height:16px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V72"></script><script src="./engine.js?v=V72"></script>
+<script src="./support.js?v=V73"></script><script src="./engine.js?v=V73"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -215,7 +221,7 @@ a.me:hover{background:#ffd16614}
 <section class="wallet" aria-label="Votre solde">
 <div class="wl"><span class="lbl">Votre solde</span><b class="gold">{{ptsTxt}}</b><span class="muted">·</span><b>{{feesTxt}}</b></div>
 <p class="wn">{{walletNote}}</p>
-<sc-if value="{{low}}" hint-placeholder-val="{{ false }}"><div class="test"><span class="clk-tag">TEST</span><span>Solde insuffisant pour une mise (moins de 10 000 pts et moins de 100 fees).</span><button class="btn btn-clk" onClick="{{resetWallet}}">Remettre le solde de démonstration ({{demoTxt}})</button></div></sc-if>
+<sc-if value="{{low}}" hint-placeholder-val="{{ false }}"><div class="test"><span class="clk-tag">TEST</span><span>Solde insuffisant pour une mise (moins de 10 000 pts et moins de 100 fees).</span><button class="btn btn-clk" onClick="{{resetWallet}}">Remettre le solde de démo</button></div></sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><p class="msg" role="status">{{msg}}</p></sc-if>
 </section>
 </main>
@@ -272,7 +278,7 @@ a.me:hover{background:#ffd16614}
 <section class="wallet" aria-label="Votre solde">
 <div class="wl"><span class="lbl">Votre solde</span><b class="gold">{{ptsTxt}}</b><span class="muted">·</span><b>{{feesTxt}}</b></div>
 <p class="wn">{{walletNote}}</p>
-<sc-if value="{{low}}" hint-placeholder-val="{{ false }}"><div class="test"><span class="clk-tag">TEST</span><span>Solde insuffisant pour une mise (moins de 10 000 pts et moins de 100 fees).</span><button class="btn btn-clk" onClick="{{resetWallet}}">Remettre le solde de démonstration ({{demoTxt}})</button></div></sc-if>
+<sc-if value="{{low}}" hint-placeholder-val="{{ false }}"><div class="test"><span class="clk-tag">TEST</span><span>Solde insuffisant pour une mise (moins de 10 000 pts et moins de 100 fees).</span><button class="btn btn-clk" onClick="{{resetWallet}}">Remettre le solde de démo</button></div></sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><p class="msg" role="status">{{msg}}</p></sc-if>
 </section>
 </main>
