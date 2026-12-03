@@ -302,30 +302,40 @@ a.me:hover{background:#ffd16614}
 /* V61 : entrée League Tour (bleu nuit et argent) et pastille de nouveauté */
 .gm .gm-i.gm-lg{background:linear-gradient(180deg,#f2f5fa,#b8c4d6);border-color:#dfe6f0;color:#0a1736}.gm .gm-i.gm-lg small{color:#0a1736cc}
 .new{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ff4fa3;color:#0e0626;font-weight:900;font-size:12px;font-style:normal;vertical-align:middle}
-.gt{width:844px;max-width:100vw;height:390px;max-height:100dvh;font-size:14px;line-height:20px}
-.hdr{gap:10px;padding:4px 12px;flex-wrap:nowrap}.nav{display:none}.logo{font-size:19px}.logo .t{font-size:13px;padding:0 5px}
-.back{padding:4px 10px;font-size:13px;min-height:40px}.me{margin-left:auto}.av{width:32px;height:32px;font-size:12px}.mesub{font-size:12px}
-.partner{gap:10px;padding:3px 12px;flex-wrap:nowrap}.plbl,.pdate{display:none}.ptxt{font-size:12px}.pmark{min-height:34px;padding:1px 8px}.pmark b{font-size:13px;letter-spacing:.2em;line-height:18px}.pmark i{display:none}
-.gt-main{overflow-y:auto;padding:10px 14px 14px;gap:10px}
-.panel,.panel2{padding:12px;gap:8px}.grid2{gap:10px}
-.h1{font-size:30px}.h2{font-size:22px}.h3{font-size:18px}.big{font-size:40px}.big2{font-size:32px;line-height:36px}
-.day{padding:8px 10px}.dr{font-size:19px;line-height:22px}
-.btn{font-size:18px;padding:0 14px;min-height:44px}
-.clock{padding:8px 12px;gap:6px}.clk-p{display:none}
+.gt{width:390px;max-width:100vw;height:844px;max-height:100dvh;font-size:14px;line-height:20px}
+.hdr{gap:8px;padding:8px 10px;flex-wrap:nowrap}.nav{display:none}.logo{font-size:19px;flex:1;min-width:0}.logo .t{font-size:13px;padding:0 5px}
+.back{padding:6px 10px;font-size:13px}.me .mew{display:none}.av{width:36px;height:36px;font-size:12px}
+.partner{gap:8px;padding:6px 10px;flex-wrap:nowrap}.plbl,.pdate{display:none}.ptxt{font-size:12px;line-height:15px}.pmark{min-height:40px;padding:2px 8px}.pmark b{font-size:14px;letter-spacing:.2em}.pmark i{font-size:9px}
+.gt-main{overflow-y:auto;padding:12px 12px 16px;gap:12px}
+.panel,.panel2{padding:14px;gap:10px}.grid2{grid-template-columns:1fr;gap:12px}
+.h1{font-size:34px}.h2{font-size:24px}.h3{font-size:19px}.big{font-size:44px}.big2{font-size:34px;line-height:38px}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cutm{display:none}.day{padding:8px 10px}.dr{font-size:20px;line-height:24px}
+.btn{font-size:19px;padding:0 14px}
+.clock{padding:10px 12px}.clk-p{font-size:12px;line-height:16px}
+.pay{grid-template-columns:1fr;gap:0}
+.ev{flex-wrap:wrap;gap:8px}.evd{width:auto}.evr{flex-direction:row;flex-wrap:wrap;align-items:center;width:100%;justify-content:flex-start}
+.cards{grid-template-columns:1fr}
 .sv{width:24px;height:24px}
-.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#06150d;border-top:1px solid #ffd16655;padding:2px 4px calc(2px + env(safe-area-inset-bottom,0px))}
-.tabbar button{min-height:40px;background:none;border:0;color:#f3eefc;font-weight:700;font-size:13px;border-radius:10px;cursor:pointer}.tabbar button.on{background:#ffd166;color:#0e0626}
-.lbr{padding:3px 6px;grid-template-columns:44px 40px minmax(0,1fr) 50px 50px 50px 50px 70px}
-.scc{padding:2px 1px;font-size:12px}
-.logo{min-height:40px;align-items:center}
-.me .mew{display:none}.me .av{width:34px;height:34px;font-size:12px}.mnb{width:38px;height:38px}
-.clk-n{display:none}.clock .btn{min-height:44px}.clk-b{align-items:center}
-.playbar{flex:none;display:flex;padding:6px 12px;background:#06150d;border-top:1px solid #ffd16655}.playbar .btn{flex:1;min-height:44px;justify-content:center}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#06150d;border-top:1px solid #ffd16655;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabbar button{min-height:48px;background:none;border:0;color:#f3eefc;font-weight:700;font-size:13px;border-radius:10px;cursor:pointer}.tabbar button.on{background:#ffd166;color:#0e0626}
+.lbr{grid-template-columns:38px 30px minmax(0,1fr) 40px 58px;padding:5px 4px;gap:0 4px}.lbr .rc{display:none}.lbr .cc{display:block}
+.scg{grid-template-columns:44px repeat(9,minmax(0,1fr)) 40px}.scc{padding:4px 0;font-size:12px}.scc.l{padding-left:4px}.scc.s{font-size:10px}
+.clk-p{display:none}.clock{gap:6px}.clock .btn{font-size:17px;min-height:44px;padding:0 12px}.clk-b{gap:4px 12px}.clk-n{width:100%;order:3}.clk-h{gap:6px}.clk-day{font-size:14px}
+.pmark i{display:none}.pmark{min-height:36px}
+.tab{min-height:40px;padding:0 11px;font-size:13px}.sep{width:2px}
+.lbh{font-size:11px;letter-spacing:0}
+.hero .pmark i{display:none}
+.logo{min-height:44px;align-items:center}
+@media (max-width:350px){.logo{font-size:16px;gap:5px}.logo .t{font-size:11px}.back{padding:6px 8px;font-size:12px}.hdr{gap:6px}}
+.me .av{width:36px;height:36px;font-size:12px}.mnb{width:40px;height:40px}
+.logo{font-size:17px;gap:5px}.logo .t{font-size:11px;padding:0 4px}
+@media (max-width:350px){.bl{display:none}.back{padding:6px 12px;font-size:16px}}
+.playbar{flex:none;display:flex;padding:8px 12px;background:#06150d;border-top:1px solid #ffd16655}.playbar .btn{flex:1;min-height:48px;justify-content:center}
 .hdr a.me{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}.mnb{width:44px;height:44px}
-.back{min-height:44px}
+@media (max-width:380px){.logo{font-size:15px;gap:4px}.logo .t{font-size:10px}}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V74"></script><script src="./engine.js?v=V74"></script>
+<script src="./support.js?v=V75"></script><script src="./engine.js?v=V75"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -716,4 +726,4 @@ return {
 GreencutEngine.install(Component);
 
 GCMount({v:document.getElementById('tv').textContent,h:document.getElementById('th').textContent}, Component, document.getElementById('app'));
-</script><style id="gc-switch-css">#gc-switch{position:fixed;left:10px;bottom:10px;z-index:99999;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:#0e0626ee;border:1px solid #ffffff55;color:#f3eefc;font:700 12px 'Titillium Web',system-ui,sans-serif;text-decoration:none;opacity:1;transition:opacity .3s,transform .3s}#gc-switch.off{opacity:0;transform:translateY(12px);pointer-events:none}</style><script>(function(){function go(){var u=window.GCUI;if(!u||!u.other)return;var stay=!u.desk&&(u.wide||u.big||innerWidth>=1024);if(!u.desk&&!stay)return;var a=document.createElement('a');a.id='gc-switch';a.href=u.other+'.html'+location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');a.textContent=u.desk?'Version mobile':'Version ordinateur';a.title=u.desk?'Afficher la version mobile du jeu':'Afficher la version ordinateur du jeu';a.addEventListener('click',function(){try{localStorage.setItem('greencut.ui',u.desk?'mob':'desk')}catch(e){}});document.body.appendChild(a);if(stay)return;var intro=true;setTimeout(function(){intro=false;a.classList.add('off')},5000);addEventListener('mousemove',function(e){if(intro)return;var r=a.getBoundingClientRect();var near=e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6;if(near&&a.classList.contains('off')&&document.elementsFromPoint){var u=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x!==a&&!a.contains(x)})[0];if(u&&u.closest&&u.closest('a,button,input,select,[onclick]'))near=false}a.classList.toggle('off',!near)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></body></html>
+</script><style id="gc-switch-css">#gc-switch{position:fixed;left:10px;bottom:10px;z-index:99999;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:#0e0626ee;border:1px solid #ffffff55;color:#f3eefc;font:700 12px 'Titillium Web',system-ui,sans-serif;text-decoration:none;opacity:1;transition:opacity .3s,transform .3s}#gc-switch.off{opacity:0;transform:translateY(12px);pointer-events:none}</style><script>(function(){function go(){var u=window.GCUI;if(!u||!u.other)return;var stay=!u.desk&&(u.wide||u.big||innerWidth>=1024);if(!u.desk&&!stay)return;var a=document.createElement('a');a.id='gc-switch';a.href=u.other+'.html'+location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');a.textContent=u.desk?'Version mobile':'Version ordinateur';a.title=u.desk?'Afficher la version mobile du jeu':'Afficher la version ordinateur du jeu';a.addEventListener('click',function(){try{localStorage.setItem('greencut.ui',u.desk?'mob':'desk')}catch(e){}});document.body.appendChild(a);if(stay)return;var intro=true;setTimeout(function(){intro=false;a.classList.add('off')},5000);addEventListener('mousemove',function(e){if(intro)return;var r=a.getBoundingClientRect();var near=e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6;if(near&&a.classList.contains('off')&&document.elementsFromPoint){var u=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x!==a&&!a.contains(x)})[0];if(u&&u.closest&&u.closest('a,button,input,select,[onclick]'))near=false}a.classList.toggle('off',!near)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script><style id="gc-rot-css">#gc-rot{display:none}@media (orientation:landscape){html.gc-mob #gc-rot{display:flex}html.gc-mob body{overflow:hidden}}#gc-rot{position:fixed;inset:0;z-index:99990;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#2a1450,#0e0626 70%);color:#f3eefc;font:600 16px 'Titillium Web',system-ui,sans-serif}#gc-rot b{font:italic 900 26px 'Barlow Condensed','Titillium Web',system-ui,sans-serif;letter-spacing:.02em;color:#ff4fa3}#gc-rot .ph{width:46px;height:78px;border:4px solid #ffd166;border-radius:10px;position:relative;animation:gcrot 2.2s ease-in-out infinite}#gc-rot .ph:after{content:'';position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:#ffd166}#gc-rot p{margin:0;max-width:420px;color:#cfc4ea;font-size:14px}@keyframes gcrot{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){#gc-rot .ph{animation:none}}</style><script>(function(){function go(){var u=window.GCUI;if(u&&u.desk)return;document.documentElement.classList.add('gc-mob');var d=document.createElement('div');d.id='gc-rot';d.setAttribute('role','alert');d.innerHTML='<div class="ph" aria-hidden="true"></div><b>Tournez votre téléphone</b><p>Greencut se joue en vertical. Votre partie vous attend : rien n’est perdu.</p>';if(u&&(u.big||innerWidth>=1024)){var t=document.createElement('p');t.textContent='Sur tablette : bouton « Version ordinateur » en bas à gauche.';d.appendChild(t);}document.body.appendChild(d);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></body></html>
