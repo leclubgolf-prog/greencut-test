@@ -454,23 +454,25 @@ const best = (list) => { let w = [list[0]]; for (let n = 1; n < list.length; n++
 const levels = Array.from(new Set(h.tot.filter((x) => x > 0))).sort((a, b) => a - b);
 let prev = 0; const pots = [];
 levels.forEach((l) => {
-let amt = 0; for (let i = 0; i < NP; i++) { amt += Math.max(0, Math.min(h.tot[i], l) - Math.min(h.tot[i], prev)); }
+let amt = 0; const cc = Z(0); for (let i = 0; i < NP; i++) { cc[i] = Math.max(0, Math.min(h.tot[i], l) - Math.min(h.tot[i], prev)); amt += cc[i]; }
 let el = alive.filter((i) => h.tot[i] >= l);
 if (!el.length) { el = [alive.slice().sort((a, b) => h.tot[b] - h.tot[a])[0]]; }
 const last = pots[pots.length - 1];
-if (last && last.el.join() === el.join()) { last.amt += amt; } else { pots.push({ amt, el }); }
+if (last && last.el.join() === el.join()) { last.amt += amt; cc.forEach((v, i) => { last.c[i] += v; }); } else { pots.push({ amt, el, c: cc }); }
 prev = l;
 });
-const gains = Z(0); const potLog = []; let mainWinners = null;
+const gains = Z(0); const potLog = []; let mainWinners = null; const sideOwn = Z(true);
 pots.forEach((p, n) => {
 const w = best(p.el); const share = Math.floor(p.amt / w.length);
-w.forEach((x, k) => { const g = share + (k === 0 ? p.amt - share * w.length : 0); st[x] += g; gains[x] += g; });
+w.forEach((x, k) => { const g = share + (k === 0 ? p.amt - share * w.length : 0); st[x] += g; gains[x] += g; if (n > 0 && !(w.length === 1 && p.c[x] === p.amt)) { sideOwn[x] = false; } });
 if (n === 0) { mainWinners = w; }
 potLog.push({ a: (n === 0 ? 'Pot principal' : 'Pot annexe ' + n) + ' : ' + w.map((x) => this.nm(x)).join(' / '), b: '+' + this.fmt(p.amt) });
 });
 if (!mainWinners) { mainWinners = []; }
+// V74 : nature du gain de chaque joueur : pot principal (GAGNANT), pot annexe (POT ANNEXE) ou sa propre mise que personne n'a pu suivre (MISE RENDUE)
+h.wk = Z(''); for (let i = 0; i < NP; i++) { if (gains[i] > 0) { h.wk[i] = mainWinners.includes(i) ? 'main' : (sideOwn[i] ? 'refund' : 'side'); } }
 h.reveal = Z(null); if (alive.length > 1) { alive.forEach((i) => { if (i !== 0) { h.reveal[i] = h.hands[i].slice().sort((a, b) => a - b); } }); }
-h.boom = !!(h.allin[0] && gains[0] > 0); h.loser = !!(!h.noBet && !h.folded[0] && !(h.out && h.out[0]) && ev[0].rel === null && !(gains[0] > 0)); h.gains = gains.slice(); h.doneAt = Date.now();
+h.boom = !!(h.allin[0] && gains[0] > 0 && mainWinners.includes(0)); h.loser = !!(!h.noBet && !h.folded[0] && !(h.out && h.out[0]) && ev[0].rel === null && !(gains[0] > 0 && h.wk[0] !== 'refund')); h.gains = gains.slice(); h.doneAt = Date.now();
 const rel = []; const how = [];
 for (let i = 0; i < NP; i++) {
 const base = ev[i].rel === null ? 4 : ev[i].rel;
@@ -487,7 +489,7 @@ h.status[i] = this.term(rel[i], par).toUpperCase() + (how[i] === 'golf' ? '' : '
 log.push({ a: this.nm(i) + ' : ' + this.term(rel[i], par) + ' (' + how[i] + ')', b: this.signed(rel[i]) });
 }
 potLog.forEach((l) => { log.push(l); });
-const msg = h.noBet ? (h.out && h.out[0] ? 'Vous n’avez plus de jetons : par + 2 sur ce trou (' + (par + 2) + ' coups).' : 'Les adversaires n’ont plus de jetons : trou joué sans mise. Votre score : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') : ((gains[0] > 0 ? 'Vous remportez ' + this.fmt(gains[0]) + ' jetons. ' : 'Vous ne remportez pas de pot. ') + 'Votre score sur le trou : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') + (h.folded[0] && !(h.out && h.out[0]) && ev[0].rel !== null && !h.noBet ? ' Vous vous êtes couché : ' + this.term(ev[0].rel, par) + ' + 1 point de pénalité.' : '');
+const msg = h.noBet ? (h.out && h.out[0] ? 'Vous n’avez plus de jetons : par + 2 sur ce trou (' + (par + 2) + ' coups).' : 'Les adversaires n’ont plus de jetons : trou joué sans mise. Votre score : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') : ((gains[0] > 0 ? (h.wk[0] === 'refund' ? 'Votre mise non suivie vous est rendue : ' + this.fmt(gains[0]) + ' jetons (ce n’est pas un gain). ' : (h.wk[0] === 'side' ? 'Vous remportez le pot annexe : ' + this.fmt(gains[0]) + ' jetons. ' : 'Vous remportez ' + this.fmt(gains[0]) + ' jetons. ')) : 'Vous ne remportez pas de pot. ') + 'Votre score sur le trou : ' + this.term(rel[0], par) + ' (' + (par + rel[0]) + ' coups).') + (h.folded[0] && !(h.out && h.out[0]) && ev[0].rel !== null && !h.noBet ? ' Vous vous êtes couché : ' + this.term(ev[0].rel, par) + ' + 1 point de pénalité.' : '');
 const rl = (i) => (ev[i].rel === null ? 'aucune combinaison' : ev[i].label + (ev[i].altLabel ? ' (ou aussi ' + ev[i].altLabel + ')' : '')) + ' = ' + this.term(rel[i], par) + ' (' + (par + rel[i]) + ' coups)';
 const who = (i) => (i === 0 ? 'Vous' : this.nm(i));
 const w0 = mainWinners[0]; const wl = [];
@@ -508,6 +510,11 @@ else { const hw = h.hands[w0].slice().sort((x, y) => x - y); const hi = h.hands[
 }
 wl.push({ n: who(i), role: 'PERD', cls: 'l', res: rl(i), hand: 'Main : ' + hand(i), pk: ev[i].type === 'golf' && ev[i].pkName ? '2e combinaison (poker) : ' + ev[i].pkTxt : '', why });
 });
+}
+// V74 : pot annexe ou mise rendue (un joueur à tapis ne gagne à chaque adversaire que ce qu'il a misé)
+if (!h.noBet) { const shortW = mainWinners.filter((x) => h.allin[x]); const sh = shortW.length ? (shortW.includes(0) ? 'Vous étiez à tapis avec moins de jetons : vous ne gagnez à chaque adversaire que ce que vous avez misé ; le reste forme un pot annexe joué sans vous.' : this.nm(shortW[0]) + ' était à tapis avec moins de jetons : on ne gagne à chaque adversaire que ce qu’on a misé ; le reste forme un pot annexe joué sans lui.') : 'Un joueur était à tapis avec moins de jetons : le reste des mises forme un pot annexe.';
+  for (let i = 0; i < NP; i++) { if (h.wk[i] === 'side') { wl.push({ n: who(i), role: 'POT ANNEXE', cls: 's', res: 'Pot annexe : +' + this.fmt(gains[i]) + ' jetons', hand: '', pk: '', why: sh }); }
+    else if (h.wk[i] === 'refund') { wl.push({ n: who(i), role: 'MISE RENDUE', cls: 's', res: 'Mise rendue : +' + this.fmt(gains[i]) + ' jetons', hand: '', pk: '', why: 'Personne ne pouvait suivre cette part de la mise (au-delà du tapis le plus court) : elle revient à son propriétaire. Ce n’est pas un gain.' }); } }
 }
 const fl = []; const el = []; for (let i = 0; i < NP; i++) { if (h.out && h.out[i]) { el.push(who(i)); } else if (h.folded[i]) { fl.push(who(i)); } }
 if (el.length) { wl.push({ n: el.join(', '), role: 'ÉLIMINÉS', cls: 'f', res: 'plus de jetons : par + 2', hand: '', why: '' }); }
