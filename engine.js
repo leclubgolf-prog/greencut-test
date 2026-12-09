@@ -1139,7 +1139,7 @@ const FR_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet
 const LEAGUE_CFG = [
   { id: 'kempferhof', name: 'League Kempferhof Golf Club', golf: 'Kempferhof Golf Club', city: 'Plobsheim, près de Strasbourg (Bas-Rhin)', holes: 18, course: 'kempferhof', members: 30, seed: 6701,
     word: 'Un tournoi par semaine au plus, entre membres du golf, sur notre parcours de championnat. Les lots sont offerts par le Kempferhof.',
-    tours: [{ id: 'kmp-hameau-2026', name: 'Coupe Du Hameau du Kempferhof', startIn: 5, rounds: 4, places: 50, reg: 30, wait: 0, cut: 15, rewarded: 6,
+    tours: [{ id: 'kmp-hameau-2026', name: 'Coupe du Hameau du Kempferhof', startIn: 5, rounds: 4, places: 50, reg: 30, wait: 0, cut: 15, rewarded: 6,
       lots: [[1, 1, '1 nuit pour 2 au Hameau du Kempferhof, avec 2 green fees'], [2, 2, '2 green fees'], [3, 3, '1 dîner pour 2 au restaurant du golf'], [4, 6, '1 green fee']],
       draw: ['1 leçon d’une heure avec le pro du golf'], rules: 'Tenue de golf conseillée pour la remise des lots au club-house.' }] },
   { id: 'bethemont', name: 'League UGOLF Béthemont', golf: 'UGOLF Béthemont', city: 'Poissy (Yvelines)', holes: 18, course: 'bethemont', members: 52, seed: 7802,
