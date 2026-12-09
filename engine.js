@@ -1139,19 +1139,21 @@ const FR_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet
 const LEAGUE_CFG = [
   { id: 'kempferhof', name: 'League Kempferhof Golf Club', golf: 'Kempferhof Golf Club', city: 'Plobsheim, près de Strasbourg (Bas-Rhin)', holes: 18, course: 'kempferhof', members: 30, seed: 6701,
     word: 'Un tournoi par semaine au plus, entre membres du golf, sur notre parcours de championnat. Les lots sont offerts par le Kempferhof.',
-    tours: [{ id: 'kmp-hameau-2026', name: 'Coupe Du Hameau du Kempferhof', start: '2026-12-10', rounds: 4, places: 50, reg: 30, wait: 0, cut: 15, rewarded: 6,
+    tours: [{ id: 'kmp-hameau-2026', name: 'Coupe Du Hameau du Kempferhof', startIn: 5, rounds: 4, places: 50, reg: 30, wait: 0, cut: 15, rewarded: 6,
       lots: [[1, 1, '1 nuit pour 2 au Hameau du Kempferhof, avec 2 green fees'], [2, 2, '2 green fees'], [3, 3, '1 dîner pour 2 au restaurant du golf'], [4, 6, '1 green fee']],
       draw: ['1 leçon d’une heure avec le pro du golf'], rules: 'Tenue de golf conseillée pour la remise des lots au club-house.' }] },
   { id: 'bethemont', name: 'League UGOLF Béthemont', golf: 'UGOLF Béthemont', city: 'Poissy (Yvelines)', holes: 18, course: 'bethemont', members: 52, seed: 7802,
     word: 'La league des membres de Béthemont, sur le parcours dessiné par Bernhard Langer. Week-ends de tournoi, lots du golf.',
-    tours: [{ id: 'bet-hiver-2026', name: 'Trophée d’hiver de Béthemont', start: '2026-12-12', rounds: 2, places: 40, reg: 36, wait: 0, cut: 0, rewarded: 8,
+    tours: [{ id: 'bet-hiver-2026', name: 'Trophée d’hiver de Béthemont', startIn: 7, rounds: 2, places: 40, reg: 36, wait: 0, cut: 0, rewarded: 8,
       lots: [[1, 1, '1 mois d’abonnement au golf'], [2, 2, '5 green fees'], [3, 3, '1 carte de 50 seaux de practice'], [4, 8, '1 green fee']],
       draw: ['1 casquette et 1 douzaine de balles aux couleurs du golf'], rules: '' }] },
   { id: 'gifchevry', name: 'League UGOLF Gif-Chevry', golf: 'UGOLF Gif-Chevry', city: 'Gif-sur-Yvette (Essonne)', holes: 9, course: 'gifchevry', members: 31, seed: 8903,
     word: 'Notre 9 trous de la vallée de Chevry, joué deux fois pour une vraie carte de 18 trous. Idéal pour progresser entre amis du golf.',
-    tours: [{ id: 'gif-vallee-2026', name: 'Challenge de la Vallée de Chevry', start: '2026-12-06', rounds: 1, places: 24, reg: 24, wait: 2, cut: 0, rewarded: 5,
+    tours: [{ id: 'gif-vallee-2026', name: 'Challenge de la Vallée de Chevry', startIn: 3, rounds: 1, places: 24, reg: 24, wait: 2, cut: 0, rewarded: 5,
       lots: [[1, 1, '1 carte de 10 parcours 9 trous'], [2, 3, '2 green fees 9 trous'], [4, 5, '10 seaux de practice']], draw: [], rules: '' }] }
 ];
+// V76 : date de début calculée (jour de la visite + startIn jours)
+LEAGUE_CFG.forEach((l) => l.tours.forEach((t) => { Object.defineProperty(t, 'start', { enumerable: true, get() { return LEAGUE.plusDays(LEAGUE.anchor(), t.startIn); } }); }));
 const LEAGUE = {
   cfg: LEAGUE_CFG,
   sentence: 'League Tour : les tournois de votre golf, entre membres du golf, avec des lots offerts par le golf.',
@@ -1175,9 +1177,14 @@ const LEAGUE = {
     const N = ['Fairway', 'Birdie', 'Eagle', 'Wedge', 'Putt', 'Chip', 'Links', 'Green', 'Drive', 'Par', 'Iron', 'Tee']; const seen = {}; const out = [];
     for (let n = 0; n < l.members; n++) { let nm = ''; for (let k = 0; k < 30 && (!nm || seen[nm]); k++) { nm = P[Math.floor(rnd() * P.length)] + N[Math.floor(rnd() * N.length)] + (k > 3 || rnd() < 0.3 ? String(10 + Math.floor(rnd() * 90)) : ''); } seen[nm] = 1; out.push({ id: l.id + n, name: nm, golf: l.golf }); }
     return out; },
-  create() { return { v: 1, m: {}, reg: {}, t: {} }; },
-  load() { const S = tourStore.get(LEAGUE_KEY); if (S && S.v === 1 && S.m && S.reg) { S.t = S.t || {}; return S; } return this.create(); },
-  save(S) { tourStore.set(LEAGUE_KEY, S); return S; },
+  // V76 (décision de Cédric du 09/12/2026) : tournois de démonstration datés à partir du jour de la visite (startIn = jours après ce jour).
+  // Tant que le joueur ne s'est inscrit nulle part et n'a ouvert aucun tournoi, ce jour suit la date du jour (la démonstration reste toujours vivante) ;
+  // dès qu'il s'inscrit (ou rejoint une liste d'attente) ou fait avancer un tournoi, les dates sont figées. « Recommencer » repart du jour même.
+  engaged(S) { return !!(S && ((S.reg && Object.keys(S.reg).length) || (S.t && Object.keys(S.t).some((k) => S.t[k] && S.t[k].phase > 0)))); },
+  anchor() { if (!this._anchor) { this.load(); } return this._anchor; },
+  create() { const S = { v: 1, m: {}, reg: {}, t: {}, anchor: this.today() }; this._anchor = S.anchor; return S; },
+  load() { const S = tourStore.get(LEAGUE_KEY); if (S && S.v === 1 && S.m && S.reg) { S.t = S.t || {}; if (!S.anchor || !this.engaged(S)) { S.anchor = this.today(); } this._anchor = S.anchor; return S; } return this.create(); },
+  save(S) { if (!S.anchor) { S.anchor = this.today(); } this._anchor = S.anchor; tourStore.set(LEAGUE_KEY, S); return S; },
   reset() { tourStore.del(LEAGUE_KEY); return this.create(); },
   status(S, id) { const m = S.m[id]; return m ? m.st : 'none'; },
   // nouvelle demande possible 30 jours après un refus (Proposition validée dans la spécification, § 4.4)
