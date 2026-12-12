@@ -1,3 +1,38 @@
+/* Orientation réelle de l'appareil. Sur mobile, l'ouverture du clavier réduit la hauteur visible
+   et fait passer la media query (orientation) en « paysage » alors que le téléphone est vertical :
+   on lit donc l'orientation de l'écran (screen.orientation / window.orientation) sur les écrans tactiles. */
+(function () {
+  const mq = window.matchMedia ? window.matchMedia('(orientation: landscape)') : null;
+  const touch = !!(window.matchMedia && (matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches)) || 'ontouchstart' in window;
+  const editing = () => { const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)); };
+  let last = null;
+  const land = () => {
+    if (touch) {
+      const so = screen.orientation && screen.orientation.type;
+      if (so) return so.indexOf('landscape') === 0;
+      if (typeof window.orientation === 'number') return Math.abs(window.orientation) === 90;
+      if (last !== null && editing()) return last; // clavier ouvert : on garde l'orientation connue
+    }
+    return mq ? mq.matches : innerWidth > innerHeight;
+  };
+  const apply = () => {
+    const l = land(); last = l;
+    document.documentElement.classList.toggle('gc-land', l);
+    document.querySelectorAll('style[data-o]').forEach((st) => {
+      const m = (st.getAttribute('data-o') === 'h') === l ? 'all' : 'not all';
+      if (st.media !== m) st.media = m;
+    });
+    return l;
+  };
+  window.GCOrient = { land, apply };
+  apply();
+  const later = () => { apply(); setTimeout(apply, 150); };
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', later);
+  window.addEventListener('orientationchange', later);
+  window.addEventListener('resize', apply);
+  document.addEventListener('DOMContentLoaded', apply);
+})();
 /* Mini-runtime GREENCUT : rend les modèles <x-dc> (sc-if, sc-for, {{chemin}}) hors de l'outil de maquette. */
 (function () {
   class DCLogic {
@@ -56,7 +91,7 @@
     const inst = new Component({});
     const q = (location.search.match(/[?&]o=(v|h)/) || [])[1];
     const mq = window.matchMedia('(orientation: landscape)');
-    const land = () => q ? q === 'h' : mq.matches;
+    const land = () => q ? q === 'h' : window.GCOrient.apply();
     let last = null;
     const draw = () => {
       handlers = [];
