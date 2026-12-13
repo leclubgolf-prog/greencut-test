@@ -27,9 +27,12 @@
   async function fbAdapter() {
     const cfg = window.GREENCUT_FIREBASE; if (!cfg || !cfg.databaseURL) { throw new Error('Configuration Firebase absente'); }
     const v = '10.12.5'; const base = 'https://www.gstatic.com/firebasejs/' + v + '/';
-    if (!window.firebase) { await loadScript(base + 'firebase-app-compat.js'); await loadScript(base + 'firebase-auth-compat.js'); await loadScript(base + 'firebase-database-compat.js'); }
+    // V80 : chargement partagé avec presence.js (favoris en ligne), pour ne pas charger Firebase deux fois
+    if (!window.__gcFbLoad) { window.__gcFbLoad = window.firebase ? Promise.resolve() : loadScript(base + 'firebase-app-compat.js').then(() => loadScript(base + 'firebase-auth-compat.js')).then(() => loadScript(base + 'firebase-database-compat.js')); }
+    await window.__gcFbLoad;
     if (!firebase.apps.length) { firebase.initializeApp(cfg); }
-    const cred = await firebase.auth().signInAnonymously(); const db = firebase.database(); const uid = cred.user.uid;
+    const user = firebase.auth().currentUser || (await firebase.auth().signInAnonymously()).user; const db = firebase.database(); const uid = user.uid;
+    try { localStorage.setItem('greencut.uid', uid); } catch (x) { /* stockage */ }
     return {
       uid: () => uid, kind: 'firebase',
       set: (p, v) => db.ref(p).set(v),
@@ -78,6 +81,9 @@
     const nP = Math.max(4, Math.min(6, meta.nP)); const names = []; let ai = 0; for (let i = 0; i < nP; i++) { names[i] = seatsObj[i] ? seatsObj[i].pseudo : AI_NAMES[ai++ % AI_NAMES.length]; }
     const ctl = { code, seat, nP, humans, names, stop: [], turnTimer: null };
     eng._mpCtl = ctl;
+    // V80 (EVO 18) : vrais joueurs de la table (étoile ☆/★ sur leur place) ; retenus pour « + Ajouter un favori »
+    try { const FV = window.GreencutEngine && window.GreencutEngine.fav; eng._mpReal = humans.filter((k) => k !== seat && seatsObj[k] && seatsObj[k].uid).map((k) => ({ uid: seatsObj[k].uid, name: seatsObj[k].pseudo }));
+      if (FV) { eng._mpReal.forEach((p) => FV.remember(p.uid, p.name)); } } catch (x) { eng._mpReal = []; }
     if (seat !== 0) {
       // ----- joueur invité : reçoit sa vue, envoie ses actions -----
       eng.setState(eng.initial({ nP, course: meta.course, pseudo: names[seat], pseudoDraft: names[seat] }));
