@@ -64,10 +64,20 @@
     return { error: 'La table est complète.' };
   }
   function watchLobby(ad, code, cb) {
-    let meta = null; let seats = null; const push = () => { if (meta) { const list = []; Object.keys(seats || {}).sort().forEach((k) => { if (seats[k]) { list.push(Object.assign({ seat: Number(k) }, seats[k])); } }); cb({ meta, seats: list }); } };
+    let meta = null; let seats = null; let bets = {}; const push = () => { if (meta) { const list = []; Object.keys(seats || {}).sort().forEach((k) => { if (seats[k]) { list.push(Object.assign({ seat: Number(k), bet: !!(bets && bets[k] && bets[k] === seats[k].uid) }, seats[k])); } }); cb({ meta, seats: list }); } };
     const u1 = ad.on(T(code) + '/meta', (v) => { meta = v; push(); }); const u2 = ad.on(T(code) + '/seats', (v) => { seats = v; push(); });
-    return () => { u1(); u2(); };
+    const u3 = ad.on(T(code) + '/bet', (v) => { bets = v || {}; push(); });
+    return () => { u1(); u2(); u3(); };
   }
+  // V83 (EVO 18) : chacun confirme sa propre mise de 10 000 pts dans le salon (tables/{code}/bet/{place} = mon identifiant).
+  // La mise est prise sur mon solde au lancement ; mes jetons restants sont recrédités à la fin (ou à l'abandon), une seule fois.
+  const STAKE = 10000; const BK = (code) => 'greencut.mpbet.' + code;
+  const W = () => (window.GreencutEngine && window.GreencutEngine.wallet) || null;
+  function setBet(ad, code, seat) { return ad.set(T(code) + '/bet/' + seat, ad.uid()); }
+  function payStake(code, seat) { const w = W(); if (!w) { return false; } try { const k = localStorage.getItem(BK(code)); if (k) { return true; } } catch (x) { /* stockage */ }
+    const v = w.get(); if (v.pts < STAKE) { return false; } v.pts -= STAKE; w.set(v); try { localStorage.setItem(BK(code), JSON.stringify({ seat, stake: STAKE, t: Date.now(), done: false })); } catch (x) { /* stockage */ } return true; }
+  function credit(code, chips) { const w = W(); let k = null; try { k = JSON.parse(localStorage.getItem(BK(code)) || 'null'); } catch (x) { k = null; } if (!w || !k || k.done) { return null; }
+    const v = w.get(); v.pts += Math.max(0, Math.round(chips || 0)); w.set(v); k.done = true; k.chips = Math.max(0, Math.round(chips || 0)); try { localStorage.setItem(BK(code), JSON.stringify(k)); } catch (x) { /* stockage */ } return v; }
   function startGame(ad, code) { return ad.get(T(code) + '/meta').then((m) => ad.set(T(code) + '/meta', Object.assign({}, m, { state: 'playing', started: Date.now() }))); }
   // ---------- jeu ----------
   // V53 : passage au trou suivant en multijoueur : décompte de 10 s, « Je suis prêt » pour aller plus vite,
@@ -80,13 +90,14 @@
     const humans = Object.keys(seatsObj).map(Number).filter((k) => seatsObj[k]).sort((a, b) => a - b);
     const nP = Math.max(4, Math.min(6, meta.nP)); const names = []; let ai = 0; for (let i = 0; i < nP; i++) { names[i] = seatsObj[i] ? seatsObj[i].pseudo : AI_NAMES[ai++ % AI_NAMES.length]; }
     const ctl = { code, seat, nP, humans, names, stop: [], turnTimer: null };
-    eng._mpCtl = ctl;
+    eng._mpCtl = ctl; eng._mpWallet = true;
+    const wSync = () => { const w = W(); if (w) { const v = w.get(); eng.setState({ pts: v.pts, fees: v.fees }); } };
     // V80 (EVO 18) : vrais joueurs de la table (étoile ☆/★ sur leur place) ; retenus pour « + Ajouter un favori »
     try { const FV = window.GreencutEngine && window.GreencutEngine.fav; eng._mpReal = humans.filter((k) => k !== seat && seatsObj[k] && seatsObj[k].uid).map((k) => ({ uid: seatsObj[k].uid, name: seatsObj[k].pseudo }));
       if (FV) { eng._mpReal.forEach((p) => FV.remember(p.uid, p.name)); } } catch (x) { eng._mpReal = []; }
     if (seat !== 0) {
       // ----- joueur invité : reçoit sa vue, envoie ses actions -----
-      eng.setState(eng.initial({ nP, course: meta.course, pseudo: names[seat], pseudoDraft: names[seat] }));
+      eng.setState(eng.initial({ nP, course: meta.course, pseudo: names[seat], pseudoDraft: names[seat] })); wSync();
       eng._mpSend = (a) => { ad.push(T(code) + '/act', { seat, kind: a.kind, to: a.to || 0, hole: eng.state.hole, t: Date.now() }); };
       eng._opp = names.filter((x, i) => i !== 0).slice(0, nP - 1);
       const realAdvance = eng.advance.bind(eng); eng._mpRealAdvance = realAdvance;
@@ -95,15 +106,17 @@
       eng._mpQuit = () => { quitted = true; try { localStorage.setItem(QK, '1'); } catch (x) { /* stockage */ } ad.push(T(code) + '/act', { seat, kind: 'quit', to: 0, hole: eng.state.hole, t: Date.now() }); ctl.stop.forEach((f) => { try { f(); } catch (x) { /* déjà arrêté */ } }); ctl.stop.length = 0; };
       ctl.stop.push(ad.on(T(code) + '/next', (txt) => { let n = null; try { n = txt ? JSON.parse(txt) : null; } catch (x) { n = null; } eng._mpNext = n ? Object.assign({ end: n.paused ? 0 : Date.now() + n.left }, n) : null; eng.setState({ mpTick: Date.now() }); }));
       let readSent = 0; const gSet = eng.setState.bind(eng); eng.setState = (u) => { gSet(u); const t = eng.state; const r = t.h && t.h.phase === 'done' && isReading(t) ? t.hole : 0; if (r !== readSent && !quitted) { readSent = r; ad.set(T(code) + '/read/' + seat, r); } };
+      // V83 : fin de partie (vue reçue de l'hôte) : mes jetons restants me sont recrédités une seule fois
+      eng._mpEnd = (n) => { if (!ctl.abdDone && !ctl.abdSeen && credit(code, n.stacks[0])) { setTimeout(wSync, 0); } };
       startTick(eng, ctl);
-      let last = -1; ctl.stop.push(ad.on(T(code) + '/view/' + seat, (txt) => { if (!txt) { return; } let v; try { v = JSON.parse(txt); } catch (x) { return; } if (v.seq <= last) { return; } last = v.seq; eng.mpApplyView(v);
-        if (quitted) { return; } if (v.abd && !ctl.abdDone) { ctl.abdDone = true; const c = Math.max(0, v.abd.chips || 0); try { const W = window.GreencutEngine && window.GreencutEngine.wallet; if (W) { const w = W.get(); w.pts += c; W.set(w); } } catch (x) { /* solde local */ } eng.setState({ mpAbd: true, pts: (eng.state.pts || 0) + c }); }
-        if (ctl.abdDone) { eng.setState({ tableMsg: 'Vous avez été retiré de la partie après 3 tours sans action : abandon, mise perdue, jetons rendus à votre solde. Vous regardez la fin de la partie.' }); } }));
+      let last = -1; ctl.stop.push(ad.on(T(code) + '/view/' + seat, (txt) => { if (!txt) { return; } let v; try { v = JSON.parse(txt); } catch (x) { return; } if (v.seq <= last) { return; } last = v.seq; if (v.abd) { ctl.abdSeen = true; } eng.mpApplyView(v);
+        if (quitted) { return; } if (v.abd && !ctl.abdDone) { ctl.abdDone = true; credit(code, Math.max(0, v.abd.chips || 0)); eng.setState({ mpAbd: true }); wSync(); }
+        if (ctl.abdDone) { eng.setState({ tableMsg: 'Vous avez été retiré de la partie après 3 tours sans action : abandon, mise perdue, jetons restants recrédités sur votre solde. Vous regardez la fin de la partie.' }); } }));
       return ctl;
     }
     // ----- hôte : fait tourner la partie -----
     eng._mpOn = true; eng._humans = {}; humans.forEach((k) => { if (k > 0) { eng._humans[k] = true; } }); eng._opp = names.slice(1);
-    const ps = names[0]; eng.setState(eng.initial({ nP, course: meta.course, pseudo: ps, pseudoDraft: ps }));
+    const ps = names[0]; eng.setState(eng.initial({ nP, course: meta.course, pseudo: ps, pseudoDraft: ps })); wSync();
     let seq = 0; let lastH = null; let lastKey = ''; let timer = null; let pending = false;
     const idle = {}; const abd = {}; ctl.idle = idle; ctl.abd = abd; ctl.auto = false;
     const ready = {}; const rawSet = eng.setState.bind(eng);
@@ -122,11 +135,13 @@
         if (!nx.runSince) { nx.runSince = now; clearTimeout(nx.t); const h = nx.hole; nx.t = setTimeout(() => { const t = eng.state; if (t.hole !== h || !t.h || t.h.phase !== 'done') { return; } humans.forEach((k) => { if (!abd[k]) { ready[k] = h; } }); tryNext(); }, nx.remain); } }
       nxPub(); };
     ctl.nextState = () => nx;
+    // V83 : fin de partie : les jetons restants de l'hôte lui sont recrédités une seule fois (pas après un abandon, déjà recrédités)
+    eng._mpEnd = (n) => { if (!abd[0] && credit(code, n.stacks[0])) { setTimeout(wSync, 0); } };
     const realHuman = (k) => k === 0 || !!eng._humans[k];
     const origAct = eng.heroAct.bind(eng); eng.heroAct = (k, to, st) => { const who = st === undefined ? 0 : st; if (!ctl.auto) { idle[who] = 0; } return origAct(k, to, st); };
     const quitReq = {}; ctl.quitReq = quitReq;
     const abandonSeat = (who) => { const s = eng.state; const st = s.stacks.slice(); abd[who] = { chips: Math.max(0, st[who]), self: !!quitReq[who] }; st[who] = 0; const upd = { stacks: st };
-      if (who === 0) { upd.pts = (s.pts || 0) + abd[0].chips; upd.tableMsg = 'Vous avez été retiré de la partie après 3 tours sans action : abandon, mise perdue, jetons rendus à votre solde.'; }
+      if (who === 0) { const nv = credit(code, abd[0].chips); if (nv) { upd.pts = nv.pts; } upd.tableMsg = 'Vous avez été retiré de la partie après 3 tours sans action : abandon, mise perdue, jetons restants recrédités sur votre solde.'; }
       if (who !== 0) { delete eng._humans[who]; }
       eng.setState(upd); tryNext(); nxUpdate(); };
     const holeKey = () => { const s = eng.state; return s.hole + '|' + s.h.phase + '|' + s.h.turn + '|' + s.h.round + '|' + s.h.pot + '|' + (s.turnSeat === undefined ? '' : s.turnSeat); };
@@ -155,5 +170,5 @@
     try { const ad = await fbAdapter(); await attach(eng, { adapter: ad, code, seat }); eng.setState({ mpCode: code, mpSeat: seat, mpError: '' }); }
     catch (e) { eng.setState({ mpError: String(e && e.message || e) }); }
   }
-  window.GreencutMP = { memAdapter, fbAdapter, createTable, joinTable, watchLobby, startGame, attach, autoAttach, TURN_MS };
+  window.GreencutMP = { memAdapter, fbAdapter, createTable, joinTable, watchLobby, startGame, attach, autoAttach, TURN_MS, STAKE, setBet, payStake, credit };
 })();

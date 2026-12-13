@@ -846,7 +846,10 @@ return pick('GreencutTour.dc.html', 'GreencutTourMobile.dc.html', 'GreencutTourM
 }
 tourHook(p, n) {
 if (!n) { return; }
-if (typeof document !== 'undefined' && (n.tour || WALLET.saved()) && p && (n.pts !== p.pts || n.fees !== p.fees) && typeof n.pts === 'number') { WALLET.set({ pts: n.pts, fees: n.fees }); }
+// V83 : table à plusieurs : fin de partie (18 trous joués) -> multiplayer.js rend les jetons restants sur le solde, une seule fois
+if (this._mpEnd && n.h && n.hole >= 18 && n.h.phase === 'done' && Array.isArray(n.stacks)) { try { this._mpEnd(n); } catch (x) { /* solde local */ } }
+// V83 : à une table à plusieurs, le solde est tenu par multiplayer.js (mise prise au lancement, jetons restants recrédités à la fin)
+if (typeof document !== 'undefined' && !this._mpWallet && (n.tour || WALLET.saved()) && p && (n.pts !== p.pts || n.fees !== p.fees) && typeof n.pts === 'number') { WALLET.set({ pts: n.pts, fees: n.fees }); }
 if (!n.tour || n.tourDone || !n.h || n.h.hole < 18 || n.h.phase !== 'done' || !n.strokes || !n.strokes[0] || n.strokes[0].length < 18) { return; }
 const key = (n.games || 1) + ':' + (n.tourAt || 0); if (this._tourKey === key) { return; } this._tourKey = key;
 if (n.lg) { const S = LEAGUE.load(); const ft = LEAGUE.findTour(n.lg); const c2 = LEAGUE.depositCard(S, n.lg, { strokes: n.strokes[0], bonus: this.bonus(this.net(n))[0], nP: n.nP, chips: n.stacks[0] }); const b2 = ft ? LEAGUE.bestCard(S, ft.t, c2 ? c2.r : 0) : null;
@@ -1548,6 +1551,71 @@ const INV = {
     const I = this.load(); I.got = I.got.filter((g) => !(g.tid === tid && g.from === from)); this.save(I);
     this.receive({ n: from, id: tid, k: c.kind }); return { ok: true, why: 'Invitation de test reçue de ' + from + ' : elle s’affiche en haut de l’écran.' }; }
 };
+// V83 (EVO 18) : invitations à une table à plusieurs (décisions de Cédric du 13/12/2026, choix validés le 13/12/2026)
+// - l'hôte coche jusqu'à 5 favoris « En ligne » (places de la table moins une) ; un favori « En partie » ne peut pas être coché ;
+// - l'invité reçoit un bandeau sur les écrans du jeu (jamais pendant une partie à plusieurs) : hôte, parcours, places, mise, « Accepter / Refuser » ;
+//   l'invitation expire au bout de 2 minutes ;
+// - chacun confirme sa propre mise de 10 000 pts dans le salon ; l'hôte lance quand tous les joueurs présents ont misé.
+const TINV_KEY = 'greencut.tinvit';
+const TINV = {
+  EXP_MS: 120000, STAKE: 10000, MAX: 5, MAX_GOT: 20, send: null, reply: null, _ls: [],
+  now() { return FAV.now ? FAV.now() : Date.now(); },
+  on(f) { this._ls.push(f); return () => { this._ls = this._ls.filter((x) => x !== f); }; },
+  notify() { this._ls.slice().forEach((f) => { try { f(); } catch (x) { /* rien */ } }); },
+  load() { const I = tourStore.get(TINV_KEY); if (I && I.v === 1 && Array.isArray(I.got)) { I.got = I.got.filter((g) => g && g.code && g.from); return I; } return { v: 1, got: [] }; },
+  save(I) { tourStore.set(TINV_KEY, I); this.notify(); return I; },
+  // Nombre de favoris qu'on peut inviter : places de la table moins la mienne, 5 au plus
+  maxFor(nP) { return Math.max(0, Math.min(this.MAX, (Math.round(nP) || 6) - 1)); },
+  left(t, now) { return Math.max(0, this.EXP_MS - ((now || this.now()) - (t || 0))); },
+  clock(ms) { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); },
+  // Liste du salon de l'hôte. sent = { uid: { name, t, r: ''|'oui'|'non' } } ; seated = identifiants déjà assis à la table.
+  // Seuls les favoris qui sont de vrais testeurs (identifiant connu) et « En ligne » peuvent être invités ; « En partie » : grisé avec la raison ;
+  // « Hors ligne » : pas proposé.
+  rows(o) { o = o || {}; const now = o.now || this.now(); const F = o.F || FAV.load(); const sent = o.sent || {}; const seated = o.seated || []; const max = this.maxFor(o.nP);
+    const busy = Object.keys(sent).filter((u) => seated.indexOf(u) < 0 && this.live(sent[u], now)).length;
+    const room = Math.max(0, max - Math.max(0, seated.length - 1) - busy); const picked = (o.picked || []).filter((u) => !sent[u]);
+    const rows = FAV.sorted(F, now).filter((f) => f.uid && !f.demo && (f.state.st !== 'off' || sent[f.uid] || seated.indexOf(f.uid) >= 0)).map((f) => {
+      const s = sent[f.uid]; const r = { uid: f.uid, name: f.name, st: f.state.st, stTxt: f.state.txt, cls: 'tvrow', can: false, on: picked.indexOf(f.uid) >= 0, why: '', status: '' };
+      if (seated.indexOf(f.uid) >= 0) { r.status = 'À la table'; r.cls += ' ok'; return r; }
+      if (s) { r.status = this.status(s, now); r.cls += s.r === 'non' || !this.live(s, now) ? ' off' : ' wait'; if (!(s.r === 'non' || !this.live(s, now))) { return r; } }
+      if (f.state.st === 'game') { r.why = 'En partie : il ne peut pas être invité'; r.cls += ' off'; return r; }
+      r.can = r.on || picked.length < room; if (!r.can) { r.why = 'Plus de place à inviter'; r.cls += ' off'; } return r; });
+    return { rows, max, room, picked: picked.length, none: !rows.length, noneTxt: 'Aucun favori en ligne pour l’instant. Vous pouvez aussi copier le lien d’invitation.' }; },
+  live(s, now) { return !!s && s.r !== 'non' && (s.r === 'oui' || this.left(s.t, now) > 0); },
+  status(s, now) { if (s.r === 'oui') { return 'A accepté'; } if (s.r === 'non') { return 'A refusé'; } const l = this.left(s.t, now); return l > 0 ? 'Invité · ' + this.clock(l) : 'Pas de réponse'; },
+  // Invitation envoyée par l'hôte (vrais testeurs uniquement) ; renvoie le texte du message
+  invite(code, tbl, list) { const out = []; const at = this.now(); const sent = {};
+    (list || []).forEach((f) => { if (!f || !f.uid) { return; } sent[f.uid] = { name: f.name, t: at, r: '' }; out.push(f.name);
+      if (this.send) { this.send(f.uid, { n: FAV.me().name, c: code, co: tbl.course, p: tbl.places, np: tbl.nP }); } });
+    return { sent, msg: out.length ? (out.length === 1 ? out[0] + ' est invité : il a 2 minutes pour répondre.' : out.length + ' favoris invités : ' + out.join(', ') + '. Ils ont 2 minutes pour répondre.') : '' }; },
+  // Réception (presence.js) : f = hôte, n = pseudo, c = code de la table, co = parcours, p = places libres, np = places, t = heure
+  receive(p) { if (!p || !/^[A-Z0-9]{5}$/.test(String(p.c || '').toUpperCase()) || !p.n) { return null; } const I = this.load();
+    const code = String(p.c).toUpperCase(); const g = { key: (p.f ? 'u:' + p.f : 'n:' + FAV.norm(p.n)) + '|' + code, fuid: p.f ? String(p.f).slice(0, 64) : '', from: String(p.n).slice(0, 24), code,
+      course: String(p.co || 'augusta').slice(0, 40), places: Math.max(0, Math.min(5, Number(p.p) || 0)), nP: Math.max(4, Math.min(6, Number(p.np) || 6)), t: Number(p.t) || this.now(), st: 'new', demo: !!p.demo };
+    if (I.got.some((x) => x.key === g.key)) { return null; } I.got.unshift(g); I.got = I.got.slice(0, this.MAX_GOT); this.save(I); return g; },
+  pending(now) { now = now || this.now(); return this.load().got.filter((g) => g.st === 'new' && this.left(g.t, now) > 0); },
+  courseName(id) { const c = COURSE_DATA[id]; return c ? c.name : 'Augusta National Golf Club'; },
+  text(g) { return g.from + ' vous invite à sa table à plusieurs'; },
+  sub(g) { return this.courseName(g.course) + ' · ' + g.places + ' place' + (g.places > 1 ? 's' : '') + ' libre' + (g.places > 1 ? 's' : '') + ' sur ' + g.nP + ' · mise 10 000 pts'; },
+  // Partie en cours au moment d'accepter : elle reste en pause et se reprend plus tard (classique : sur l'appareil ; carte de tournoi : dans cet onglet)
+  pauseTxt() { let st = null; try { st = playStatus(); } catch (x) { st = null; } if (!st) { return ''; }
+    if (st.tour.on || st.league.on) { return 'Votre carte de tournoi en cours reste en pause dans cet onglet : vous la reprendrez après la table (fermer l’onglet abandonnerait la carte).'; }
+    if (st.classic.on) { return 'Votre partie classique en cours reste en pause : vous la reprendrez plus tard.'; } return ''; },
+  answer(key, yes) { const I = this.load(); const g = I.got.find((x) => x.key === key); if (!g) { return null; } g.st = yes ? 'yes' : 'no'; this.save(I);
+    if (this.reply && g.fuid && !g.demo) { this.reply(g.fuid, { n: FAV.me().name, c: g.code, r: yes ? 'oui' : 'non' }); }
+    if (!yes) { return { g, href: '' }; }
+    return { g, href: g.demo ? '' : 'SalonMobile.html?m=join&code=' + g.code + '&auto=1', msg: g.demo ? 'Invitation de test : avec une vraie invitation, vous rejoindriez la table de ' + g.from + ' (code ' + g.code + ').' : '' }; },
+  // Réponse reçue par l'hôte (presence.js) : r = oui | non
+  answered(sent, p, code) { const s = p && p.f && sent[p.f]; if (!s || String(p.c || '').toUpperCase() !== String(code || '').toUpperCase()) { return false; } s.r = p.r === 'oui' ? 'oui' : 'non'; return true; },
+  // La mise de chacun (10 000 pts sur son propre solde)
+  canStake(w) { w = w || WALLET.get(); return w.pts >= this.STAKE; },
+  stakeTxt(w) { w = w || WALLET.get(); return this.canStake(w) ? 'Votre solde : ' + w.pts.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' pts. La mise de 10 000 pts est prise au lancement de la partie ; vos jetons restants sont recrédités sur votre solde à la fin.'
+    : 'Solde insuffisant pour la mise (' + w.pts.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' pts) : rechargez le solde de démonstration pour continuer le test.'; },
+  waitTxt(seats) { const w = (seats || []).filter((s) => !s.bet).map((s) => s.pseudo); return w.length ? 'En attente de la mise de ' + w.join(', ') + '.' : ''; },
+  // Bouton TEST du salon : une invitation de test s'affiche en haut de l'écran
+  demo() { const F = FAV.load(); const f = F.list[0]; const I = this.load(); I.got = I.got.filter((g) => !g.demo); this.save(I);
+    return this.receive({ n: f ? f.name : 'Jo_Drive', c: 'TEST1', co: 'augusta', p: 3, np: 6, demo: true }); }
+};
 // Où je joue, pour l'état « En partie · … » publié à mes favoris (« Greencut Tour · tour 2 », « League Kempferhof », « Partie classique »)
 function playWhere() { const st = playStatus(); if (st.tour.on) { const T = TOUR.load(); return 'Greencut Tour · tour ' + Math.min(T.phase, 4); }
   if (st.league.on) { let lg = ''; try { const r = JSON.parse(sessionStorage.getItem(GAME_KEY) || 'null'); lg = r && r.s ? r.s.lg : ''; } catch (x) { lg = ''; } const ft = lg ? LEAGUE.findTour(lg) : null; return ft ? 'League ' + ft.l.golf.replace(/^UGOLF /, '').replace(/ Golf Club$/, '') : 'League Tour'; }
@@ -1587,6 +1655,7 @@ window.GreencutEngine = {
   wallet: WALLET,
   fav: FAV,
   inv: INV,
+  tinv: TINV,
   playWhere,
   cards() { return GreencutEngineBase.prototype.cards.call({}); },
   cardHelp(r) { return GreencutEngineBase.prototype.cardHelp.call({}, r); },
