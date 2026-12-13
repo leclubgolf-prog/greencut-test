@@ -4,7 +4,8 @@
    Chacun ne lit que sa propre boîte pres/{moi} (règle Firebase : lecture réservée à son propriétaire, écriture réservée à l'auteur).
    Réglage « personne » : mes entrées sont effacées et rien n'est plus écrit.
    À la fermeture du jeu, Firebase écrit lui-même « off » avec l'heure (onDisconnect) : « Hors ligne · vu il y a … ».
-   Absent de la variante solo (sans Firebase) : les favoris y sont tous « Hors ligne ». */
+   V82 : la même connexion porte les invitations « Viens me rejoindre » (boîte inv/{favori}, lue puis effacée par son propriétaire).
+   Absent de la variante solo (sans Firebase) : les favoris y sont tous « Hors ligne », les invitations ne partent qu'aux joueurs simulés (notées « prévenu »). */
 (function () {
   const HEART_MS = 60000;
   // ---------- base simulée (tests) ----------
@@ -66,6 +67,12 @@
       stop: async () => { off(); await ad.disconnect(); }
     };
   }
+  // ---------- V82 : invitations « Viens me rejoindre » entre testeurs ----------
+  // inv/{favori}/{moi}_{tournoi} = { f: moi, n: pseudo, k: tour|league, id: tournoi, ti: titre, t: heure } ; je lis puis j'efface ma boîte inv/{moi}
+  function wireInvites(ad, INV) { if (!INV) { return null; } const me = ad.uid(); const ok = (u) => /^[A-Za-z0-9_-]{1,64}$/.test(String(u || ''));
+    INV.send = (to, p) => { if (!ok(to) || to === me) { return null; } const k = me + '_' + String(p.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+      return Promise.resolve(ad.set('inv/' + to + '/' + k, { f: me, n: String(p.n).slice(0, 24), k: p.k === 'league' ? 'league' : 'tour', id: String(p.id).slice(0, 40), ti: String(p.ti).slice(0, 60), t: ad.serverTime() })).catch(() => null); };
+    return ad.on('inv/' + me, (v) => { if (!v || typeof v !== 'object') { return; } Object.keys(v).forEach((k) => { try { INV.receive(v[k]); } catch (x) { /* rien */ } Promise.resolve(ad.remove('inv/' + me + '/' + k)).catch(() => null); }); }); }
   // ---------- démarrage automatique dans le jeu (variante multijoueur) ----------
   function auto() {
     const G = window.GreencutEngine; if (!G || !G.fav || !window.GREENCUT_FIREBASE || window.__gcPres) { return; } window.__gcPres = true;
@@ -76,12 +83,13 @@
       F.presOn = true; F.now = ad.now;
       const P = start(ad, getMe, (box) => { F.pres = box; F.notify(); });
       window.GreencutPresence.live = P;
+      wireInvites(ad, G.inv);
       P.publish(true); F.watch(() => { P.publish(false); }); setInterval(() => { P.beat(); }, HEART_MS);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { P.beat(); } });
       F.notify();
     }).catch(() => { F.presOn = false; F.presErr = true; F.notify(); });
   }
-  window.GreencutPresence = { memAdapter, fbAdapter, start, auto, HEART_MS };
+  window.GreencutPresence = { memAdapter, fbAdapter, start, auto, wireInvites, HEART_MS };
   if (typeof document !== 'undefined' && document.addEventListener && typeof navigator !== 'undefined' && !/jsdom|node/i.test(navigator.userAgent || '')) {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', () => setTimeout(auto, 300)); } else { setTimeout(auto, 300); }
   }

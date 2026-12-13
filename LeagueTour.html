@@ -221,6 +221,15 @@ a.me:hover{background:#ffd16614}
 .fvdemo{border-color:#5eead4!important;color:#5eead4!important}
 .fvline{display:inline-grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;margin-top:10px;padding:10px 14px;border:1.5px solid #5eead4;border-radius:14px;color:#f3eefc;text-decoration:none;max-width:100%;box-sizing:border-box;min-height:44px}
 .fvline .fvs{font-size:18px}@media (max-width:700px){.fvline{grid-template-columns:auto 1fr}.fvline .fvgo{grid-column:2}}.fvline .fvgo{color:#5eead4;font-weight:700}.fvsub{font-size:12.5px;color:#c9f5ee;margin:6px 0 0;line-height:1.4}
+/* V82 « Viens me rejoindre » : panneau d'invitation (bloc « Mes favoris dans ce tournoi ») et bandeau d'invitation reçue */
+.ivz{margin-top:10px}.ivgo{border-color:#5eead4;color:#5eead4}.ivp{margin-top:10px;padding:12px;border:1px solid #5eead466;border-radius:14px;background:#5eead40d}.ivu{color:#c9f5ee;margin:0 0 8px}
+.ivl{display:flex;flex-direction:column;gap:6px}.ivrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 10px;border-radius:10px;background:#ffffff0a;min-height:44px;box-sizing:border-box}
+.ivrow .ivn{font-weight:700;min-width:0;overflow-wrap:anywhere;display:flex;gap:6px;align-items:baseline}.ivrow .ivn .fvs{color:#5eead4}.ivrow .ivw{grid-column:1;font-size:12.5px;color:#c9c2dc;min-width:0;overflow-wrap:anywhere}.ivrow .ivb{grid-column:2;grid-row:1/span 2;min-height:40px}
+.ivrow.off{opacity:.55}.ivrow.off .ivn .fvs{color:#9a93ad}.ivall{margin-top:8px}.ivmsg{margin:8px 0 0;font-weight:700;color:#fca5a5}.ivmsg.ok{color:#5eead4}
+.ivsh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff1a}.ivst{font-size:12.5px;color:#c9c2dc;flex-basis:100%}
+.ivbar{position:fixed;z-index:70;top:76px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;border:1.5px solid #5eead4;border-radius:14px;background:#120a24;box-shadow:0 10px 30px #000a;color:#f3eefc}
+.ivbt{display:flex;gap:10px;align-items:baseline}.ivbt b{min-width:0;overflow-wrap:anywhere}.ivi{color:#5eead4;font-size:18px}.ivbs{margin:6px 0 0 28px;font-size:13px;color:#c9c2dc}.ivba{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 28px}.ivsee{background:#5eead4;color:#0b0618;border-color:#5eead4;font-weight:800}
+@media (max-width:700px){.ivbar{top:62px}.ivbs,.ivba{margin-left:0}}
 .gt{width:1440px;min-height:1100px}
 .logo{min-height:44px;align-items:center}
 </style>
@@ -439,11 +448,20 @@ a.me:hover{background:#ffd16614}
 .fvdemo{border-color:#5eead4!important;color:#5eead4!important}
 .fvline{display:inline-grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;margin-top:10px;padding:10px 14px;border:1.5px solid #5eead4;border-radius:14px;color:#f3eefc;text-decoration:none;max-width:100%;box-sizing:border-box;min-height:44px}
 .fvline .fvs{font-size:18px}@media (max-width:700px){.fvline{grid-template-columns:auto 1fr}.fvline .fvgo{grid-column:2}}.fvline .fvgo{color:#5eead4;font-weight:700}.fvsub{font-size:12.5px;color:#c9f5ee;margin:6px 0 0;line-height:1.4}
+/* V82 « Viens me rejoindre » : panneau d'invitation (bloc « Mes favoris dans ce tournoi ») et bandeau d'invitation reçue */
+.ivz{margin-top:10px}.ivgo{border-color:#5eead4;color:#5eead4}.ivp{margin-top:10px;padding:12px;border:1px solid #5eead466;border-radius:14px;background:#5eead40d}.ivu{color:#c9f5ee;margin:0 0 8px}
+.ivl{display:flex;flex-direction:column;gap:6px}.ivrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 10px;border-radius:10px;background:#ffffff0a;min-height:44px;box-sizing:border-box}
+.ivrow .ivn{font-weight:700;min-width:0;overflow-wrap:anywhere;display:flex;gap:6px;align-items:baseline}.ivrow .ivn .fvs{color:#5eead4}.ivrow .ivw{grid-column:1;font-size:12.5px;color:#c9c2dc;min-width:0;overflow-wrap:anywhere}.ivrow .ivb{grid-column:2;grid-row:1/span 2;min-height:40px}
+.ivrow.off{opacity:.55}.ivrow.off .ivn .fvs{color:#9a93ad}.ivall{margin-top:8px}.ivmsg{margin:8px 0 0;font-weight:700;color:#fca5a5}.ivmsg.ok{color:#5eead4}
+.ivsh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff1a}.ivst{font-size:12.5px;color:#c9c2dc;flex-basis:100%}
+.ivbar{position:fixed;z-index:70;top:76px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;border:1.5px solid #5eead4;border-radius:14px;background:#120a24;box-shadow:0 10px 30px #000a;color:#f3eefc}
+.ivbt{display:flex;gap:10px;align-items:baseline}.ivbt b{min-width:0;overflow-wrap:anywhere}.ivi{color:#5eead4;font-size:18px}.ivbs{margin:6px 0 0 28px;font-size:13px;color:#c9c2dc}.ivba{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 28px}.ivsee{background:#5eead4;color:#0b0618;border-color:#5eead4;font-weight:800}
+@media (max-width:700px){.ivbar{top:62px}.ivbs,.ivba{margin-left:0}}
 .gt{width:1440px;min-height:1100px}
 .logo{min-height:44px;align-items:center}
 </style>
 <style id="gc-desk">html,body{margin:0;background:#0b0618}body{overflow-x:hidden}#gc-stage{position:relative;margin:0 auto;overflow:hidden}#app{position:absolute;left:0;top:0;transform-origin:0 0}</style>
-<script src="./support.js?v=V81"></script><script src="./engine.js?v=V81"></script><script src="./firebase-config.js?v=V81"></script><script src="./presence.js?v=V81"></script>
+<script src="./support.js?v=V82"></script><script src="./engine.js?v=V82"></script><script src="./firebase-config.js?v=V82"></script><script src="./presence.js?v=V82"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="gc-stage"><div id="app"></div></div>
 <script id="tv" type="text/plain">
@@ -468,6 +486,7 @@ a.me:hover{background:#ffd16614}
 <a class="gm-i" href="{{learnHref}}"><b>Apprendre à jouer</b><small>Les règles pas à pas</small></a>
 </div>
 </nav></sc-if>
+<sc-if value="{{invOn}}" hint-placeholder-val="{{ false }}"><div class="ivbar" role="status"><div class="ivbt"><span class="ivi" aria-hidden="true">✉</span><b>{{invTxt}}</b></div><sc-if value="{{invHasSub}}" hint-placeholder-val="{{ false }}"><p class="ivbs">{{invSub}}</p></sc-if><div class="ivba"><button class="btn btn-s ivsee" onClick="{{invSee}}">Voir le tournoi ▶︎</button><button class="btn btn-s ivlater" onClick="{{invLater}}">Plus tard</button></div></div></sc-if>
 <sc-if value="{{inLeague}}" hint-placeholder-val="{{ false }}"><div class="lg-ban"><span class="nm">{{lgName}}</span><span class="sub">{{lgMeta}}</span></div></sc-if>
 <main class="gt-main">
 <section class="clock" aria-label="Boutons de test (testeurs uniquement)">
@@ -477,7 +496,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}"><button class="btn btn-clk" onClick="{{testValidate}}">Le golf valide ma demande</button><button class="btn btn-s sm" onClick="{{testRefuse}}">Le golf refuse ma demande</button></sc-if>
 <sc-if value="{{askReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Effacer vos demandes, adhésions et inscriptions ?</span><button class="btn btn-s sm" onClick="{{reset}}">Oui, tout effacer</button><button class="btn btn-s sm" onClick="{{noReset}}">Non</button></sc-if>
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><span class="clk-day">{{phaseTxt}}</span><sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-clk" onClick="{{clkAdvance}}">{{nextLbl}}</button></sc-if><sc-if value="{{askTReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Remettre le tournoi avant le tour 1 ?</span><button class="btn btn-s sm" onClick="{{tReset}}">Oui, recommencer</button><button class="btn btn-s sm" onClick="{{noTReset}}">Non</button></sc-if><button class="lnk clk-t" onClick="{{wantTReset}}">Recommencer le tournoi</button></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button><button class="btn btn-s sm fvdemo ivdemo" onClick="{{ivDemo}}">✉ Simuler une invitation reçue</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
 </div>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="clk-msg" role="status"><sc-for list="{{msg}}" as="x" hint-placeholder-count="1"><div>{{x.m}}</div></sc-for></div></sc-if>
 </section>
@@ -604,7 +623,7 @@ a.me:hover{background:#ffd16614}
 <div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
 </div>
 </section>
-<section class="panel fvblk"><div class="lbl fvl">★ Mes favoris dans ce tournoi</div><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><p class="p muted sm-t">{{favSentence}}</p></section>
+<section class="panel fvblk"><div class="lbl fvl">★ Mes favoris dans ce tournoi</div><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><div class="ivz"><sc-if value="{{ivCan}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-s ivgo" onClick="{{ivToggle}}" aria-expanded="{{ivOpen}}">{{ivToggleLbl}}</button></div></sc-if><sc-if value="{{ivNotIn}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivNotInTxt}}</p></sc-if><sc-if value="{{ivClosed}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivClosedTxt}}</p></sc-if><sc-if value="{{ivOpen}}" hint-placeholder-val="{{ false }}"><div class="ivp"><p class="p sm-t ivu">{{ivUntil}}</p><sc-if value="{{ivNone}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{ivNoneTxt}}</p></sc-if><sc-if value="{{ivHasRows}}" hint-placeholder-val="{{ true }}"><div class="ivl"><sc-for list="{{ivRows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span class="ivn"><span class="fvs" aria-hidden="true">★</span>{{r.name}}</span><span class="ivw">{{r.note}}</span><sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s ivb" onClick="{{r.go}}" aria-label="{{r.lbl}}">Prévenir</button></sc-if></div></sc-for></div></sc-if><sc-if value="{{ivAllOn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn ivall" onClick="{{ivAll}}">{{ivAllLbl}}</button></div></sc-if><sc-if value="{{ivHasMsg}}" hint-placeholder-val="{{ false }}"><p class="{{ivMsgCls}}" role="status">{{ivMsg}}</p></sc-if><div class="ivsh"><span class="ivst">Partager le lien du tournoi</span><a class="btn btn-s" href="{{ivWa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="{{ivSms}}">SMS</a></div></div></sc-if></div><p class="p muted sm-t">{{favSentence}}</p></section>
 </sc-if>
 
 <sc-if value="{{tabBoard}}" hint-placeholder-val="{{ false }}">
@@ -693,6 +712,7 @@ a.me:hover{background:#ffd16614}
 <a class="gm-i" href="{{learnHref}}"><b>Apprendre à jouer</b><small>Les règles pas à pas</small></a>
 </div>
 </nav></sc-if>
+<sc-if value="{{invOn}}" hint-placeholder-val="{{ false }}"><div class="ivbar" role="status"><div class="ivbt"><span class="ivi" aria-hidden="true">✉</span><b>{{invTxt}}</b></div><sc-if value="{{invHasSub}}" hint-placeholder-val="{{ false }}"><p class="ivbs">{{invSub}}</p></sc-if><div class="ivba"><button class="btn btn-s ivsee" onClick="{{invSee}}">Voir le tournoi ▶︎</button><button class="btn btn-s ivlater" onClick="{{invLater}}">Plus tard</button></div></div></sc-if>
 <sc-if value="{{inLeague}}" hint-placeholder-val="{{ false }}"><div class="lg-ban"><span class="nm">{{lgName}}</span><span class="sub">{{lgMeta}}</span></div></sc-if>
 <main class="gt-main">
 <section class="clock" aria-label="Boutons de test (testeurs uniquement)">
@@ -702,7 +722,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}"><button class="btn btn-clk" onClick="{{testValidate}}">Le golf valide ma demande</button><button class="btn btn-s sm" onClick="{{testRefuse}}">Le golf refuse ma demande</button></sc-if>
 <sc-if value="{{askReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Effacer vos demandes, adhésions et inscriptions ?</span><button class="btn btn-s sm" onClick="{{reset}}">Oui, tout effacer</button><button class="btn btn-s sm" onClick="{{noReset}}">Non</button></sc-if>
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><span class="clk-day">{{phaseTxt}}</span><sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-clk" onClick="{{clkAdvance}}">{{nextLbl}}</button></sc-if><sc-if value="{{askTReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Remettre le tournoi avant le tour 1 ?</span><button class="btn btn-s sm" onClick="{{tReset}}">Oui, recommencer</button><button class="btn btn-s sm" onClick="{{noTReset}}">Non</button></sc-if><button class="lnk clk-t" onClick="{{wantTReset}}">Recommencer le tournoi</button></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button><button class="btn btn-s sm fvdemo ivdemo" onClick="{{ivDemo}}">✉ Simuler une invitation reçue</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
 </div>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="clk-msg" role="status"><sc-for list="{{msg}}" as="x" hint-placeholder-count="1"><div>{{x.m}}</div></sc-for></div></sc-if>
 </section>
@@ -829,7 +849,7 @@ a.me:hover{background:#ffd16614}
 <div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
 </div>
 </section>
-<section class="panel fvblk"><div class="lbl fvl">★ Mes favoris dans ce tournoi</div><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><p class="p muted sm-t">{{favSentence}}</p></section>
+<section class="panel fvblk"><div class="lbl fvl">★ Mes favoris dans ce tournoi</div><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><div class="ivz"><sc-if value="{{ivCan}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-s ivgo" onClick="{{ivToggle}}" aria-expanded="{{ivOpen}}">{{ivToggleLbl}}</button></div></sc-if><sc-if value="{{ivNotIn}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivNotInTxt}}</p></sc-if><sc-if value="{{ivClosed}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivClosedTxt}}</p></sc-if><sc-if value="{{ivOpen}}" hint-placeholder-val="{{ false }}"><div class="ivp"><p class="p sm-t ivu">{{ivUntil}}</p><sc-if value="{{ivNone}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{ivNoneTxt}}</p></sc-if><sc-if value="{{ivHasRows}}" hint-placeholder-val="{{ true }}"><div class="ivl"><sc-for list="{{ivRows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span class="ivn"><span class="fvs" aria-hidden="true">★</span>{{r.name}}</span><span class="ivw">{{r.note}}</span><sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s ivb" onClick="{{r.go}}" aria-label="{{r.lbl}}">Prévenir</button></sc-if></div></sc-for></div></sc-if><sc-if value="{{ivAllOn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn ivall" onClick="{{ivAll}}">{{ivAllLbl}}</button></div></sc-if><sc-if value="{{ivHasMsg}}" hint-placeholder-val="{{ false }}"><p class="{{ivMsgCls}}" role="status">{{ivMsg}}</p></sc-if><div class="ivsh"><span class="ivst">Partager le lien du tournoi</span><a class="btn btn-s" href="{{ivWa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="{{ivSms}}">SMS</a></div></div></sc-if></div><p class="p muted sm-t">{{favSentence}}</p></section>
 </sc-if>
 
 <sc-if value="{{tabBoard}}" hint-placeholder-val="{{ false }}">
@@ -975,7 +995,8 @@ const TH = X ? X.T : null; const aCut = l ? L.cutAfter(tt) : 0; const ph = X ? X
 const bdH = X && X.p >= 1 ? L.standings(S, tt.id, { round: 0, mode: 'net' }) : null; const meH = bdH && bdH.me ? bdH.me : null;
 const lgShort = l ? l.golf.replace(/^UGOLF /, '').replace(/ Golf Club$/, '') : '';
 const favIn = !l ? [] : FV.inTour(bdH ? bdH.rows : regBase.map((p) => ({ name: p.name, thru: 0, tot: '', pos: '', sect: 'in' })), FD);
-const demoFav = () => { if (!l) { return; } const pool = (bdH ? bdH.rows.filter((r) => !r.me).map((r) => r.name) : regBase.map((p) => p.name)); const pick = [1, 4, 8, 12, 16].map((k) => pool[k]).filter(Boolean); const res = FV.demo(FV.load(), pick, 'League ' + lgShort); this.setState({ msg: [res.msg], favNote: '' }); };
+// V82 : les favoris de démonstration commencent par un membre non inscrit (pour essayer « Viens me rejoindre »)
+const demoFav = () => { if (!l) { return; } const pool = (bdH ? bdH.rows.filter((r) => !r.me).map((r) => r.name) : regBase.map((p) => p.name)); const free = L.members(l).slice(tt.reg + (l.tours[0].wait || 0)).map((m) => m.name); const pick = free.slice(0, 1).concat([1, 4, 8, 12, 16].map((k) => pool[k]).filter(Boolean)); const res = FV.demo(FV.load(), pick, 'League ' + lgShort); this.setState({ msg: [res.msg], favNote: '' }); };
 const lgDays = !l ? [] : tt.days.map((dd, i) => { const r = i + 1; const x = L.day(tt.start, i); const b = L.bestCard(S, tt, r);
   const mine = TH && TH.abd && r >= TH.abd ? 'ABD' : (b ? GreencutEngine.tour.signed(b.net) : (ph > r ? (aCut && r > aCut && TH && TH.cut && !L.qualified(S, tt, 'me') ? 'CUT' : (tt.inn ? '—' : '')) : ''));
   const MC = { janvier: 'janv.', février: 'févr.', avril: 'avr.', juillet: 'juil.', septembre: 'sept.', octobre: 'oct.', novembre: 'nov.', décembre: 'déc.' };
@@ -1056,7 +1077,7 @@ return {
   favNote: s.favNote || '', hasFavNote: !!s.favNote, favOnlyEmpty: favOnly && favN === 0, favOnlyEmptyTxt: FV.onlyEmptyTxt,
   favIn, hasFavIn: favIn.length > 0, noFavIn: favIn.length === 0, favInTxt: FV.tourEmptyTxt, favSentence: FV.sentence,
   goFavBoard: () => { this.setState({ tab: 'board', favOnly: true, favNote: '' }); if (l) { this.route(l.id, 'board'); } try { window.scrollTo(0, 0); const el = document.querySelector('.gt-main'); if (el) { el.scrollTop = 0; } } catch (x) { /* rien */ } },
-  demoFav, favHref: this.tourLink('favoris')
+  demoFav, favHref: this.tourLink('favoris'), ...this.invPanel(l ? tt.id : '')
 };
 }
 }
