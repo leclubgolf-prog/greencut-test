@@ -5,6 +5,8 @@
    Réglage « personne » : mes entrées sont effacées et rien n'est plus écrit.
    À la fermeture du jeu, Firebase écrit lui-même « off » avec l'heure (onDisconnect) : « Hors ligne · vu il y a … ».
    V82 : la même connexion porte les invitations « Viens me rejoindre » (boîte inv/{favori}, lue puis effacée par son propriétaire).
+   V83 : invitations à une table à plusieurs (boîte tinv/{invité}, et réponses « oui / non » dans tinv/{hôte}) ; bandeau « Accepter / Refuser »
+   affiché par cette page sur les écrans du jeu (jamais pendant une partie à plusieurs), l'invitation expire au bout de 2 minutes.
    Absent de la variante solo (sans Firebase) : les favoris y sont tous « Hors ligne », les invitations ne partent qu'aux joueurs simulés (notées « prévenu »). */
 (function () {
   const HEART_MS = 60000;
@@ -73,23 +75,50 @@
     INV.send = (to, p) => { if (!ok(to) || to === me) { return null; } const k = me + '_' + String(p.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
       return Promise.resolve(ad.set('inv/' + to + '/' + k, { f: me, n: String(p.n).slice(0, 24), k: p.k === 'league' ? 'league' : 'tour', id: String(p.id).slice(0, 40), ti: String(p.ti).slice(0, 60), t: ad.serverTime() })).catch(() => null); };
     return ad.on('inv/' + me, (v) => { if (!v || typeof v !== 'object') { return; } Object.keys(v).forEach((k) => { try { INV.receive(v[k]); } catch (x) { /* rien */ } Promise.resolve(ad.remove('inv/' + me + '/' + k)).catch(() => null); }); }); }
+  // ---------- V83 : invitations à une table à plusieurs ----------
+  // tinv/{invité}/{hôte}_{code} = { f: hôte, n: pseudo, k: 'inv', c: code, co: parcours, p: places libres, np: places, t: heure }
+  // tinv/{hôte}/{invité}_{code}_r = { f: invité, n: pseudo, k: 'oui' | 'non', c: code, t: heure } ; chacun lit puis efface sa boîte
+  function wireTables(ad, TV) { if (!TV) { return null; } const me = ad.uid(); const ok = (u) => /^[A-Za-z0-9_-]{1,64}$/.test(String(u || '')); const cd = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+    TV.send = (to, p) => { if (!ok(to) || to === me) { return null; } const c = cd(p.c);
+      return Promise.resolve(ad.set('tinv/' + to + '/' + me + '_' + c, { f: me, n: String(p.n).slice(0, 24), k: 'inv', c, co: String(p.co || 'augusta').slice(0, 40), p: Math.max(0, Math.min(5, Number(p.p) || 0)), np: Math.max(4, Math.min(6, Number(p.np) || 6)), t: ad.serverTime() })).catch(() => null); };
+    TV.reply = (to, p) => { if (!ok(to) || to === me) { return null; } const c = cd(p.c);
+      return Promise.resolve(ad.set('tinv/' + to + '/' + me + '_' + c + '_r', { f: me, n: String(p.n).slice(0, 24), k: p.r === 'oui' ? 'oui' : 'non', c, t: ad.serverTime() })).catch(() => null); };
+    return ad.on('tinv/' + me, (v) => { if (!v || typeof v !== 'object') { return; } Object.keys(v).forEach((k) => { const x = v[k];
+      try { if (x && x.k === 'inv') { TV.receive(x); } else if (x && TV.onAnswer) { TV.onAnswer({ f: x.f, n: x.n, c: x.c, r: x.k }); } } catch (e) { /* rien */ }
+      Promise.resolve(ad.remove('tinv/' + me + '/' + k)).catch(() => null); }); }); }
+  // Bandeau de l'invité, sur les écrans du jeu (pas à une table à plusieurs : adresse avec ?mp=)
+  function banner(TV) { if (!TV || typeof document === 'undefined' || /[?&]mp=/.test(location.search || '') || document.getElementById('gc-tinv')) { return null; }
+    const st = document.createElement('style'); st.textContent = '#gc-tinv{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(560px,calc(100% - 20px));z-index:2147483000;background:#120a24;color:#f3eefc;border:2px solid #5eead4;border-radius:14px;box-shadow:0 10px 30px #000a;padding:12px 14px;font:16px/1.35 "Titillium Web",system-ui,sans-serif}'
+      + '#gc-tinv b{color:#5eead4}#gc-tinv .tv-sub{color:#d9cff0;font-size:15px;margin-top:2px}#gc-tinv .tv-left{color:#ffd166;font-size:14px;margin-top:4px}#gc-tinv .tv-pause{color:#b9acd6;font-size:14px;margin-top:4px}'
+      + '#gc-tinv .tv-act{display:flex;gap:10px;margin-top:10px}#gc-tinv button{flex:1;min-height:46px;border-radius:999px;font:700 17px "Titillium Web",system-ui,sans-serif;cursor:pointer;border:2px solid #5eead4}'
+      + '#gc-tinv .tv-yes{background:#5eead4;color:#0e0626}#gc-tinv .tv-no{background:transparent;color:#f3eefc;border-color:#ffffff66}#gc-tinv button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}#gc-tinv .tv-msg{color:#5eead4;font-size:15px}';
+    document.head.appendChild(st); const el = document.createElement('div'); el.id = 'gc-tinv'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-live', 'polite'); el.hidden = true; document.body.appendChild(el);
+    let cur = ''; let msg = ''; let msgT = 0;
+    const draw = () => { if (msg) { el.hidden = false; el.innerHTML = '<div class="tv-msg"></div>'; el.firstChild.textContent = msg; cur = ''; return; }
+      const L = TV.pending(); const g = L[0]; if (!g) { el.hidden = true; cur = ''; el.innerHTML = ''; return; } el.hidden = false; const left = TV.clock(TV.left(g.t));
+      if (cur !== g.key) { cur = g.key; el.innerHTML = '<div class="tv-txt">✉ <b></b></div><div class="tv-sub"></div><div class="tv-left"></div><div class="tv-pause"></div><div class="tv-act"><button type="button" class="tv-yes">Accepter</button><button type="button" class="tv-no">Refuser</button></div>';
+        el.querySelector('b').textContent = TV.text(g); el.querySelector('.tv-sub').textContent = TV.sub(g); const pz = TV.pauseTxt(); const pe = el.querySelector('.tv-pause'); pe.textContent = pz; pe.hidden = !pz;
+        el.querySelector('.tv-yes').onclick = () => { const r = TV.answer(g.key, true); if (r && r.href) { location.href = r.href; } else if (r && r.msg) { msg = r.msg; clearTimeout(msgT); msgT = setTimeout(() => { msg = ''; draw(); }, 5000); draw(); } };
+        el.querySelector('.tv-no').onclick = () => { TV.answer(g.key, false); draw(); }; }
+      el.querySelector('.tv-left').textContent = 'Expire dans ' + left + (L.length > 1 ? ' · ' + (L.length - 1) + ' autre' + (L.length > 2 ? 's' : '') + ' invitation' + (L.length > 2 ? 's' : '') : ''); };
+    TV.on(draw); window.addEventListener('storage', (e) => { if (!e.key || /tinvit/.test(e.key)) { draw(); } }); setInterval(draw, 1000); draw(); return { draw }; }
   // ---------- démarrage automatique dans le jeu (variante multijoueur) ----------
   function auto() {
     const G = window.GreencutEngine; if (!G || !G.fav || !window.GREENCUT_FIREBASE || window.__gcPres) { return; } window.__gcPres = true;
-    const F = G.fav;
+    const F = G.fav; try { banner(G.tinv); } catch (x) { /* rien */ }
     const getMe = () => { const X = F.load(); const w = G.playWhere ? G.playWhere() : ''; return { name: G.tour.heroName(), vis: X.vis, favs: X.list.map((f) => f.uid).filter(Boolean), s: w ? 'game' : 'on', w }; };
     fbAdapter().then((ad) => {
       try { if (localStorage.getItem('greencut.uid') !== ad.uid()) { localStorage.setItem('greencut.uid', ad.uid()); } } catch (x) { /* rien */ }
       F.presOn = true; F.now = ad.now;
       const P = start(ad, getMe, (box) => { F.pres = box; F.notify(); });
       window.GreencutPresence.live = P;
-      wireInvites(ad, G.inv);
+      wireInvites(ad, G.inv); wireTables(ad, G.tinv);
       P.publish(true); F.watch(() => { P.publish(false); }); setInterval(() => { P.beat(); }, HEART_MS);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { P.beat(); } });
       F.notify();
     }).catch(() => { F.presOn = false; F.presErr = true; F.notify(); });
   }
-  window.GreencutPresence = { memAdapter, fbAdapter, start, auto, wireInvites, HEART_MS };
+  window.GreencutPresence = { memAdapter, fbAdapter, start, auto, wireInvites, wireTables, banner, HEART_MS };
   if (typeof document !== 'undefined' && document.addEventListener && typeof navigator !== 'undefined' && !/jsdom|node/i.test(navigator.userAgent || '')) {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', () => setTimeout(auto, 300)); } else { setTimeout(auto, 300); }
   }
