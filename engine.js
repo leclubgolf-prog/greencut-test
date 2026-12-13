@@ -747,6 +747,52 @@ if (s.tour && live && s.idle >= 2 && typeof v.advLine === 'string') { v.advLine 
 
 if (typeof v.cancelQuit === 'function') { const c = v.cancelQuit; v.cancelQuit = () => { c(); this.setState({ leaveTo: '' }); }; }
 if (typeof v.closeSheet === 'function') { const c = v.closeSheet; v.closeSheet = () => { c(); if (this.state.leaveTo) { this.setState({ leaveTo: '' }); } }; }
+this.favPatch(v);
+return v;
+}
+// V80 (EVO 18) : profil en deux onglets « Mon joueur | Favoris ★ » ; étoile ☆/★ sur la place des vrais joueurs d'une table à plusieurs
+favPatch(v) {
+const s = this.state; if (!s || !v) { return v; }
+if (!this._favW && typeof window !== 'undefined') { this._favW = FAV.watch(() => { if (this.state) { this.setState({ favTick: Date.now() }); } }); }
+const srch = typeof window !== 'undefined' && window.location ? (window.location.search || '') : '';
+const ami = s.favAmi === undefined ? FAV.fromLink(srch) : s.favAmi;
+const tab = s.ptab || (/[?&]tab=fav\b/.test(srch) || ami ? 'fav' : 'main');
+const F = FAV.load(); const say = (r, at) => this.setState({ favMsg: r.why || r.msg || '', favWarn: !!r.full, favAt: at });
+v.pTabMain = tab !== 'fav'; v.pTabFav = tab === 'fav'; v.pTab0Cls = tab !== 'fav' ? 'on' : ''; v.pTab1Cls = tab === 'fav' ? 'on' : '';
+v.goPTabMain = () => this.setState({ ptab: 'main', favMsg: '', favRm: '' }); v.goPTabFav = () => this.setState({ ptab: 'fav', favMsg: '' });
+v.favSentence = FAV.sentence; v.favCountTxt = F.list.length + ' / ' + FAV.MAX + ' favoris'; v.favNone = !F.list.length;
+v.favNoneTxt = 'Aucun favori pour l’instant. Cherchez un joueur ci-dessous, ou touchez ☆ à côté d’un nom dans un classement.';
+v.favOnlineTxt = FAV.onlineTxt(F); v.favLine = v.favOnlineTxt; v.mGoFav = () => this.setState({ screen: 'profil', ptab: 'fav', sheet: '', favMsg: '' });
+const rows = []; FAV.groups(F).forEach((g) => { rows.push({ hd: true, it: false, lbl: g.lbl + ' · ' + g.items.length });
+  g.items.forEach((f) => { const k = FAV.keyOf(f); const ask = s.favRm === k;
+    rows.push({ hd: false, it: true, name: f.name, src: f.src || '', stCls: f.state.cls, stTxt: f.state.txt, ask, noAsk: !ask, rmTxt: 'Retirer ' + f.name + ' de vos favoris ?',
+      askRm: () => this.setState({ favRm: k, favMsg: '' }), rmNo: () => this.setState({ favRm: '' }),
+      rmYes: () => { const r = FAV.remove(FAV.load(), k); this.setState({ favRm: '' }); say(r, 'l'); } }); }); });
+v.favRows = rows;
+const q = s.favQ || ''; const res = FAV.search(q, F);
+v.favQ = q; v.favOnQ = (e) => this.setState({ favQ: e && e.target ? e.target.value : String(e || ''), favMsg: '' });
+v.favRes = res.map((p) => ({ name: p.name, src: p.src, lbl: p.fav ? '★ Favori' : '☆ Ajouter', cls: p.fav ? 'on' : '', add: () => { if (!FAV.find(FAV.load(), p)) { say(FAV.add(FAV.load(), p), 'q'); } } }));
+v.favResHint = q.trim().length < 2 ? 'Tapez au moins 2 lettres d’un pseudo : joueurs du Greencut Tour, membres des leagues, testeurs croisés à une table.' : (res.length ? '' : 'Aucun joueur connu avec ce pseudo.');
+v.favHasHint = !!v.favResHint;
+v.favMsg = s.favMsg || ''; v.favMsgQ = !!s.favMsg && s.favAt === 'q'; v.favMsgL = !!s.favMsg && s.favAt !== 'q'; v.favMsgCls = s.favWarn ? 'fvmsg warn' : 'fvmsg';
+v.favVisFavCls = F.vis === 'fav' ? 'on' : ''; v.favVisNoneCls = F.vis === 'none' ? 'on' : '';
+v.favSetVisFav = () => { FAV.setVis(FAV.load(), 'fav'); }; v.favSetVisNone = () => { FAV.setVis(FAV.load(), 'none'); };
+v.favVisTxt = FAV.visTxt(F.vis); v.favPrivacy = FAV.privacyTxt; v.favSolo = !FAV.presOn; v.favSoloTxt = FAV.soloTxt;
+v.favShareTxt = s.favShare || ''; v.favHasShare = !!s.favShare;
+v.favShare = () => { const href = typeof window !== 'undefined' && window.location ? window.location.href : ''; const url = FAV.shareLink(href.split('#')[0].split('?')[0] + '?go=profil&tab=fav'); let sent = false;
+  try { if (navigator.share) { navigator.share({ title: 'Greencut', text: 'Ajoutez-moi en favori sur Greencut', url }).catch(() => {}); sent = true; } } catch (x) { sent = false; }
+  try { if (!sent && navigator.clipboard) { navigator.clipboard.writeText(url).catch(() => {}); } } catch (x) { /* presse-papiers */ }
+  this.setState({ favShare: url }); };
+const amiOk = !!(ami && !FAV.isMe(ami)); const amiIn = amiOk && !!FAV.find(F, ami);
+v.favAmi = amiOk; v.favAmiCan = amiOk && !amiIn; v.favAmiName = ami ? ami.name : '';
+v.favAmiTxt = !amiOk ? '' : (amiIn ? ami.name + ' est dans vos favoris ★' : ami.name + ' vous propose de l’ajouter à vos favoris.');
+v.favAmiLaterLbl = amiIn ? 'OK' : 'Plus tard';
+v.favAmiAdd = () => { const r = FAV.add(FAV.load(), Object.assign({ src: 'Lien de partage' }, ami)); this.setState({ favAmi: null }); say(r, 'l'); };
+v.favAmiLater = () => this.setState({ favAmi: null });
+if (Array.isArray(v.seats)) { const real = this._mpReal || [];
+  v.seats.forEach((st, i) => { const p = i > 0 && st ? real.find((x) => x.name === st.name) : null; if (!st) { return; } const on = !!p && !!FAV.find(F, p);
+    st.fvOn = !!p; st.fvCls = on ? 'fvplate on' : 'fvplate'; st.fvIco = on ? '★' : '☆'; st.fvLbl = p ? (on ? 'Retirer ' + p.name + ' de mes favoris' : 'Ajouter ' + p.name + ' à mes favoris') : '';
+    st.fvTap = () => { if (!p) { return; } const r = FAV.toggle(FAV.load(), Object.assign({ src: 'Table à plusieurs' }, p)); this.setState({ tableMsg: r.why }); }; }); }
 return v;
 }
 tourStart() {
@@ -765,7 +811,8 @@ ps = ps || TOUR.heroName();
 const L = (k) => this.tourLink(k);
 return { menuOpen: !!open, toggleMenu: toggle, closeMenu: () => { if (open) { toggle(); } }, pseudo: ps, initials: initialsOf(ps),
   profilHref: L('profil'), classicHref2: L('classic'), tourHref2: L('tour'), leagueHref2: L('league'), modeHref2: L('mode'), cardHref: L('card'), boardHref: L('board'), learnHref: L('learn'),
-  leagueNotif: LEAGUE.notifCount(LEAGUE.load()), hasLeagueNotif: LEAGUE.notifCount(LEAGUE.load()) > 0 };
+  leagueNotif: LEAGUE.notifCount(LEAGUE.load()), hasLeagueNotif: LEAGUE.notifCount(LEAGUE.load()) > 0,
+  favHref: L('favoris'), favLine: FAV.onlineTxt(FAV.load()), favN: FAV.onlineCount(FAV.load()) };
 }
 tourLink(kind) {
 const href = (typeof window !== 'undefined' && window.location && window.location.href) || ''; const dc = /\.dc\.html/.test(href); const desk = /(Prototype|GreencutTour|ModeJeu|LeagueTour)\.dc\.html/.test(href); const land = /Paysage/.test(href);
@@ -777,7 +824,7 @@ if (kind === 'game' || kind === 'classic') { return pick('Prototype.dc.html', 'T
 if (kind === 'mode') { return pick('ModeJeu.dc.html', 'ModeJeuMobile.dc.html', 'ModeJeuMobilePaysage.dc.html', 'ModeJeuMobile.html'); }
 if (kind === 'league') { return pick('LeagueTour.dc.html', 'LeagueTourMobile.dc.html', 'LeagueTourMobilePaysage.dc.html', 'LeagueTourMobile.html'); }
 if (kind === 'learn') { return pick('Parcours.dc.html', 'ParcoursMobile.dc.html', 'ParcoursMobilePaysage.dc.html', 'ParcoursMobile.html'); }
-if (kind === 'profil' || kind === 'card' || kind === 'board') { const from = /GreencutTour/.test(href) ? 'tour' : (/ModeJeu/.test(href) ? 'mode' : (/LeagueTour/.test(href) ? 'league' : '')); return pick('Prototype.dc.html', 'TableMobile.dc.html', 'TableMobilePaysage.dc.html', 'TableMobile.html') + '?go=' + kind + (from ? '&from=' + from : ''); }
+if (kind === 'profil' || kind === 'favoris' || kind === 'card' || kind === 'board') { const from = /GreencutTour/.test(href) ? 'tour' : (/ModeJeu/.test(href) ? 'mode' : (/LeagueTour/.test(href) ? 'league' : '')); return pick('Prototype.dc.html', 'TableMobile.dc.html', 'TableMobilePaysage.dc.html', 'TableMobile.html') + '?go=' + (kind === 'favoris' ? 'profil&tab=fav' : kind) + (from ? '&from=' + from : ''); }
 return pick('GreencutTour.dc.html', 'GreencutTourMobile.dc.html', 'GreencutTourMobilePaysage.dc.html', 'GreencutTourMobile.html');
 }
 tourHook(p, n) {
@@ -1319,6 +1366,107 @@ const LEAGUE = {
     return LEAGUE_CFG.filter((l) => l.tours.length).filter((l) => !k || this.norm(l.name + ' ' + l.golf + ' ' + l.city).indexOf(k) >= 0)
       .sort((a, b) => ((b.golf === g) - (a.golf === g)) || (a.tours[0].start < b.tours[0].start ? -1 : (a.tours[0].start > b.tours[0].start ? 1 : 0))); }
 };
+// EVO 18 · V80 (décisions de Cédric du 13/12/2026) : « Mes favoris ».
+// Favori à sens unique (pas d'accord à demander), 20 au maximum, repère ★ turquoise dans tous les modes.
+// Gardés sur l'appareil (greencut.favoris). État en ligne : rempli par presence.js (Firebase, variante multijoueur) dans FAV.pres ;
+// sans Firebase (variante solo), tous les favoris sont « Hors ligne ».
+// Vie privée : « Qui voit que je suis en ligne : mes favoris / personne ». Avec « mes favoris », je publie mon état
+// seulement pour les joueurs que j'ai moi-même dans mes favoris (presence.js n'écrit que dans leur boîte).
+const FAV_KEY = 'greencut.favoris', SEEN_KEY = 'greencut.vus', DEV_KEY = 'greencut.appareil', UID_KEY = 'greencut.uid';
+const FAV = {
+  MAX: 20,
+  fullTxt: '20 favoris au maximum : retirez-en un pour en ajouter un autre.',
+  sentence: 'Vos favoris sont les joueurs que vous suivez : une ★ les repère dans les classements, et vous voyez s’ils sont en ligne.',
+  privacyTxt: 'Vous voyez l’état d’un favori seulement s’il vous a, lui aussi, dans ses favoris (et s’il n’a pas choisi « personne »).',
+  soloTxt: 'Version de test sans connexion : l’état en ligne de vos favoris n’est pas disponible, ils sont affichés « Hors ligne ».',
+  pres: {}, presOn: false, _ls: [],
+  norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); },
+  keyOf(p) { return p && p.uid ? 'u:' + p.uid : 'n:' + this.norm(p && p.name); },
+  create() { return { v: 1, list: [], vis: 'fav' }; },
+  load() { const F = tourStore.get(FAV_KEY); if (F && F.v === 1 && Array.isArray(F.list)) { F.list = F.list.filter((f) => f && typeof f.name === 'string' && f.name).slice(0, this.MAX); F.vis = F.vis === 'none' ? 'none' : 'fav'; return F; } return this.create(); },
+  save(F) { tourStore.set(FAV_KEY, F); this.notify(); return F; },
+  count(F) { return (F || this.load()).list.length; },
+  find(F, p) { if (typeof p === 'string') { return F.list.find((f) => this.keyOf(f) === p) || null; } const n = this.norm(p && p.name);
+    return F.list.find((f) => (!!(p && p.uid) && f.uid === p.uid) || (!!n && this.norm(f.name) === n && !(p.uid && f.uid))) || null; },
+  isFav(name, uid, F) { F = F || this.load(); return !!this.find(F, { name, uid }); },
+  me() { return { name: TOUR.heroName(), uid: this.myId() }; },
+  isMe(p) { const m = this.me(); return !!p && ((!!p.uid && p.uid === m.uid) || (!p.uid && this.norm(p.name) === this.norm(m.name))); },
+  // Ajouter : pas de doublon, pas soi-même, 20 au maximum (message de Cédric)
+  add(F, p) { const name = String(p && p.name || '').trim().slice(0, 24); if (!name) { return { ok: false, why: 'Pseudo manquant.' }; }
+    if (this.isMe({ name, uid: p.uid })) { return { ok: false, why: 'C’est vous : vous ne pouvez pas vous ajouter à vos favoris.' }; }
+    if (this.find(F, { name, uid: p.uid })) { return { ok: false, why: name + ' est déjà dans vos favoris.' }; }
+    if (F.list.length >= this.MAX) { return { ok: false, why: this.fullTxt, full: true }; }
+    const f = { name, src: p.src || '', at: Date.now() }; if (p.uid) { f.uid = String(p.uid).slice(0, 64); } if (p.demo) { f.demo = p.demo; }
+    F.list.push(f); this.save(F); return { ok: true, why: name + ' ajouté à vos favoris ★', f }; },
+  remove(F, p) { const f = this.find(F, p); if (!f) { return { ok: false, why: 'Ce joueur n’est pas dans vos favoris.' }; } F.list = F.list.filter((x) => x !== f); this.save(F); return { ok: true, why: f.name + ' retiré de vos favoris.', f }; },
+  toggle(F, p) { return this.find(F, p) ? this.remove(F, p) : this.add(F, p); },
+  setVis(F, v) { F.vis = v === 'none' ? 'none' : 'fav'; this.save(F); return F.vis; },
+  visTxt(v) { return v === 'none' ? 'Personne ne voit que vous êtes en ligne.' : 'Seuls les joueurs que vous avez dans vos favoris voient que vous êtes en ligne.'; },
+  // Identifiant de l'appareil (version de test) : l'identifiant Firebase quand il est connu, sinon un identifiant tiré au hasard et gardé
+  device() { let d = ''; try { d = localStorage.getItem(DEV_KEY) || ''; if (!d) { d = 'd' + Math.random().toString(36).slice(2, 12); localStorage.setItem(DEV_KEY, d); } } catch (x) { d = 'd0'; } return d; },
+  myId() { try { return localStorage.getItem(UID_KEY) || this.device(); } catch (x) { return 'd0'; } },
+  // Testeurs croisés à une table multijoueur (pour « + Ajouter un favori »)
+  remember(uid, name) { if (!uid || !name || this.isMe({ uid, name })) { return; } const L = (tourStore.get(SEEN_KEY) || []).filter((x) => x && x.uid !== uid); L.unshift({ uid, name: String(name).slice(0, 24), at: Date.now() }); tourStore.set(SEEN_KEY, L.slice(0, 50)); },
+  seen() { const L = tourStore.get(SEEN_KEY); return Array.isArray(L) ? L : []; },
+  // Joueurs connus du jeu : champ du Greencut Tour, membres des leagues, testeurs vus en multijoueur
+  known() { const out = []; const seen = {}; const push = (name, src, uid) => { const k = uid ? 'u:' + uid : 'n:' + this.norm(name); if (!name || seen[k] || this.isMe({ name, uid })) { return; } seen[k] = 1; out.push({ name, src, uid: uid || '' }); };
+    this.seen().forEach((x) => push(x.name, 'Testeur vu en multijoueur', x.uid));
+    try { TOUR.fieldOf(TOUR.load()).forEach((p) => push(p.name, 'Greencut Tour')); } catch (x) { /* rien */ }
+    LEAGUE_CFG.forEach((l) => { LEAGUE.members(l).forEach((m) => push(m.name, l.name)); }); return out; },
+  search(q, F) { F = F || this.load(); const k = this.norm(q); if (k.length < 2) { return []; }
+    const all = this.known().filter((p) => this.norm(p.name).indexOf(k) >= 0); all.sort((a, b) => (this.norm(a.name).indexOf(k) === 0 ? 0 : 1) - (this.norm(b.name).indexOf(k) === 0 ? 0 : 1) || (a.name < b.name ? -1 : 1));
+    return all.slice(0, 8).map((p) => Object.assign({}, p, { fav: !!this.find(F, p) })); },
+  ago(ms) { const m = Math.max(0, Math.round(ms / 60000)); if (m < 2) { return 'à l’instant'; } if (m < 60) { return 'il y a ' + m + ' min'; } const h = Math.round(m / 60); if (h < 24) { return 'il y a ' + h + ' h'; } const d = Math.round(h / 24); return 'il y a ' + d + ' jour' + (d > 1 ? 's' : ''); },
+  // État d'un favori : En ligne (vert) · En partie · où (jaune) · Hors ligne (gris). Jamais cliquable (règle de la V69).
+  state(f, now) { now = now || (this.now ? this.now() : Date.now()); const mk = (st, txt) => ({ st, txt, cls: 'fst ' + st, ord: st === 'on' ? 0 : (st === 'game' ? 1 : 2) });
+    if (f.demo) { const d = f.demo; if (d.s === 'on') { return mk('on', 'En ligne'); } if (d.s === 'game') { return mk('game', 'En partie · ' + d.w); } return mk('off', 'Hors ligne · vu ' + this.ago((d.ago || 120) * 60000)); }
+    const p = f.uid && this.presOn ? this.pres[f.uid] : null;
+    if (p && p.s !== 'off' && now - (p.t || 0) < 3 * 60000) { return p.s === 'game' ? mk('game', 'En partie · ' + (p.w || 'Greencut')) : mk('on', 'En ligne'); }
+    if (p && p.t) { return mk('off', 'Hors ligne · vu ' + this.ago(now - p.t)); }
+    return mk('off', 'Hors ligne'); },
+  // Liste triée : en ligne, puis en partie, puis hors ligne (puis par pseudo)
+  sorted(F, now) { F = F || this.load(); return F.list.map((f) => Object.assign({}, f, { state: this.state(f, now) })).sort((a, b) => a.state.ord - b.state.ord || this.norm(a.name).localeCompare(this.norm(b.name))); },
+  groups(F, now) { const L = this.sorted(F, now); return [['on', 'En ligne'], ['game', 'En partie'], ['off', 'Hors ligne']].map(([k, lb]) => ({ k, lbl: lb, items: L.filter((f) => f.state.st === k) })).filter((g) => g.items.length); },
+  onlineCount(F, now) { return this.sorted(F, now).filter((f) => f.state.st !== 'off').length; },
+  onlineTxt(F, now) { F = F || this.load(); const n = F.list.length; if (!n) { return 'Aucun favori pour l’instant : ajoutez les joueurs que vous suivez.'; } const k = this.onlineCount(F, now); return k ? k + ' favori' + (k > 1 ? 's' : '') + ' en ligne' : 'Aucun favori en ligne · ' + n + ' favori' + (n > 1 ? 's' : ''); },
+  // Classements Tour et League : ★ sur les lignes des favoris ; filtre « Mes favoris » = mini-classement entre favoris
+  // (vraies positions gardées, la ligne « Vous » reste, le repère du cut provisoire suit la vraie ligne)
+  mark(rows, F) { F = F || this.load(); return rows.map((r) => Object.assign({}, r, { fav: !r.me && !!this.find(F, { name: r.name }) })); },
+  only(rows) { return rows.filter((r) => r.fav || r.me); },
+  num(t) { if (t === 'E') { return 0; } const v = Number(String(t).replace('−', '-').replace('+', '')); return isNaN(v) ? null : v; },
+  // Lignes d'un classement affiché (Tour ou League) : ★ et bordure turquoise, étoile ☆/★ (jamais sur « Vous ») ; filtre « Mes favoris » :
+  // seules les lignes des favoris et la mienne restent, avec leurs vraies positions ; les repères (cut, cut provisoire, abandons) suivent la vraie ligne
+  board(list, F, o) { F = F || this.load(); o = o || {}; const tap = o.tap || (() => {});
+    let L = list.map((r) => { const fav = !r.me && !!this.find(F, { name: r.name }); const p = { name: r.name, src: o.src || '' };
+      return Object.assign({}, r, { fav, rc: (r.rc || '') + (fav ? ' fav' : ''), fvShow: !r.me, fvCls: fav ? 'lbfav on' : 'lbfav', fvIco: fav ? '★' : '☆',
+        fvLbl: fav ? 'Retirer ' + r.name + ' de mes favoris' : 'Ajouter ' + r.name + ' à mes favoris', fvTap: () => { tap(this.toggle(this.load(), p)); } }); });
+    if (o.only) { L = L.filter((r) => r.fav || r.me); const S = o.seps || {}; L.forEach((r, k) => { Object.keys(S).forEach((key) => { const sp = S[key]; r[key] = sp >= 0 && r.i >= sp && (k === 0 || L[k - 1].i < sp); }); }); }
+    return L; },
+  boardCount(rows, F) { F = F || this.load(); return rows.filter((r) => !r.me && !!this.find(F, { name: r.name })).length; },
+  onlyEmptyTxt: 'Aucun de vos favoris dans ce classement. Touchez ☆ à côté d’un nom pour l’ajouter à vos favoris.',
+  tourEmptyTxt: 'Aucun de vos favoris ne joue ce tournoi. Pour en ajouter, touchez ☆ à côté d’un nom dans le classement, ou ouvrez Mon profil, onglet Favoris ★.',
+  // Bloc « Mes favoris dans ce tournoi » : position et écart avec moi (« Jo_Drive 3e · 4 coups devant vous »)
+  inTour(rows, F) { const R = this.mark(rows, F); const me = R.find((r) => r.me); const mt = me && me.thru ? this.num(me.tot) : null;
+    return R.filter((r) => r.fav).map((r) => { const ft = r.thru ? this.num(r.tot) : null; const pos = r.pos ? r.pos.replace(/^T/, 'T') + (r.pos.replace(/^T/, '') === '1' ? 'er' : 'e') : (r.sect === 'abd' ? 'ABD' : (r.sect === 'cut' ? 'CUT' : '—'));
+      let gap = ''; let txt = '';
+      if (ft === null) { gap = 'pas encore de carte'; txt = r.name + (r.sect === 'abd' || r.sect === 'cut' ? ' ' + pos : '') + ' · ' + gap; }
+      else if (mt === null) { gap = r.tot === 'E' ? 'au par' : 'à ' + r.tot; txt = r.name + ' ' + pos + ' ' + gap; }
+      else { const d = mt - ft; const k = Math.abs(d); gap = d === 0 ? 'à égalité avec vous' : k + ' coup' + (k > 1 ? 's' : '') + (d > 0 ? ' devant vous' : ' derrière vous'); txt = r.name + ' ' + pos + ' · ' + gap; }
+      return { name: r.name, pos, gap, txt, sect: r.sect }; }); },
+  // Cadre TEST : 3 favoris de démonstration pris parmi les joueurs simulés du tournoi, avec des états variés
+  demo(F, names, where) { const st = [{ s: 'on' }, { s: 'game', w: where }, { s: 'off', ago: 135 }]; let k = 0; const added = [];
+    for (const nm of names) { if (k >= 3) { break; } if (this.find(F, { name: nm }) || this.isMe({ name: nm })) { continue; } if (F.list.length >= this.MAX) { break; } F.list.push({ name: nm, src: 'Démonstration', at: Date.now(), demo: st[k] }); added.push(nm); k++; }
+    this.save(F); return { added, msg: added.length ? 'Favoris de démonstration ajoutés : ' + added.join(', ') + '.' : (F.list.length >= this.MAX ? this.fullTxt : 'Pas de nouveau joueur à ajouter.') }; },
+  // Lien « Ajoutez-moi en favori » : ouvre l'onglet Favoris du profil et propose d'ajouter l'expéditeur
+  shareLink(base) { const m = this.me(); return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'ami=' + encodeURIComponent(m.uid) + '&n=' + encodeURIComponent(m.name); },
+  fromLink(search) { const q = String(search || ''); const a = /[?&]ami=([^&]+)/.exec(q); const n = /[?&]n=([^&]+)/.exec(q); if (!a || !n) { return null; } try { return { uid: decodeURIComponent(a[1]).slice(0, 64), name: decodeURIComponent(n[1]).slice(0, 24) }; } catch (x) { return null; } },
+  watch(cb) { this._ls.push(cb); return () => { this._ls = this._ls.filter((x) => x !== cb); }; },
+  notify() { this._ls.slice().forEach((cb) => { try { cb(); } catch (x) { /* rien */ } }); }
+};
+// Où je joue, pour l'état « En partie · … » publié à mes favoris (« Greencut Tour · tour 2 », « League Kempferhof », « Partie classique »)
+function playWhere() { const st = playStatus(); if (st.tour.on) { const T = TOUR.load(); return 'Greencut Tour · tour ' + Math.min(T.phase, 4); }
+  if (st.league.on) { let lg = ''; try { const r = JSON.parse(sessionStorage.getItem(GAME_KEY) || 'null'); lg = r && r.s ? r.s.lg : ''; } catch (x) { lg = ''; } const ft = lg ? LEAGUE.findTour(lg) : null; return ft ? 'League ' + ft.l.golf.replace(/^UGOLF /, '').replace(/ Golf Club$/, '') : 'League Tour'; }
+  if (st.classic.on) { return 'Partie classique'; } return ''; }
 // Carte de tournoi abandonnée (page ou appli fermée en cours de carte) : la carte ne compte pas, la mise est perdue,
 // les jetons restants reviennent sur le solde (règle du 25/11/2026). Appelée au chargement de la table, du Tour et du Mode de jeu.
 // V69 : état de jeu affiché sur l'écran Mode de jeu et les pages Tour / League (2 états seulement, jamais cliquable) :
@@ -1352,6 +1500,8 @@ window.GreencutEngine = {
   tour: TOUR,
   league: LEAGUE,
   wallet: WALLET,
+  fav: FAV,
+  playWhere,
   cards() { return GreencutEngineBase.prototype.cards.call({}); },
   cardHelp(r) { return GreencutEngineBase.prototype.cardHelp.call({}, r); },
   courseCatalog() { return GreencutEngineBase.prototype.courseCatalog.call({}); },
