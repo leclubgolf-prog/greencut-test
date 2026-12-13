@@ -86,6 +86,7 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .sv{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;font-weight:700}
 .sv.eagle{border-radius:50%;border:3px double #ffd166}.sv.birdie{border-radius:50%;border:2px solid #5eead4}.sv.bogey{border:2px solid #ff9ad0}.sv.dbl{border:3px double #ff7a3d}
 .tabbar{display:none}
+.playbar{display:none}
 .lb{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .lbr{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 56px 84px;align-items:center;gap:0 6px;padding:5px 8px;border-bottom:1px solid #ffffff12}
 .lbh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9acd6;font-weight:700;border-bottom:1px solid #c9d4e366}
@@ -336,6 +337,7 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .sv{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;font-weight:700}
 .sv.eagle{border-radius:50%;border:3px double #ffd166}.sv.birdie{border-radius:50%;border:2px solid #5eead4}.sv.bogey{border:2px solid #ff9ad0}.sv.dbl{border:3px double #ff7a3d}
 .tabbar{display:none}
+.playbar{display:none}
 .lb{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .lbr{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 56px 84px;align-items:center;gap:0 6px;padding:5px 8px;border-bottom:1px solid #ffffff12}
 .lbh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9acd6;font-weight:700;border-bottom:1px solid #c9d4e366}
@@ -507,7 +509,7 @@ a.me:hover{background:#ffd16614}
 .lgmark{min-height:36px;padding:2px 10px}.lgmark b{font-size:13px;letter-spacing:.04em;line-height:18px}.lgmark i{font-size:10px;line-height:12px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V78"></script><script src="./engine.js?v=V78"></script>
+<script src="./support.js?v=V79"></script><script src="./engine.js?v=V79"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -971,7 +973,7 @@ try { window.addEventListener('hashchange', () => { const m2 = /^#l=([a-z]+)(?:\
 }
 route(id, tab) { try { const h = id ? '#l=' + id + (tab && tab !== 'tours' ? '/' + tab : '') : ''; if ((window.location.hash || '') !== h) { history.replaceState(null, '', window.location.pathname + window.location.search + h); } window.scrollTo(0, 0); const el = document.querySelector('.gt-main'); if (el) { el.scrollTop = 0; } } catch (x) { /* rien */ } }
 open(id) { const L = GreencutEngine.league; const S = L.read(this.state.S, id); this.setState({ id, tab: 'tours', S, consent: false, msg: [], askLeave: false, askReset: false }); this.route(id, 'tours'); }
-// barre fixe « Jouer ma carte du tour N » (comme le mode tournoi) : elle disparaît quand le bouton de l'encadré « Jouer pour le tournoi » est entièrement visible
+// V79 : barre fixe « Jouer ma carte du tour N » (comme le mode tournoi, V51) : elle disparaît quand le bouton de l'encadré « Jouer pour le tournoi » est entièrement visible
 // et revient quand il est entièrement sorti de l'écran (pas de clignotement entre les deux)
 playBarWatch() { if (this._pbw || typeof document === 'undefined') { return; } this._pbw = true;
   const check = () => { const b = document.querySelector('.cardplay'); const m = document.querySelector('.gt-main'); const seen = !!this.state.cardSeen;
