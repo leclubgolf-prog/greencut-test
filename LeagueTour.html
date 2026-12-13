@@ -86,6 +86,7 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .sv{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;font-weight:700}
 .sv.eagle{border-radius:50%;border:3px double #ffd166}.sv.birdie{border-radius:50%;border:2px solid #5eead4}.sv.bogey{border:2px solid #ff9ad0}.sv.dbl{border:3px double #ff7a3d}
 .tabbar{display:none}
+.playbar{display:none}
 .lb{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .lbr{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 56px 84px;align-items:center;gap:0 6px;padding:5px 8px;border-bottom:1px solid #ffffff12}
 .lbh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9acd6;font-weight:700;border-bottom:1px solid #c9d4e366}
@@ -289,6 +290,7 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .sv{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;font-weight:700}
 .sv.eagle{border-radius:50%;border:3px double #ffd166}.sv.birdie{border-radius:50%;border:2px solid #5eead4}.sv.bogey{border:2px solid #ff9ad0}.sv.dbl{border:3px double #ff7a3d}
 .tabbar{display:none}
+.playbar{display:none}
 .lb{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .lbr{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 56px 56px 56px 56px 84px;align-items:center;gap:0 6px;padding:5px 8px;border-bottom:1px solid #ffffff12}
 .lbh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9acd6;font-weight:700;border-bottom:1px solid #c9d4e366}
@@ -413,7 +415,7 @@ a.me:hover{background:#ffd16614}
 .logo{min-height:44px;align-items:center}
 </style>
 <style id="gc-desk">html,body{margin:0;background:#0b0618}body{overflow-x:hidden}#gc-stage{position:relative;margin:0 auto;overflow:hidden}#app{position:absolute;left:0;top:0;transform-origin:0 0}</style>
-<script src="./support.js?v=V78"></script><script src="./engine.js?v=V78"></script>
+<script src="./support.js?v=V79"></script><script src="./engine.js?v=V79"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="gc-stage"><div id="app"></div></div>
 <script id="tv" type="text/plain">
@@ -634,6 +636,7 @@ a.me:hover{background:#ffd16614}
 </sc-if>
 </sc-if>
 </main>
+<sc-if value="{{showPlayBar}}" hint-placeholder-val="{{ true }}"><div class="playbar"><button class="btn btn-p" onClick="{{playCard}}">{{playLbl}} ▶︎</button></div></sc-if>
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><nav class="tabbar" aria-label="Rubriques de la league"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></nav></sc-if>
 </div>
 </script>
@@ -855,6 +858,7 @@ a.me:hover{background:#ffd16614}
 </sc-if>
 </sc-if>
 </main>
+<sc-if value="{{showPlayBar}}" hint-placeholder-val="{{ true }}"><div class="playbar"><button class="btn btn-p" onClick="{{playCard}}">{{playLbl}} ▶︎</button></div></sc-if>
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><nav class="tabbar" aria-label="Rubriques de la league"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></nav></sc-if>
 </div>
 </script>
@@ -875,7 +879,18 @@ try { window.addEventListener('hashchange', () => { const m2 = /^#l=([a-z]+)(?:\
 }
 route(id, tab) { try { const h = id ? '#l=' + id + (tab && tab !== 'tours' ? '/' + tab : '') : ''; if ((window.location.hash || '') !== h) { history.replaceState(null, '', window.location.pathname + window.location.search + h); } window.scrollTo(0, 0); const el = document.querySelector('.gt-main'); if (el) { el.scrollTop = 0; } } catch (x) { /* rien */ } }
 open(id) { const L = GreencutEngine.league; const S = L.read(this.state.S, id); this.setState({ id, tab: 'tours', S, consent: false, msg: [], askLeave: false, askReset: false }); this.route(id, 'tours'); }
+// V79 : barre fixe « Jouer ma carte du tour N » (comme le mode tournoi, V51) : elle disparaît quand le bouton de l'encadré « Jouer pour le tournoi » est entièrement visible
+// et revient quand il est entièrement sorti de l'écran (pas de clignotement entre les deux)
+playBarWatch() { if (this._pbw || typeof document === 'undefined') { return; } this._pbw = true;
+  const check = () => { const b = document.querySelector('.cardplay'); const m = document.querySelector('.gt-main'); const seen = !!this.state.cardSeen;
+    if (!b || !m || !b.offsetParent) { if (seen) { this.setState({ cardSeen: false }); } return; }
+    const r = b.getBoundingClientRect(); const mr = m.getBoundingClientRect();
+    if (!seen && r.top >= mr.top && r.bottom <= mr.bottom) { this.setState({ cardSeen: true }); }
+    else if (seen && (r.top >= mr.bottom || r.bottom <= mr.top)) { this.setState({ cardSeen: false }); } };
+  let raf = 0; const later = () => { if (!raf) { raf = requestAnimationFrame(() => { raf = 0; check(); }); } };
+  document.addEventListener('scroll', later, true); window.addEventListener('resize', later); this._pbCheck = later; }
 renderVals() {
+this.playBarWatch(); if (this._pbCheck) { setTimeout(this._pbCheck, 0); }
 const s = this.state; const L = GreencutEngine.league; const S = s.S; const f = (n) => L.fmt(n); const set = (o) => () => this.setState(o);
 const goList = () => { this.setState({ id: '', msg: [], askLeave: false }); this.route('', ''); };
 const stOf = (st) => ({ member: ['Membre', 'st-m'], pending: ['Demande en attente', 'st-p'], refused: ['Demande non validée', 'st-r'], removed: ['Plus membre', 'st-r'], none: ['Non membre', 'st-n'] })[st] || ['Non membre', 'st-n'];
@@ -986,7 +1001,7 @@ return {
   reset: () => { const S2 = L.reset(); this.setState({ S: S2, id: '', askReset: false, consent: false, msg: ['Leagues remises à zéro : aucune demande, aucune adhésion, aucune inscription.'] }); this.route('', ''); },
   msg: s.msg.map((x) => ({ m: x })), hasMsg: s.msg.length > 0,
   // V66
-  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
+  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), showPlayBar: scr === 'home' && s.tab === 'tours' && !!(X && X.cp.ok) && !s.cardSeen, lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
   notStarted: !X || X.p === 0, started: !!(X && X.p >= 1), finished: !!(X && X.fin), res: res || { lots: [], draws: [], winner: '', hero: '', pool: 0 }, hasResDraw: !!(res && res.draws.length),
   cutLineTxt: bd && bd.cutOn ? 'Ligne de cut : ' + bd.cutN + ' joueurs qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '.' : (tt.cut ? 'Le cut sera fait à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cutTxt.replace(/^Cut : /, '') : 'Sans cut : tous les inscrits jouent tous les tours.'),
   rTabs, bRows, bHeads: Array.from({ length: tt.rounds || 0 }, (_, i) => ({ h: 'T' + (i + 1) })), bNet: s.bMode !== 'brut', bNetCls: s.bMode !== 'brut' ? 'on' : '', bBrutCls: s.bMode === 'brut' ? 'on' : '', setNet: set({ bMode: 'net' }), setBrut: set({ bMode: 'brut' }),
