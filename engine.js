@@ -812,8 +812,25 @@ const L = (k) => this.tourLink(k);
 return { menuOpen: !!open, toggleMenu: toggle, closeMenu: () => { if (open) { toggle(); } }, pseudo: ps, initials: initialsOf(ps),
   profilHref: L('profil'), classicHref2: L('classic'), tourHref2: L('tour'), leagueHref2: L('league'), modeHref2: L('mode'), cardHref: L('card'), boardHref: L('board'), learnHref: L('learn'),
   leagueNotif: LEAGUE.notifCount(LEAGUE.load()), hasLeagueNotif: LEAGUE.notifCount(LEAGUE.load()) > 0,
-  favHref: L('favoris'), favLine: FAV.onlineTxt(FAV.load()), favN: FAV.onlineCount(FAV.load()) };
+  favHref: L('favoris'), favLine: FAV.onlineTxt(FAV.load()), favN: FAV.onlineCount(FAV.load()), ...this.invBanner(L) };
 }
+// V82 : panneau « Inviter mes favoris à me rejoindre » (pages Greencut Tour et League, dans le bloc « Mes favoris dans ce tournoi »)
+invPanel(tid) { const s = this.state || {}; const c = INV.ctx(tid); const set = (o) => this.setState(o);
+  if (!c) { return { ivCan: false, ivClosed: false, ivNotIn: false, ivOpen: false }; }
+  const rows = INV.rows(tid); const nCan = rows.filter((r) => r.can).length; const open = !!s.ivOpen && c.inn && c.open;
+  const say = (res) => set({ ivMsg: res.why, ivOk: !!res.ok });
+  return { ivCan: c.inn && c.open, ivClosed: c.inn && !c.open, ivClosedTxt: c.closedTxt, ivNotIn: !c.inn, ivNotInTxt: c.notInTxt,
+    ivOpen: open, ivToggle: () => set({ ivOpen: !s.ivOpen, ivMsg: '' }), ivToggleLbl: open ? 'Fermer les invitations' : '✉ Inviter mes favoris à me rejoindre', ivUntil: c.untilTxt,
+    ivRows: rows.map((r) => Object.assign({}, r, { go: () => say(INV.invite(tid, [r.key])), lbl: 'Prévenir ' + r.name })), ivHasRows: rows.length > 0, ivNone: rows.length === 0,
+    ivNoneTxt: 'Vous n’avez pas encore de favori : touchez ☆ à côté d’un nom dans le classement, ou ouvrez Mon profil, onglet Favoris ★.',
+    ivAllOn: nCan > 1, ivAllLbl: 'Prévenir mes ' + nCan + ' favoris', ivAll: () => say(INV.invite(tid, rows.filter((r) => r.can).map((r) => r.key))),
+    ivMsg: s.ivMsg || '', ivHasMsg: !!s.ivMsg, ivMsgCls: 'ivmsg' + (s.ivOk ? ' ok' : ''), ivWa: INV.waHref(tid), ivSms: INV.smsHref(tid),
+    ivDemo: () => { const r = INV.demo(tid); this.setState({ msg: [r.why] }); } }; }
+// V82 : bandeau « … vous propose de le rejoindre » sur les écrans hors table (jamais pendant une partie)
+invBanner(L) { const g = INV.pending(); if (!g) { return { invOn: false, invTxt: '', invSub: '', invHasSub: false, invSee: () => {}, invLater: () => {} }; }
+  const href = g.kind === 'league' ? L('league') + '#l=' + g.lg : L('tour'); const sub = INV.sub(g);
+  return { invOn: true, invTxt: INV.text(g), invSub: sub, invHasSub: !!sub, invLater: () => INV.mark(g.key, 'later'),
+    invSee: () => { INV.mark(g.key, 'seen'); try { window.location.href = href; } catch (x) { /* rien */ } } }; }
 tourLink(kind) {
 const href = (typeof window !== 'undefined' && window.location && window.location.href) || ''; const dc = /\.dc\.html/.test(href); const desk = /(Prototype|GreencutTour|ModeJeu|LeagueTour)\.dc\.html/.test(href); const land = /Paysage/.test(href);
 // V56 : sur le site, depuis une page desktop (Prototype.html, GreencutTour.html…), les liens mènent aux pages desktop
@@ -1463,6 +1480,74 @@ const FAV = {
   watch(cb) { this._ls.push(cb); return () => { this._ls = this._ls.filter((x) => x !== cb); }; },
   notify() { this._ls.slice().forEach((cb) => { try { cb(); } catch (x) { /* rien */ } }); }
 };
+// EVO 18 · V82 « Viens me rejoindre » (décisions de Cédric du 13/12/2026) : inviter ses favoris à un tournoi où l'on est inscrit.
+// Greencut Tour : tous les favoris qui n'y sont pas inscrits, jusqu'à la fin du tour 1. League : seulement les favoris membres de la league,
+// jusqu'à la clôture des inscriptions (la veille du tour 1 à 23:59). Une seule invitation par favori et par tournoi.
+// Les autres favoris sont affichés grisés avec la raison. Tournoi de league complet : l'invitation propose la liste d'attente.
+// Version de test : invitations gardées sur l'appareil (greencut.invit) ; entre testeurs, envoi par Firebase (presence.js, boîte inv/{favori}).
+// Joueurs simulés : l'invitation est notée « prévenu », ils ne reçoivent rien. Bouton TEST : « Simuler une invitation reçue ».
+const INV_KEY = 'greencut.invit';
+const INV = {
+  MAX_GOT: 20, send: null,
+  load() { const I = tourStore.get(INV_KEY); if (I && I.v === 1) { I.sent = I.sent && typeof I.sent === 'object' ? I.sent : {}; I.got = Array.isArray(I.got) ? I.got.filter((g) => g && g.tid && g.from) : []; return I; } return { v: 1, sent: {}, got: [] }; },
+  save(I) { tourStore.set(INV_KEY, I); FAV.notify(); return I; },
+  // Tournoi : Greencut Tour (id du tournoi) ou tournoi de league (id du tournoi de league)
+  ctx(tid) {
+    if (tid === TOUR_CFG.id) { const T = TOUR.load(); return { tid, kind: 'tour', title: TOUR_CFG.name, inn: true, open: T.phase <= 1, full: false, notInTxt: '',
+      untilTxt: 'Invitations possibles jusqu’à la fin du tour 1 (' + TOUR_CFG.days[0].toLowerCase() + ').', closedTxt: 'Le tour 1 est terminé : vous ne pouvez plus inviter vos favoris à ce tournoi.' }; }
+    const ft = LEAGUE.findTour(tid); if (!ft) { return null; } const S = LEAGUE.load(); const t = LEAGUE.tour(S, ft.l, ft.t);
+    return { tid, kind: 'league', title: ft.t.name, l: ft.l, t: ft.t, inn: LEAGUE.heroIn(S, ft.t), open: t.regOpen, full: t.full,
+      notInTxt: 'Inscrivez-vous à ce tournoi pour pouvoir y inviter vos favoris.',
+      untilTxt: 'Invitations possibles jusqu’au ' + LEAGUE.dayTxt(ft.t.start, -1) + ' à 23:59 (clôture des inscriptions), seulement pour les favoris membres de la league.',
+      closedTxt: 'Inscriptions closes : vous ne pouvez plus inviter vos favoris à ce tournoi.' };
+  },
+  sentTo(I, tid) { return Array.isArray(I.sent[tid]) ? I.sent[tid] : []; },
+  // Raison de griser un favori ('' = il peut être invité)
+  why(c, f, I) { if (this.sentTo(I, c.tid).indexOf(FAV.keyOf(f)) >= 0) { return 'Déjà prévenu'; } const n = FAV.norm(f.name);
+    if (c.kind === 'tour') { return !f.uid && TOUR.fieldOf(TOUR.load()).some((p) => FAV.norm(p.name) === n) ? 'Déjà inscrit' : ''; }
+    if (f.uid) { return ''; } // testeur réel : son appareil vérifie à la réception s'il est membre
+    const mem = LEAGUE.members(c.l); const k = mem.findIndex((m) => FAV.norm(m.name) === n); if (k < 0) { return 'Pas membre de la league'; }
+    if (k < c.t.reg) { return 'Déjà inscrit'; } if (k < c.t.reg + c.t.wait) { return 'Déjà sur la liste d’attente'; } return ''; },
+  // Liste du panneau : favoris qu'on peut inviter d'abord, puis les autres (grisés, avec la raison)
+  rows(tid, F) { const c = this.ctx(tid); if (!c) { return []; } const I = this.load(); F = F || FAV.load();
+    const R = FAV.sorted(F).map((f) => { const w = this.why(c, f, I); return { name: f.name, uid: f.uid || '', key: FAV.keyOf(f), state: f.state, can: !w, why: w,
+      note: w || (c.full ? 'Tournoi complet : la liste d’attente lui sera proposée' : f.state.txt), cls: 'ivrow' + (w ? ' off' : '') }; });
+    return R.filter((r) => r.can).concat(R.filter((r) => !r.can)); },
+  // Envoyer : une seule fois par favori et par tournoi ; les testeurs réels reçoivent l'invitation (Firebase), les joueurs simulés sont seulement notés
+  invite(tid, keys) { const c = this.ctx(tid); if (!c) { return { ok: false, why: 'Tournoi inconnu.' }; }
+    if (!c.inn) { return { ok: false, why: c.notInTxt }; } if (!c.open) { return { ok: false, why: c.closedTxt }; }
+    const I = this.load(); const F = FAV.load(); const me = FAV.me(); const done = [];
+    keys.forEach((k) => { const f = F.list.find((x) => FAV.keyOf(x) === k); if (!f || this.why(c, f, I)) { return; }
+      I.sent[tid] = this.sentTo(I, tid).concat([k]); done.push(f.name);
+      if (f.uid && typeof this.send === 'function') { try { this.send(f.uid, { f: me.uid, n: String(me.name).slice(0, 24), k: c.kind, id: tid, ti: c.title.slice(0, 60), t: Date.now() }); } catch (x) { /* rien */ } } });
+    if (!done.length) { return { ok: false, why: 'Aucun favori à prévenir.' }; } this.save(I);
+    return { ok: true, n: done.length, why: (done.length === 1 ? done[0] + ' est prévenu' : done.length + ' favoris prévenus : ' + done.join(', ')) + '.' }; },
+  // Lien du tournoi à partager (WhatsApp, SMS)
+  link(tid) { const c = this.ctx(tid); let base = ''; try { base = String(window.location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); } catch (x) { base = ''; }
+    const page = c && c.kind === 'league' ? 'LeagueTourMobile.html#l=' + c.l.id : 'GreencutTourMobile.html'; return base + page; },
+  shareText(tid) { const c = this.ctx(tid); return 'Je joue « ' + (c ? c.title : 'Greencut') + ' » sur Greencut : rejoins-moi ! ' + this.link(tid); },
+  waHref(tid) { return 'https://wa.me/?text=' + encodeURIComponent(this.shareText(tid)); },
+  smsHref(tid) { return 'sms:?&body=' + encodeURIComponent(this.shareText(tid)); },
+  // Réception (Firebase ou bouton TEST) : une invitation par expéditeur et par tournoi
+  receive(p) { if (!p || !p.id || !p.n) { return false; } const kind = p.id === TOUR_CFG.id ? 'tour' : (LEAGUE.findTour(p.id) ? 'league' : ''); if (!kind) { return false; }
+    const I = this.load(); const key = (p.f ? 'u:' + p.f : 'n:' + FAV.norm(p.n)) + '|' + p.id; if (I.got.some((g) => g.key === key)) { return false; }
+    const ft = kind === 'league' ? LEAGUE.findTour(p.id) : null;
+    I.got.unshift({ key, from: String(p.n).slice(0, 24), fuid: p.f || '', kind, tid: p.id, title: ft ? ft.t.name : TOUR_CFG.name, lg: ft ? ft.l.id : '', at: Date.now(), st: 'new' });
+    I.got = I.got.slice(0, this.MAX_GOT); this.save(I); return true; },
+  // Invitation à afficher (bandeau sur les écrans hors table) : la plus récente non traitée
+  pending() { const I = this.load(); return I.got.find((g) => g.st === 'new') || null; },
+  mark(key, st) { const I = this.load(); const g = I.got.find((x) => x.key === key); if (g) { g.st = st; this.save(I); } },
+  text(g) { return g.from + ' joue « ' + g.title + ' » et vous propose de le rejoindre.'; },
+  sub(g) { if (g.kind !== 'league') { return ''; } const ft = LEAGUE.findTour(g.tid); if (!ft) { return ''; } const S = LEAGUE.load();
+    if (LEAGUE.status(S, ft.l.id) !== 'member') { return 'Ce tournoi est réservé aux membres de la ' + ft.l.name + ' : vous pouvez demander à la rejoindre.'; }
+    if (S.reg[g.tid]) { return 'Vous êtes déjà inscrit à ce tournoi.'; } const t = LEAGUE.tour(S, ft.l, ft.t);
+    if (!t.regOpen) { return 'Les inscriptions à ce tournoi sont closes.'; } return t.full ? 'Le tournoi est complet : vous pouvez vous inscrire sur la liste d’attente.' : ''; },
+  // Bouton TEST : simuler une invitation reçue d'un favori (ou d'un joueur simulé) pour ce tournoi
+  demo(tid) { const c = this.ctx(tid); if (!c) { return { ok: false, why: 'Tournoi inconnu.' } } const F = FAV.load(); let from = F.list.length ? F.list[0].name : '';
+    if (!from) { const pool = c.kind === 'tour' ? TOUR.fieldOf(TOUR.load()) : LEAGUE.members(c.l); from = pool[3] ? pool[3].name : 'Jo_Drive'; }
+    const I = this.load(); I.got = I.got.filter((g) => !(g.tid === tid && g.from === from)); this.save(I);
+    this.receive({ n: from, id: tid, k: c.kind }); return { ok: true, why: 'Invitation de test reçue de ' + from + ' : elle s’affiche en haut de l’écran.' }; }
+};
 // Où je joue, pour l'état « En partie · … » publié à mes favoris (« Greencut Tour · tour 2 », « League Kempferhof », « Partie classique »)
 function playWhere() { const st = playStatus(); if (st.tour.on) { const T = TOUR.load(); return 'Greencut Tour · tour ' + Math.min(T.phase, 4); }
   if (st.league.on) { let lg = ''; try { const r = JSON.parse(sessionStorage.getItem(GAME_KEY) || 'null'); lg = r && r.s ? r.s.lg : ''; } catch (x) { lg = ''; } const ft = lg ? LEAGUE.findTour(lg) : null; return ft ? 'League ' + ft.l.golf.replace(/^UGOLF /, '').replace(/ Golf Club$/, '') : 'League Tour'; }
@@ -1501,6 +1586,7 @@ window.GreencutEngine = {
   league: LEAGUE,
   wallet: WALLET,
   fav: FAV,
+  inv: INV,
   playWhere,
   cards() { return GreencutEngineBase.prototype.cards.call({}); },
   cardHelp(r) { return GreencutEngineBase.prototype.cardHelp.call({}, r); },
