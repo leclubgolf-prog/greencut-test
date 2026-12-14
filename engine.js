@@ -218,6 +218,37 @@ const c = par + rel;
 if (c <= 1) return 'Trou en 1';
 return ['Albatross', 'Eagle', 'Birdie', 'Par', 'Bogey', 'Double bogey', 'Triple bogey', 'Quadruple bogey'][rel + 3] || 'Quadruple bogey';
 }
+// EVO 19 (V84) : le score de golf bien visible à la table. Une seule correspondance score → terme, couleur, symbole,
+// utilisée par la table (classique, Greencut Tour, League ; ordinateur et mobile) et par la carte de score.
+// rel : écart au par de la combinaison (null = aucune combinaison, le trou vaudrait par + 4). o.folded : couché (+ 1, au plus par + 4).
+scoreLook(rel, par, o) {
+const opt = o || {}; const P = { condor: ['#a78bfa', 'oo'], albatros: ['#a78bfa', 'oo'], eagle: ['#ffd166', 'oo'], birdie: ['#5eead4', 'o'], par: ['#e5e5e5', ''], bogey: ['#fb923c', 's'], double: ['#ef4444', 'ss'], none: ['#8f84ad', ''] };
+const none = rel === null || rel === undefined; const base = none ? par + 4 : par + rel; const pen = !!opt.folded && !none;
+const strokes = pen ? Math.min(par + 4, base + 1) : base; const r = strokes - par;
+const keyOf = (x) => (x <= -4 ? 'condor' : x === -3 ? 'albatros' : x === -2 ? 'eagle' : x === -1 ? 'birdie' : x === 0 ? 'par' : x === 1 ? 'bogey' : 'double');
+const key = none ? 'none' : keyOf(r); const cs = (n) => n + ' coup' + (n > 1 ? 's' : '');
+const term = none ? 'Aucune combinaison pour l’instant' : this.term(r, par);
+const sub = none ? 'Sans combinaison : +4 sur ce Par ' + par + ' · ' + cs(strokes) : (r === 0 ? 'Égal au par sur ce Par ' + par + ' · ' + cs(strokes) : (r < 0 ? '−' + Math.abs(r) : '+' + r) + ' sur ce Par ' + par + ' · ' + cs(strokes));
+const penTxt = pen ? this.term(base - par, par) + ' + 1 pénalité (couché) = ' + this.term(r, par) : (opt.folded && none ? '+ 1 pénalité (couché) : le trou vaut au plus par + 4' : '');
+return { key, term, color: P[key][0], sym: P[key][1], strokes, rel: none ? null : r, base, sub, pen, penTxt, none };
+}
+// Contenu du bloc « score » de la table (EVO 19) : objectif avant le flop, terme, symbole, enchaînement golf en pastilles, ligne poker.
+scoreView(hand, vis, par, o) {
+const opt = o || {}; const CD = this.cards(); const pre = !opt.done && vis.length === 0;
+const ev = this.evalPlayer(hand, vis, par); const bdg = this.badges(hand, vis, ev);
+const used = { hand: hand.map((r, k) => !!(bdg.g.hand[k] || bdg.p.hand[k])), comm: vis.map((r, k) => !!(bdg.g.comm[k] || bdg.p.comm[k])) };
+const has = !pre && ev.type !== null;
+const pkRel = ev.pkName ? (ev.pkName === 'Carré' ? null : { 'Paire': 1, 'Double paire': 0, 'Série de 3': 0, 'Brelan': -1, 'Série de 4': -2, 'Full': -2 }[ev.pkName]) : null;
+const pkR = ev.pkName === 'Carré' ? (ev.type === 'poker' ? ev.rel : null) : pkRel;
+const pkLine = ev.pkName && (ev.type === 'poker' || ev.type === 'golf') ? ev.pkName + (pkR === null || pkR === undefined ? '' : ' · ' + (pkR === 0 ? 'par' : (pkR > 0 ? '+' : '−') + Math.abs(pkR) + ' coup' + (Math.abs(pkR) > 1 ? 's' : ''))) : '';
+const chain = ev.chain ? ev.chain.map((r, n) => ({ n: String(n + 1), name: CD[r][0], last: n === ev.chain.length - 1 })) : [];
+const ph = this.parHint(hand, par);
+let L;
+if (pre) { L = { key: 'goal', term: 'Par ' + par + ' · visez le Birdie', color: '#e5e5e5', sym: '', strokes: par - 1, sub: ph.short, penTxt: '', none: false, pen: false }; }
+else { L = this.scoreLook(ev.rel, par, { folded: !!opt.folded }); if (L.none && opt.done) { L.term = 'Aucune combinaison'; } }
+const sig = L.key + '|' + L.term; if (this._sbSig !== sig) { this._sbFlip = !this._sbFlip; this._sbSig = sig; }
+return { pre, has, key: L.key, term: L.term, color: L.color, sym: L.sym, symN: L.sym ? String(L.strokes) : '', sub: L.sub, penTxt: L.penTxt, chain, hasChain: chain.length > 0, pkLine, hasPk: !!pkLine, used, dim: has, anim: this._sbFlip ? 'sba' : 'sbb', ev, bdg };
+}
 initial(keep) {
 if (this._pace === undefined) { this._pace = typeof document !== 'undefined' && !(typeof window !== 'undefined' && (window.GREENCUT_NOPACE || (window.location && /[?&]nopace/.test(window.location.search || '')))); }
 if (keep && keep.nP) { NP = Math.max(MIN_P, Math.min(MAX_P, Math.round(keep.nP) || 6)); }
@@ -939,7 +970,7 @@ else if (o.back !== r.back) { r.tb = 'départagé au retour : ' + r.backAbs + ' 
 return { rows, finished };
 }
 displayName() { return (this.state.pseudo || '').trim() || 'Joueur'; }
-cellCls(rel) { return rel <= -2 ? 'e' : rel === -1 ? 'b' : rel === 1 ? 'g' : rel >= 2 ? 'd' : ''; }
+cellCls(rel) { const L = this.scoreLook(rel, 4); return 'k-' + L.key + (L.sym ? ' sy-' + L.sym : ''); } // EVO 19 : mêmes symboles et couleurs que le bloc de score
 maxAmt() { const s = this.state; return s.dir === 'f2p' ? Math.floor(s.fees / 100) * 100 : Math.floor(s.pts / 10000) * 100; }
 holeMap(hole) {
 const par = this.pars()[hole - 1];
@@ -1659,6 +1690,7 @@ window.GreencutEngine = {
   playWhere,
   cards() { return GreencutEngineBase.prototype.cards.call({}); },
   cardHelp(r) { return GreencutEngineBase.prototype.cardHelp.call({}, r); },
+  scoreLook(rel, par, o) { return GreencutEngineBase.prototype.scoreLook.call(GreencutEngineBase.prototype, rel, par, o); },
   courseCatalog() { return GreencutEngineBase.prototype.courseCatalog.call({}); },
   courseSearch(q) { return GreencutEngineBase.prototype.courseSearch.call({ courseCatalog: GreencutEngineBase.prototype.courseCatalog }, q); },
   courseInfo(id) { const c = COURSE_DATA[id]; if (!c) { return null; } return { id: c.id, name: c.name, place: c.place, country: c.country, tee: c.tee, source: c.source || '', tip: c.tip, unit: c.unit || 'yds', nine: !!c.nine, demoDist: !!c.demoDist, par: c.pars.reduce((a, b) => a + b, 0), len: (c.m || c.yards).reduce((a, b) => a + b, 0), holes: c.pars.map((p, i) => ({ n: i + 1, par: p, yds: c.yards[i], m: c.m ? c.m[i] : null, name: c.names[i], idx: c.idx[i] })) }; },
