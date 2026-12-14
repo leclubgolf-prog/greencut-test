@@ -221,6 +221,9 @@ return ['Albatross', 'Eagle', 'Birdie', 'Par', 'Bogey', 'Double bogey', 'Triple 
 // EVO 19 (V84) : le score de golf bien visible à la table. Une seule correspondance score → terme, couleur, symbole,
 // utilisée par la table (classique, Greencut Tour, League ; ordinateur et mobile) et par la carte de score.
 // rel : écart au par de la combinaison (null = aucune combinaison, le trou vaudrait par + 4). o.folded : couché (+ 1, au plus par + 4).
+// V85 : bouton de mise sur mobile en deux lignes fixes : le mot en haut, le montant en petit dessous
+btnTwo(label) { const m = /^(Suivre|Relancer|Miser|Checker|Tapis)\s*(.*)$/.exec(String(label || '')); return m ? [m[1], m[2] || ''] : [String(label || ''), '']; }
+
 scoreLook(rel, par, o) {
 const opt = o || {}; const P = { condor: ['#a78bfa', 'oo'], albatros: ['#a78bfa', 'oo'], eagle: ['#ffd166', 'oo'], birdie: ['#5eead4', 'o'], par: ['#e5e5e5', ''], bogey: ['#fb923c', 's'], double: ['#ef4444', 'ss'], none: ['#8f84ad', ''] };
 const none = rel === null || rel === undefined; const base = none ? par + 4 : par + rel; const pen = !!opt.folded && !none;
