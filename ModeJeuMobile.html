@@ -34,6 +34,7 @@
 .test{border:2px dashed #5eead4;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .clk-tag{font-size:11px;font-weight:900;letter-spacing:.12em;color:#06150d;background:#5eead4;border-radius:6px;padding:1px 8px}
 .msg{margin:0;color:#5eead4;font-weight:700}
+.avis{margin:0 0 14px;padding:10px 14px;border:1.5px solid #ff8fb8;border-radius:12px;background:#ff4fa31a;color:#ffd0e2;font-weight:700;line-height:1.4}
 .hr{display:flex;align-items:center;gap:8px;flex:none}
 
 /* V61 : League Tour */
@@ -139,6 +140,7 @@ a.me:hover{background:#ffd16614}
 .test{border:2px dashed #5eead4;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .clk-tag{font-size:11px;font-weight:900;letter-spacing:.12em;color:#06150d;background:#5eead4;border-radius:6px;padding:1px 8px}
 .msg{margin:0;color:#5eead4;font-weight:700}
+.avis{margin:0 0 14px;padding:10px 14px;border:1.5px solid #ff8fb8;border-radius:12px;background:#ff4fa31a;color:#ffd0e2;font-weight:700;line-height:1.4}
 .hr{display:flex;align-items:center;gap:8px;flex:none}
 
 /* V61 : League Tour */
@@ -217,7 +219,7 @@ a.me:hover{background:#ffd16614}
 .hdr a.me{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}.mnb{width:44px;height:44px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V86"></script><script src="./engine.js?v=V86"></script><script src="./firebase-config.js?v=V86"></script><script src="./presence.js?v=V86"></script>
+<script src="./support.js?v=V88"></script><script src="./engine.js?v=V88"></script><script src="./firebase-config.js?v=V88"></script><script src="./presence.js?v=V88"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -241,6 +243,7 @@ a.me:hover{background:#ffd16614}
 <main class="mj-main">
 <div class="intro"><h2 class="h2">Comment voulez-vous jouer ?</h2>
 <p class="lead">Trois façons de jouer à Greencut, avec les mêmes règles à la table. Vous pouvez passer de l’une à l’autre à tout moment.</p>
+<sc-if value="{{hasAvis}}" hint-placeholder-val="{{ false }}"><p class="avis" role="status">{{avis}}</p></sc-if>
 <a class="fvline" href="{{favHref}}"><span class="fvs" aria-hidden="true">★</span><b class="fvn">{{favLine}}</b><span class="fvgo">Mes favoris ▶︎</span></a><p class="fvsub">{{favSentence}}</p></div>
 <div class="modes">
 <section class="card classic" aria-labelledby="t-classic">
@@ -300,6 +303,7 @@ a.me:hover{background:#ffd16614}
 <main class="mj-main">
 <div class="intro"><h2 class="h2">Comment voulez-vous jouer ?</h2>
 <p class="lead">Trois façons de jouer à Greencut, avec les mêmes règles à la table. Vous pouvez passer de l’une à l’autre à tout moment.</p>
+<sc-if value="{{hasAvis}}" hint-placeholder-val="{{ false }}"><p class="avis" role="status">{{avis}}</p></sc-if>
 <a class="fvline" href="{{favHref}}"><span class="fvs" aria-hidden="true">★</span><b class="fvn">{{favLine}}</b><span class="fvgo">Mes favoris ▶︎</span></a><p class="fvsub">{{favSentence}}</p></div>
 <div class="modes">
 <section class="card classic" aria-labelledby="t-classic">
@@ -341,7 +345,7 @@ a.me:hover{background:#ffd16614}
 <script>
 
 class Component extends DCLogic {
-constructor(props) { super(props); const ab0 = GreencutEngine.settleAbandoned ? GreencutEngine.settleAbandoned() : ''; this.state = { menu: false, w: GreencutEngine.wallet.get(), msg: ab0 }; }
+constructor(props) { super(props); const ab0 = GreencutEngine.settleAbandoned ? GreencutEngine.settleAbandoned() : ''; this.state = { menu: false, w: GreencutEngine.wallet.get(), msg: ab0, avis: GreencutEngine.pseudo ? GreencutEngine.pseudo.avis() : '' }; } // V87 : pseudo désormais réservé, message montré une fois, en haut de l'écran
 renderVals() {
 if (!this._fw) { this._fw = GreencutEngine.fav.watch(() => this.setState({ favTick: Date.now() })); } // V80 : favoris en ligne à jour
 const U = GreencutEngine.tour; const W = GreencutEngine.wallet; const f = (n) => U.fmt(n); const s = this.state; const C = U.cfg;
@@ -356,7 +360,7 @@ return {
   ptsTxt: f(s.w.pts) + ' pts', feesTxt: f(s.w.fees) + ' fees', low, demoTxt: f(W.demo.pts) + ' pts · ' + f(W.demo.fees) + ' fees',
   walletNote: 'Le même solde sert aux trois modes. Chaque partie ou carte de tournoi engage une mise de 10 000 pts, avec votre accord ; sous 10 000 pts, vous convertissez 100 fees en 10 000 pts.',
   resetWallet: () => { const w = W.reset(); this.setState({ w, msg: 'Solde de démonstration remis : ' + f(w.pts) + ' pts et ' + f(w.fees) + ' fees.' }); },
-  hasMsg: !!s.msg, msg: s.msg, favSentence: GreencutEngine.fav.sentence, leagueHref: this.tourLink('league'), ...this.leagueCard()
+  hasMsg: !!s.msg, msg: s.msg, hasAvis: !!s.avis, avis: s.avis || '', favSentence: GreencutEngine.fav.sentence, leagueHref: this.tourLink('league'), ...this.leagueCard()
 };
 }
 }
