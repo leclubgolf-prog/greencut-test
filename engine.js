@@ -210,7 +210,7 @@ isHuman(i) { return i === 0 || !!(this._humans && this._humans[i]); }
 nP() { return NP; }
 minP() { return MIN_P; }
 maxP() { return MAX_P; }
-oppBrands() { return ['CALLAWAY', 'TAYLORMADE', 'PING', 'TITLEIST', 'CALLAWAY', 'MIZUNO', 'COBRA']; }
+oppBrands() { return ['CALLAWAY', 'TAYLORMADE', 'SRIXON', 'TITLEIST', 'BRIDGESTONE', 'BRIDGESTONE', 'TAYLORMADE']; }
 fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 signed(n) { return n === 0 ? 'E' : (n > 0 ? '+' + n : '−' + Math.abs(n)); }
 term(rel, par) {
@@ -964,7 +964,7 @@ const table = [-4, -2, -1, 2, 2, 2, 2, 2]; return stacks.map((v) => table[stacks
 board(mode) {
 const s = this.state; const P = this.pars(); const finished = s.strokes[0].length >= 18; const bn = this.bonus(this.net(s));
 const nm = this.displayName(); const rows = [];
-const names = [nm].concat(this.oppNames()); const brands = [s.club.toUpperCase()].concat(this.oppBrands());
+const names = [nm].concat(this.oppNames()); const brands = [BALLS.label(s.ball)].concat(this.oppBrands());
 for (let i = 0; i < NP; i++) {
 const played = s.strokes[i].length; let brut = 0; let sum = 0;
 for (let k = 0; k < played; k++) { const sv = (typeof s.strokes[i][k] === 'number' && isFinite(s.strokes[i][k])) ? s.strokes[i][k] : P[k] + UNPLAYED; brut += sv; sum += sv - P[k]; }
@@ -1041,8 +1041,17 @@ const TOUR_CFG = {
 };
 const TOUR_Q = [-15, -3, 0, 2, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 20, 22, 25, 28, 34]; // brut / par sur 2 000 cartes simulées par le moteur (V37)
 // Profil du joueur (V52) : avatar, marques, golf de rattachement et ligue, gardés sur l'appareil
+// Marques de balles : seule liste utilisée par le profil, le Leaderboard et la carte de score (les clubs ont leur propre liste).
+// Les profils enregistrés avec un modèle (Pro V1, TP5…) sont lus comme la marque correspondante ; une marque retirée (Ping) n'est jamais
+// remplacée d'office : brand() renvoie '', l'affichage montre « – » et le joueur est invité à choisir.
+const BALLS = {
+  list: ['Titleist', 'Callaway', 'TaylorMade', 'Srixon', 'Bridgestone'],
+  models: { 'pro v1': 'Titleist', 'chrome tour': 'Callaway', 'tp5': 'TaylorMade', 'z-star': 'Srixon', 'tour b': 'Bridgestone' },
+  brand(v) { const k = String(v || '').trim().toLowerCase(); return this.list.find((n) => n.toLowerCase() === k) || this.models[k] || ''; },
+  label(v) { return this.brand(v).toUpperCase() || '–'; }
+};
 const PROFILE_KEY = 'greencut.profil';
-const PROFILE_DEF = { av: 0, club: 'Titleist', ball: 'Pro V1', golf: 0, league: 0 };
+const PROFILE_DEF = { av: 0, club: 'Titleist', ball: 'Titleist', golf: 0, league: 0 };
 const GOLF_NAMES = ['Golf National', 'UGOLF Rosny sous Bois', 'Real Club Sevilla Golf', 'Kempferhof Golf Club', 'UGOLF Béthemont', 'UGOLF Gif-Chevry']; // V61 : + les 3 golfs des leagues de démonstration
 function profileGet() { const d = Object.assign({}, PROFILE_DEF); try { const q = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); if (q && typeof q === 'object') {
   if (Number.isInteger(q.av) && q.av >= 0 && q.av < 50) { d.av = q.av; } if (typeof q.club === 'string' && q.club.length < 40) { d.club = q.club; } if (typeof q.ball === 'string' && q.ball.length < 40) { d.ball = q.ball; }
@@ -1705,6 +1714,7 @@ function settleAbandoned() {
   } catch (x) { return ''; }
 }
 window.GreencutEngine = {
+  balls: BALLS,
   version: '1.2.0',
   initials: initialsOf,
   settleAbandoned,
