@@ -268,7 +268,7 @@ quit: false, askQuit: false, tuto: false, moreOpt: false, aidDetail: false, stac
 };
 s.tour = false; s.lg = ''; s.tourDone = false; s.fresh = false;
 if (!keep && typeof document !== 'undefined') { const sv = this.gameLoad(); if (sv) { NP = Math.max(MIN_P, Math.min(MAX_P, sv.stacks.length)); return sv; } }
-if (!keep && typeof document !== 'undefined') { const tk = this.tourStart(); if (tk) { Object.assign(s, tk); } else if (WALLET.saved()) { const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } }
+if (!keep && typeof document !== 'undefined') { const tk = this.tourStart(); if (tk) { Object.assign(s, tk); } else { if (!WALLET.saved()) { WALLET.set(WALLET.get()); } const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } } // V93 : accord demandé avant la mise même sur un appareil neuf ; le solde de départ est enregistré tout de suite, comme en Tour et en League
 if (!keep && typeof window !== 'undefined' && window.location) { const g = /[?&]go=(profil|card|board)\b/.exec(window.location.search || ''); if (g) { s.screen = g[1]; if (!s.gate && !s.tour) { const w = WALLET.get(); Object.assign(s, { pts: w.pts, fees: w.fees, gate: true, fresh: true, hist: [] }); } } } // V63 : profil, carte ou classement ouverts depuis le menu sans partie en cours : aucune main lancée en arrière-plan (sinon tout lien demandait « Quitter la table ? »)
 if (keep) { Object.assign(s, keep); }
 this._crs = s.course; try { Object.assign(s, this.deal(s.stacks, 1, s.strokes, Z(0)), { raiseTo: 200 }); } finally { this._crs = null; }
@@ -667,7 +667,7 @@ let lggo = ''; try { lggo = localStorage.getItem('greencut.leaguego') || ''; } c
 if ((tourgo && (!raw.s.tour || raw.s.lg)) || (lggo && raw.s.lg !== lggo)) { try { localStorage.removeItem(GAME_KEY); if (typeof sessionStorage !== 'undefined') { sessionStorage.removeItem(GAME_KEY); } } catch (x) { /* rien */ } return null; }
 if (lggo) { try { localStorage.removeItem('greencut.leaguego'); } catch (x) { /* rien */ } }
 if (tourgo) { try { localStorage.removeItem('greencut.tourgo'); } catch (x) { /* rien */ } }
-const s = raw.s; if (WALLET.saved()) { const w = WALLET.get(); s.pts = w.pts; s.fees = w.fees; }
+const s = raw.s; if (WALLET.saved()) { const w = WALLET.get(); s.pts = w.pts; s.fees = w.fees; } else if (typeof s.pts === 'number') { WALLET.set({ pts: s.pts, fees: s.fees }); } // V93 : partie commencée avant la V93 sans solde enregistré (mise déjà déduite) : son résultat compte
 Object.assign(s, { aiPending: false, sheet: '', askQuit: false, tuto: false, moreOpt: false, leaveTo: '', resumed: true });
 if (['fees', 'profil', 'card', 'board', 'table'].indexOf(s.screen) < 0) { s.screen = 'table'; }
 this._resumeKick = true; return s;
