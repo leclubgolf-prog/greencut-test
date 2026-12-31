@@ -183,6 +183,10 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lg-sit .btn-s{border-color:#dfe6f0}
 .lg-hero .day.on{border-color:#5eead4;background:#5eead40f}
 .abdn{border-left:3px solid #ffd166;padding:6px 12px;background:#ffd1661a;border-radius:0 10px 10px 0;margin:10px 0 0;font-weight:700}
+
+/* V96 : page allégée */
+.clk-b .lnk{color:#5eead4}.mise{font-size:16px}.cutl{display:none}.jouer .btn-p{width:100%}.fvblk{padding-top:2px;padding-bottom:2px;gap:0}.fvblk .pli.fvl{color:#5eead4;font-size:14px!important}.fvblk .pli-c{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}.res .btn-g{align-self:flex-start}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.s3 span{border:1px solid #c9d4e340;border-radius:12px;background:#ffffff0d;padding:10px;text-align:center;font-weight:700}.s3 b{color:#ffd166}.intro{display:flex;flex-direction:column;gap:12px}.toutes{display:flex;flex-direction:column;gap:14px}.lcard .lnext{border-top:0;padding-top:0}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -280,7 +284,41 @@ a.me:hover{background:#ffd16614}
 
 /* V72 : marque du golf compacte */
 .lgmark{min-height:36px;padding:2px 10px}.lgmark b{font-size:13px;letter-spacing:.04em;line-height:18px}.lgmark i{font-size:10px;line-height:12px}
-</style>
+/* V96 */
+.gt-main{padding:10px 12px 26px;gap:10px}.panel,.panel2{padding:12px;gap:8px}.fvblk{padding:0 12px;gap:0}.h1{font-size:30px}
+.days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.day{padding:6px 5px;text-align:center}.day .lbl{font-size:11px;letter-spacing:0;text-transform:none}.dr{font-size:17px;line-height:21px}.drow{display:block;margin-top:0}.day .chip{display:block;padding:0;border:0;background:none;font-size:11.5px;line-height:15px}.day .who{display:block;font-size:11px;line-height:14px}.dm{min-height:0;margin-top:2px;font-size:11.5px;line-height:14px}.dm:empty{display:none}.cutl{display:block}
+.days.j1{grid-template-columns:1fr}.days.j2{grid-template-columns:1fr 1fr}.days.j3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big{font-size:36px}.tot{font-size:24px;line-height:26px}.sit{gap:12px}.lmeta{line-height:17px}
+@media (max-width:350px){.days,.days.j3{grid-template-columns:1fr 1fr}}
+.s3{gap:6px}.s3 span{padding:6px 4px;font-size:13px;line-height:17px}.intro{gap:8px}.toutes{gap:10px}.lcard{padding:10px 12px;gap:4px}.lcards{gap:10px}.lcard .btn{min-height:44px}.lcard .lnext{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:2px}
+/* V96 : navigation commune (en-tête, menu du bas, partie en cours, blocs repliés, bloc de test) */
+:root{--nva:#ff4fa3;--nvb:#0e0626;--nvt:#0e0626}.gt{--nva:#ffd166;--nvb:#06150d;--nvt:#06150d}.lt{--nva:#dfe6f0;--nvb:#0a1736;--nvt:#0a1736}
+.hdr.hdr{flex:none;display:flex;align-items:center;gap:10px;background:var(--nvb);border-bottom:2px solid var(--nva);box-shadow:none;flex-wrap:nowrap}
+.hdr .logo{flex:none}.hdr a.logo{text-decoration:none;color:#f3eefc}
+.hn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:#f3eefc!important;font:700 16px 'Titillium Web',system-ui,sans-serif;text-decoration:none;white-space:nowrap}.hn:hover{background:#ffffff14}.hn.on{border-bottom-color:var(--nva);color:var(--nva)!important}
+.hplay{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:2px solid #fff;border-radius:999px;background:#ff4fa3;color:#0e0626;font:italic 800 20px 'Barlow Condensed','Titillium Web',sans-serif!important;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px #ff4fa388}.hplay.gris{background:#4a4458;color:#cbc5da;border-color:#8d86a0;box-shadow:none}
+.hdr .me .mew{text-align:right}.hdr .mnb{border:0;color:var(--nva)}
+.bnav{flex:none;display:grid;background:var(--nvb);border-top:1.5px solid color-mix(in srgb,var(--nva) 60%,transparent);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));position:relative;z-index:20}.bnav.q5{grid-template-columns:repeat(5,minmax(0,1fr))}.bnav.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:0;border:0;background:none;color:#d8d0e8!important;font:700 12px/15px 'Titillium Web',system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.bn.on{color:var(--nva)!important}.bn.on span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.bplay{color:#fff!important}.bplay i{width:46px;height:46px;margin-top:-16px;border-radius:50%;border:3px solid #fff;background:#ff4fa3;color:#0e0626;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #ff4fa3aa}.bplay.gris i{background:#4a4458;color:#cbc5da;border-color:#8d86a0;box-shadow:none}.bplay.gris{color:#cbc5da!important}
+html.gc-clav .bnav{display:none}
+.nv-scrim{position:fixed;inset:0;background:#000a;z-index:80}.nv-fen{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:81;width:min(420px,calc(100% - 32px));box-sizing:border-box;padding:20px;border:2px solid var(--nva);border-radius:16px;background:var(--nvb);color:#f3eefc;font:400 17px/1.4 'Titillium Web',system-ui,sans-serif;display:flex;flex-direction:column;gap:12px}.nv-fen p,.nv-fen h2{margin:0}.nv-fen h2{font:italic 800 24px/1.15 'Barlow Condensed','Titillium Web',sans-serif}
+.nv-go,.nv-x{min-height:48px;border-radius:12px;font:italic 800 20px 'Barlow Condensed','Titillium Web',sans-serif!important;cursor:pointer;padding:4px 12px}.nv-go{border:0;background:var(--nva);color:var(--nvt)}.nv-go.jeu{background:#ff4fa3;color:#0e0626}.nv-x{border:1.5px solid #ffffff66;background:none;color:#f3eefc}
+.nv-ec{flex:none;display:flex;flex-direction:column;gap:8px;padding:8px 12px;background:#0f2f33;border-bottom:1.5px solid #5eead4;color:#f3eefc;font:400 14px/18px 'Titillium Web',system-ui,sans-serif}.ecl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}.ect{min-width:0}.ecb{min-height:44px;padding:0 14px;border:2px solid #fff;border-radius:12px;background:#ff4fa3;color:#0e0626;font:italic 800 18px 'Barlow Condensed','Titillium Web',sans-serif!important;cursor:pointer;white-space:nowrap}
+.pli{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 0;border:0;background:none;color:#f3eefc;font:700 15px/20px 'Titillium Web',system-ui,sans-serif!important;text-align:left;cursor:pointer}.pli small{font-weight:400;font-size:13px;color:#cbbfe6;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pli i{margin-left:auto;font-style:normal;color:#ffd166;flex:none}.pli-c{padding:0 0 8px}
+.gctest.gctest{border:2px dashed #5eead4;border-radius:12px;padding:0 12px;background:#5eead40d;display:flex;flex-direction:column;gap:8px;color:#f3eefc;text-align:left;font-family:'Titillium Web',system-ui,sans-serif}.gctest>:last-child:not(.tst-h){margin-bottom:12px}
+.tst-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#5eead4;font:700 14px 'Titillium Web',system-ui,sans-serif!important;cursor:pointer;text-align:left}
+.tdate{margin:0;color:#5eead4;font:700 13px/18px 'Titillium Web',system-ui,sans-serif}.gm-v{background:none;font:inherit;text-align:left;cursor:pointer;width:100%;border-style:dashed}.gcv{align-self:center;min-height:44px;padding:0 12px;border:0;background:none;color:#cbbfe6;font:700 13px 'Titillium Web',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.sold{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:#ffffff12;font-size:15px}.sold b{font-size:17px;white-space:nowrap}.sold .ap{color:#ffd166}.nw{white-space:nowrap}
+.pli:focus-visible,.tst-h:focus-visible,.bn:focus-visible,.hn:focus-visible,.hplay:focus-visible,.ecb:focus-visible,.nv-go:focus-visible,.nv-x:focus-visible{outline:3px solid #ffd166;outline-offset:-2px}
+
+.pli b,.tst-h b,.ect b,.sold b{font-weight:700}.cp-sc input~svg,.cp-sc div>svg:first-child{position:absolute;left:14px;top:14px;pointer-events:none}
+.hdr a.me.me{background:none}
+.hnav,.hplay{display:none!important}.hdr.hdr{height:52px;padding:0 6px 0 14px;gap:4px;justify-content:flex-start}.hdr .logo{flex:1 1 auto;min-width:0;font-size:20px;min-height:44px;display:flex;align-items:center;gap:6px}.hdr .logo .t{font-size:13px;padding:0 6px}.hdr .me .mew{display:none}.hdr .me .av{width:36px;height:36px;font-size:13px}.hdr .me.me{min-width:44px;min-height:44px;padding:0;justify-content:center}.hdr .mnb.mnb{width:44px;height:44px}
+.nv-ec .ecb{flex:1 1 auto}.nav{display:none!important}
+.gtabs{flex:none;position:relative;z-index:15}.tabbar.tabbar{display:grid;grid-template-columns:1fr 1.2fr 1.1fr 1fr;background:var(--nvb);border:0;border-bottom:1px solid color-mix(in srgb,var(--nva) 40%,transparent);padding:0 6px}.tabbar.tabbar button{min-height:44px;padding:0 2px;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;color:#f3eefc;font:700 14px 'Titillium Web',system-ui,sans-serif;white-space:nowrap}.tabbar.tabbar button.on{border-bottom-color:var(--nva);color:var(--nva);background:none}
+.infos{position:absolute;right:8px;top:100%;min-width:180px;display:flex;flex-direction:column;border:1.5px solid var(--nva);border-radius:0 0 12px 12px;background:var(--nvb);box-shadow:0 12px 24px #000a}.infos button{min-height:48px;padding:0 16px;border:0;border-bottom:1px solid #ffffff1f;background:none;color:#f3eefc;font:700 16px 'Titillium Web',system-ui,sans-serif;text-align:left;cursor:pointer}.infos button.on{color:var(--nva)}
+@media (max-width:350px){.bn{font-size:11px}.tabbar.tabbar button{font-size:13px}.hdr.hdr{padding-left:10px}.hdr .logo{font-size:18px}}</style>
 <style media="(orientation: landscape)" data-o="h">body{margin:0;background:#0b0618}
 .gt{background:#071029!important;font-family:"Titillium Web",system-ui,sans-serif;color:#f3eefc;background:#0b0618;font-size:15px;line-height:22px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .gt *{box-sizing:border-box}
@@ -458,6 +496,10 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lg-sit .btn-s{border-color:#dfe6f0}
 .lg-hero .day.on{border-color:#5eead4;background:#5eead40f}
 .abdn{border-left:3px solid #ffd166;padding:6px 12px;background:#ffd1661a;border-radius:0 10px 10px 0;margin:10px 0 0;font-weight:700}
+
+/* V96 : page allégée */
+.clk-b .lnk{color:#5eead4}.mise{font-size:16px}.cutl{display:none}.jouer .btn-p{width:100%}.fvblk{padding-top:2px;padding-bottom:2px;gap:0}.fvblk .pli.fvl{color:#5eead4;font-size:14px!important}.fvblk .pli-c{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}.res .btn-g{align-self:flex-start}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.s3 span{border:1px solid #c9d4e340;border-radius:12px;background:#ffffff0d;padding:10px;text-align:center;font-weight:700}.s3 b{color:#ffd166}.intro{display:flex;flex-direction:column;gap:12px}.toutes{display:flex;flex-direction:column;gap:14px}.lcard .lnext{border-top:0;padding-top:0}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -555,20 +597,53 @@ a.me:hover{background:#ffd16614}
 
 /* V72 : marque du golf compacte */
 .lgmark{min-height:36px;padding:2px 10px}.lgmark b{font-size:13px;letter-spacing:.04em;line-height:18px}.lgmark i{font-size:10px;line-height:12px}
-</style>
+/* V96 */
+.gt-main{padding:10px 12px 26px;gap:10px}.panel,.panel2{padding:12px;gap:8px}.fvblk{padding:0 12px;gap:0}.h1{font-size:30px}
+.days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.day{padding:6px 5px;text-align:center}.day .lbl{font-size:11px;letter-spacing:0;text-transform:none}.dr{font-size:17px;line-height:21px}.drow{display:block;margin-top:0}.day .chip{display:block;padding:0;border:0;background:none;font-size:11.5px;line-height:15px}.day .who{display:block;font-size:11px;line-height:14px}.dm{min-height:0;margin-top:2px;font-size:11.5px;line-height:14px}.dm:empty{display:none}.cutl{display:block}
+.days.j1{grid-template-columns:1fr}.days.j2{grid-template-columns:1fr 1fr}.days.j3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big{font-size:36px}.tot{font-size:24px;line-height:26px}.sit{gap:12px}.lmeta{line-height:17px}
+@media (max-width:350px){.days,.days.j3{grid-template-columns:1fr 1fr}}
+.s3{gap:6px}.s3 span{padding:6px 4px;font-size:13px;line-height:17px}.intro{gap:8px}.toutes{gap:10px}.lcard{padding:10px 12px;gap:4px}.lcards{gap:10px}.lcard .btn{min-height:44px}.lcard .lnext{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:2px}
+/* V96 : navigation commune (en-tête, menu du bas, partie en cours, blocs repliés, bloc de test) */
+:root{--nva:#ff4fa3;--nvb:#0e0626;--nvt:#0e0626}.gt{--nva:#ffd166;--nvb:#06150d;--nvt:#06150d}.lt{--nva:#dfe6f0;--nvb:#0a1736;--nvt:#0a1736}
+.hdr.hdr{flex:none;display:flex;align-items:center;gap:10px;background:var(--nvb);border-bottom:2px solid var(--nva);box-shadow:none;flex-wrap:nowrap}
+.hdr .logo{flex:none}.hdr a.logo{text-decoration:none;color:#f3eefc}
+.hn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;border-top:3px solid transparent;color:#f3eefc!important;font:700 16px 'Titillium Web',system-ui,sans-serif;text-decoration:none;white-space:nowrap}.hn:hover{background:#ffffff14}.hn.on{border-bottom-color:var(--nva);color:var(--nva)!important}
+.hplay{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:2px solid #fff;border-radius:999px;background:#ff4fa3;color:#0e0626;font:italic 800 20px 'Barlow Condensed','Titillium Web',sans-serif!important;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px #ff4fa388}.hplay.gris{background:#4a4458;color:#cbc5da;border-color:#8d86a0;box-shadow:none}
+.hdr .me .mew{text-align:right}.hdr .mnb{border:0;color:var(--nva)}
+.bnav{flex:none;display:grid;background:var(--nvb);border-top:1.5px solid color-mix(in srgb,var(--nva) 60%,transparent);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));position:relative;z-index:20}.bnav.q5{grid-template-columns:repeat(5,minmax(0,1fr))}.bnav.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:0;border:0;background:none;color:#d8d0e8!important;font:700 12px/15px 'Titillium Web',system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.bn.on{color:var(--nva)!important}.bn.on span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.bplay{color:#fff!important}.bplay i{width:46px;height:46px;margin-top:-16px;border-radius:50%;border:3px solid #fff;background:#ff4fa3;color:#0e0626;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #ff4fa3aa}.bplay.gris i{background:#4a4458;color:#cbc5da;border-color:#8d86a0;box-shadow:none}.bplay.gris{color:#cbc5da!important}
+html.gc-clav .bnav{display:none}
+.nv-scrim{position:fixed;inset:0;background:#000a;z-index:80}.nv-fen{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:81;width:min(420px,calc(100% - 32px));box-sizing:border-box;padding:20px;border:2px solid var(--nva);border-radius:16px;background:var(--nvb);color:#f3eefc;font:400 17px/1.4 'Titillium Web',system-ui,sans-serif;display:flex;flex-direction:column;gap:12px}.nv-fen p,.nv-fen h2{margin:0}.nv-fen h2{font:italic 800 24px/1.15 'Barlow Condensed','Titillium Web',sans-serif}
+.nv-go,.nv-x{min-height:48px;border-radius:12px;font:italic 800 20px 'Barlow Condensed','Titillium Web',sans-serif!important;cursor:pointer;padding:4px 12px}.nv-go{border:0;background:var(--nva);color:var(--nvt)}.nv-go.jeu{background:#ff4fa3;color:#0e0626}.nv-x{border:1.5px solid #ffffff66;background:none;color:#f3eefc}
+.nv-ec{flex:none;display:flex;flex-direction:column;gap:8px;padding:8px 12px;background:#0f2f33;border-bottom:1.5px solid #5eead4;color:#f3eefc;font:400 14px/18px 'Titillium Web',system-ui,sans-serif}.ecl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}.ect{min-width:0}.ecb{min-height:44px;padding:0 14px;border:2px solid #fff;border-radius:12px;background:#ff4fa3;color:#0e0626;font:italic 800 18px 'Barlow Condensed','Titillium Web',sans-serif!important;cursor:pointer;white-space:nowrap}
+.pli{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 0;border:0;background:none;color:#f3eefc;font:700 15px/20px 'Titillium Web',system-ui,sans-serif!important;text-align:left;cursor:pointer}.pli small{font-weight:400;font-size:13px;color:#cbbfe6;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pli i{margin-left:auto;font-style:normal;color:#ffd166;flex:none}.pli-c{padding:0 0 8px}
+.gctest.gctest{border:2px dashed #5eead4;border-radius:12px;padding:0 12px;background:#5eead40d;display:flex;flex-direction:column;gap:8px;color:#f3eefc;text-align:left;font-family:'Titillium Web',system-ui,sans-serif}.gctest>:last-child:not(.tst-h){margin-bottom:12px}
+.tst-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0;border:0;background:none;color:#5eead4;font:700 14px 'Titillium Web',system-ui,sans-serif!important;cursor:pointer;text-align:left}
+.tdate{margin:0;color:#5eead4;font:700 13px/18px 'Titillium Web',system-ui,sans-serif}.gm-v{background:none;font:inherit;text-align:left;cursor:pointer;width:100%;border-style:dashed}.gcv{align-self:center;min-height:44px;padding:0 12px;border:0;background:none;color:#cbbfe6;font:700 13px 'Titillium Web',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.sold{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:#ffffff12;font-size:15px}.sold b{font-size:17px;white-space:nowrap}.sold .ap{color:#ffd166}.nw{white-space:nowrap}
+.pli:focus-visible,.tst-h:focus-visible,.bn:focus-visible,.hn:focus-visible,.hplay:focus-visible,.ecb:focus-visible,.nv-go:focus-visible,.nv-x:focus-visible{outline:3px solid #ffd166;outline-offset:-2px}
+
+.pli b,.tst-h b,.ect b,.sold b{font-weight:700}.cp-sc input~svg,.cp-sc div>svg:first-child{position:absolute;left:14px;top:14px;pointer-events:none}
+.hdr a.me.me{background:none}
+.hnav,.hplay{display:none!important}.hdr.hdr{height:52px;padding:0 6px 0 14px;gap:4px;justify-content:flex-start}.hdr .logo{flex:1 1 auto;min-width:0;font-size:20px;min-height:44px;display:flex;align-items:center;gap:6px}.hdr .logo .t{font-size:13px;padding:0 6px}.hdr .me .mew{display:none}.hdr .me .av{width:36px;height:36px;font-size:13px}.hdr .me.me{min-width:44px;min-height:44px;padding:0;justify-content:center}.hdr .mnb.mnb{width:44px;height:44px}
+.nv-ec .ecb{flex:1 1 auto}.nav{display:none!important}
+.gtabs{flex:none;position:relative;z-index:15}.tabbar.tabbar{display:grid;grid-template-columns:1fr 1.2fr 1.1fr 1fr;background:var(--nvb);border:0;border-bottom:1px solid color-mix(in srgb,var(--nva) 40%,transparent);padding:0 6px}.tabbar.tabbar button{min-height:44px;padding:0 2px;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;color:#f3eefc;font:700 14px 'Titillium Web',system-ui,sans-serif;white-space:nowrap}.tabbar.tabbar button.on{border-bottom-color:var(--nva);color:var(--nva);background:none}
+.infos{position:absolute;right:8px;top:100%;min-width:180px;display:flex;flex-direction:column;border:1.5px solid var(--nva);border-radius:0 0 12px 12px;background:var(--nvb);box-shadow:0 12px 24px #000a}.infos button{min-height:48px;padding:0 16px;border:0;border-bottom:1px solid #ffffff1f;background:none;color:#f3eefc;font:700 16px 'Titillium Web',system-ui,sans-serif;text-align:left;cursor:pointer}.infos button.on{color:var(--nva)}
+@media (max-width:350px){.bn{font-size:11px}.tabbar.tabbar button{font-size:13px}.hdr.hdr{padding-left:10px}.hdr .logo{font-size:18px}}</style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V95"></script><script src="./engine.js?v=V95"></script><script src="./firebase-config.js?v=V95"></script><script src="./presence.js?v=V95"></script>
+<script src="./support.js?v=V96"></script><script src="./engine.js?v=V96"></script><script src="./firebase-config.js?v=V96"></script><script src="./presence.js?v=V96"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
 
 <div class="gc gt lt">
-<header class="hdr">
-<a class="back" href="{{backHref}}" onClick="{{backGo}}" aria-label="{{backAria}}">←<span class="bl">&nbsp;{{backLbl}}</span></a>
-<button class="logo" onClick="{{goList}}" aria-label="Accueil du League Tour">LEAGUE <span class="t">TOUR</span></button>
-<nav class="nav" aria-label="League Tour"><sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="{{n.cls}}" onClick="{{n.go}}">{{n.label}}</button></sc-for></nav>
-<a class="me" href="{{profilHref}}" title="Ouvrir mon profil" aria-label="Mon profil : {{pseudo}}"><span class="av">{{initials}}</span><span class="mew"><span class="mename">{{pseudo}}</span><span class="muted mesub">Solde : <b class="gold">{{solde}}</b></span></span></a>
-<button class="mnb" onClick="{{toggleMenu}}" aria-label="Ouvrir le menu général" title="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<header class="hdr"><button class="logo" onClick="{{goList}}" aria-label="Accueil du League Tour">LEAGUE <span class="t">TOUR</span></button>
+<nav class="hnav" aria-label="Navigation principale"><a class="hn {{nvM}}" href="{{modeHref2}}" aria-current="{{nvMc}}">Mode de jeu</a><a class="hn {{nvF}}" href="{{favHref}}" onClick="{{nvGoF}}" aria-current="{{nvFc}}" data-ici="1">Mes favoris</a><a class="hn {{nvA}}" href="{{learnHref}}" aria-current="{{nvAc}}">Apprendre</a><a class="hn {{nvP}}" href="{{profilHref}}" onClick="{{nvGoP}}" aria-current="{{nvPc}}" data-ici="1">Mon profil</a></nav>
+<sc-if value="{{nvPlayOn}}" hint-placeholder-val="{{ true }}"><button class="hplay {{nvPlayCls}}" onClick="{{nvPlay}}" aria-disabled="{{nvPlayOff}}">{{nvPlayLbl}} ▶︎</button></sc-if>
+<a class="me" href="{{profilHref}}" onClick="{{nvGoP}}" data-ici="1" title="Ouvrir mon profil" aria-label="Mon profil : {{nvPseudo}}"><span class="mew"><span class="mename">{{nvPseudo}}</span><span class="muted mesub">Solde : <b class="gold">{{nvSolde}}</b></span></span><span class="av">{{initials}}</span></a>
+<button class="mnb" onClick="{{toggleMenu}}" aria-label="Ouvrir le menu général" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div class="gm-scrim" onClick="{{closeMenu}}"></div>
 <nav class="gm" aria-label="Menu général">
@@ -580,43 +655,35 @@ a.me:hover{background:#ffd16614}
 <a class="gm-i gm-t" href="{{tourHref2}}"><b>Greencut Tour</b><small>Le tournoi de la semaine</small></a>
 <a class="gm-i gm-lg" href="{{leagueHref2}}"><b>League Tour <sc-if value="{{hasLeagueNotif}}" hint-placeholder-val="{{ false }}"><span class="new" aria-label="Nouveau">{{leagueNotif}}</span></sc-if></b><small>Les tournois de votre golf</small></a>
 <a class="gm-i" href="{{learnHref}}"><b>Apprendre à jouer</b><small>Les règles pas à pas</small></a>
+<sc-if value="{{vmOn}}" hint-placeholder-val="{{ false }}"><button class="gm-i gm-v" id="gc-switch" onClick="{{vmGo}}"><b>{{vmLbl}}</b></button></sc-if>
 </div>
 </nav></sc-if>
 <sc-if value="{{invOn}}" hint-placeholder-val="{{ false }}"><div class="ivbar" role="status"><div class="ivbt"><span class="ivi" aria-hidden="true">✉</span><b>{{invTxt}}</b></div><sc-if value="{{invHasSub}}" hint-placeholder-val="{{ false }}"><p class="ivbs">{{invSub}}</p></sc-if><div class="ivba"><button class="btn btn-s ivsee" onClick="{{invSee}}">Voir le tournoi ▶︎</button><button class="btn btn-s ivlater" onClick="{{invLater}}">Plus tard</button></div></div></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><nav class="nav" aria-label="Rubriques de la league"><sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="{{n.cls}}" onClick="{{n.go}}" aria-current="{{n.cur}}">{{n.label}}</button></sc-for></nav>
+<div class="gtabs"><nav class="tabbar" aria-label="Rubriques de la league"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.go}}" aria-current="{{t.cur}}">{{t.label}}</button></sc-for><button class="{{infCls}}" onClick="{{infTap}}" aria-expanded="{{infAria}}" aria-haspopup="true">Infos ▾</button></nav><sc-if value="{{infOn}}" hint-placeholder-val="{{ false }}"><div class="infos"><sc-for list="{{infos}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.go}}" aria-current="{{t.cur}}">{{t.label}}</button></sc-for></div></sc-if></div>
+</sc-if><sc-if value="{{ecOn}}" hint-placeholder-val="{{ false }}"><div class="nv-ec" role="region" aria-label="Partie en cours"><sc-for list="{{ecs}}" as="p" hint-placeholder-count="1"><div class="ecl"><span class="ect"><b>{{p.nom}} en cours</b> · trou {{p.trou}}</span><button class="ecb" onClick="{{p.go}}">{{p.lbl}} ▶︎</button></div></sc-for></div></sc-if>
 <sc-if value="{{inLeague}}" hint-placeholder-val="{{ false }}"><div class="lg-ban"><span class="nm">{{lgName}}</span><span class="sub">{{lgMeta}}</span></div></sc-if>
 <main class="gt-main">
-<section class="clock" aria-label="Boutons de test (testeurs uniquement)">
-<div class="clk-h"><span class="clk-tag">TEST · TESTEURS UNIQUEMENT</span><span class="clk-day">{{testDay}}</span></div>
-<p class="clk-p">Version de démonstration : les leagues, leurs membres et leurs tournois sont simulés, tout reste sur cet appareil. Dans la vraie version, c’est le golf qui valide ou refuse les demandes depuis son espace de gestion. Les dates des tournois partent du jour de votre visite ; elles se figent dès que vous vous inscrivez.</p>
-<div class="clk-b">
-<sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}"><button class="btn btn-clk" onClick="{{testValidate}}">Le golf valide ma demande</button><button class="btn btn-s sm" onClick="{{testRefuse}}">Le golf refuse ma demande</button></sc-if>
-<sc-if value="{{askReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Effacer vos demandes, adhésions et inscriptions ?</span><button class="btn btn-s sm" onClick="{{reset}}">Oui, tout effacer</button><button class="btn btn-s sm" onClick="{{noReset}}">Non</button></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><span class="clk-day">{{phaseTxt}}</span><sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-clk" onClick="{{clkAdvance}}">{{nextLbl}}</button></sc-if><sc-if value="{{askTReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Remettre le tournoi avant le tour 1 ?</span><button class="btn btn-s sm" onClick="{{tReset}}">Oui, recommencer</button><button class="btn btn-s sm" onClick="{{noTReset}}">Non</button></sc-if><button class="lnk clk-t" onClick="{{wantTReset}}">Recommencer le tournoi</button></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button><button class="btn btn-s sm fvdemo ivdemo" onClick="{{ivDemo}}">✉ Simuler une invitation reçue</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
-</div>
+<sc-if value="{{dateTest}}" hint-placeholder-val="{{ false }}"><p class="tdate">Date de test : {{dateTestTxt}}</p></sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="clk-msg" role="status"><sc-for list="{{msg}}" as="x" hint-placeholder-count="1"><div>{{x.m}}</div></sc-for></div></sc-if>
-</section>
-
 <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
-<section class="panel hero">
-<h1 class="h1">League Tour</h1>
-<p class="sent"><b>Les tournois de votre golf</b>, entre membres du golf, avec des lots offerts par le golf.</p>
-<div class="steps3"><sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><div class="step"><span class="badge">{{st.n}}</span><span>{{st.t}}</span></div></sc-for></div>
+<section class="intro">
+<h1 class="h1">Les tournois de votre golf</h1>
+<p class="p">Entre membres du golf, avec des lots offerts par le golf. Choisissez la league de votre golf, puis demandez à la rejoindre.</p>
+<div class="s3" aria-label="Comment ça marche"><span><b>1 ·</b> Je demande</span><span><b>2 ·</b> Le golf valide</span><span><b>3 ·</b> Je joue</span></div>
 </section>
-<section class="panel">
+<sc-if value="{{hasMine}}" hint-placeholder-val="{{ false }}"><section class="panel miennes">
 <div class="lbl">Mes leagues</div>
-<sc-if value="{{noMine}}" hint-placeholder-val="{{ true }}"><p class="p muted">Vous n’êtes membre d’aucune league pour l’instant. Choisissez la league de votre golf ci-dessous, puis demandez à la rejoindre.</p></sc-if>
 <ul class="mlist"><sc-for list="{{mine}}" as="m" hint-placeholder-count="1"><li class="mrow"><span><b>{{m.name}}</b> <sc-if value="{{m.isNew}}" hint-placeholder-val="{{ false }}"><span class="new">Nouveau</span></sc-if><br><span class="muted sm-t">{{m.note}}</span></span><span class="row-w"><span class="st {{m.stCls}}">{{m.stLbl}}</span><button class="btn btn-g sm" onClick="{{m.open}}">{{m.btn}}</button></span></li></sc-for></ul>
-</section>
-<section class="panel">
-<div class="bhead"><h2 class="h2">Leagues actives</h2><span class="muted sm-t">avec un tournoi en cours ou à venir</span></div>
+</section></sc-if>
+<section class="toutes" aria-label="Leagues actives">
 <div class="srch"><input type="search" aria-label="Rechercher une league par golf ou par ville" placeholder="Rechercher un golf ou une ville" value="{{q}}" onInput="{{onQ}}"></div>
 <sc-if value="{{noLeague}}" hint-placeholder-val="{{ false }}"><p class="note">Aucune league n’a de tournoi en ce moment. Votre golf n’a pas encore de league ? Parlez-en à l’accueil de votre golf.</p></sc-if>
 <div class="lcards"><sc-for list="{{leagues}}" as="l" hint-placeholder-count="3"><article class="{{l.box}}">
 <div class="row-w"><span class="st {{l.stCls}}">{{l.stLbl}}</span><sc-if value="{{l.mineGolf}}" hint-placeholder-val="{{ false }}"><span class="st st-n">Mon golf</span></sc-if><sc-if value="{{l.isNew}}" hint-placeholder-val="{{ false }}"><span class="new">Nouveau</span></sc-if></div>
 <h3 class="h3">{{l.name}}</h3>
 <div class="lmeta">{{l.meta}}</div>
-<div class="lnext"><span class="lbl">Prochain tournoi</span><b>{{l.tName}}</b><span class="sm-t">{{l.tWhen}}</span><span class="pl {{l.plCls}}">{{l.places}}</span><span class="sm-t silver">Lots offerts par le golf · {{l.reward}}</span></div>
+<div class="lnext"><b>{{l.tName}} · <span class="nw">{{l.tWhen}}</span></b><span class="pl {{l.plCls}}">{{l.places}}</span></div>
 <button class="btn btn-g" onClick="{{l.open}}">{{l.btn}}</button>
 </article></sc-for></div>
 </section>
@@ -628,6 +695,7 @@ a.me:hover{background:#ffd16614}
 <p class="p">{{lgWord}}</p>
 <div class="lmeta">{{lgMeta}}</div>
 <sc-if value="{{isRefused}}" hint-placeholder-val="{{ false }}"><p class="warn"><b>Le golf n’a pas validé votre demande.</b> {{refusedTxt}}</p></sc-if>
+<div class="row-w"><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </section>
 <section class="grid2">
 <div class="panel">
@@ -658,7 +726,7 @@ a.me:hover{background:#ffd16614}
 <h1 class="h2">{{lgName}}</h1>
 <p class="ok3">Votre demande a été envoyée au {{lgGolf}} pour validation. Vous recevrez un message dès que le golf l’aura validée.</p>
 <p class="p muted sm-t">En attendant, vous pouvez continuer à jouer des parties classiques et le Greencut Tour.</p>
-<div class="row-w"><button class="btn btn-s" onClick="{{cancelJoin}}">Annuler ma demande</button></div>
+<div class="row-w"><button class="btn btn-s" onClick="{{cancelJoin}}">Annuler ma demande</button><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </section>
 <section class="panel">
 <div class="lbl">Prochain tournoi de la league</div>
@@ -674,19 +742,18 @@ a.me:hover{background:#ffd16614}
 <h1 class="h2">Bienvenue dans la {{lgName}}</h1>
 <p class="p">Bonne nouvelle : le {{lgGolf}} a validé votre demande. Trois choses à savoir :</p>
 <div class="steps3"><div class="step"><span class="badge">1</span><span>Les tournois sont ceux du golf : au plus un par semaine, sur son parcours ({{lgCourse}}).</span></div><div class="step"><span class="badge">2</span><span>Chaque carte engage une mise de 10 000 pts, avec votre accord ; vos jetons restants sont recrédités.</span></div><div class="step"><span class="badge">3</span><span>Les lots sont offerts par le golf et se retirent au golf sur présentation de votre carte LeClub Golf.</span></div></div>
-<div class="row-w"><button class="btn btn-g" onClick="{{enterLeague}}">Entrer dans la league</button></div>
+<div class="row-w"><button class="btn btn-g" onClick="{{enterLeague}}">Entrer dans la league</button><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </section>
 </sc-if>
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{tabTours}}" hint-placeholder-val="{{ true }}">
 <section class="panel hero lg-hero">
-<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><span class="muted sm-t">Tournoi de la {{lgName}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
+<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
 <h1 class="h1">{{t.name}}</h1>
-<div class="row-w"><span class="muted">organisé par</span><span class="lgmark"><b>{{lgGolf}}</b><i>lots offerts par le golf</i></span></div>
-<p class="muted lead">{{t.dates}} · {{t.roundsTxt}}. Vous jouez sur le parcours du golf : <b class="hi">{{lgCourse}}</b>.</p>
-<div class="days"><sc-for list="{{lgDays}}" as="d" hint-placeholder-count="4"><div class="{{d.box}}"><div class="lbl">{{d.d}}</div><div class="sport dr">{{d.r}}</div><div class="drow"><span class="chip {{d.cls}}">{{d.state}}</span><span class="muted sm-t">{{d.who}}</span></div><div class="silv sm-t dm">{{d.mine}}</div></div><sc-if value="{{d.cut}}" hint-placeholder-val="{{ false }}"><div class="cutm"><span class="sport orange">CUT</span><span class="orange sm-t">{{d.top}}</span></div></sc-if></sc-for></div>
-<p class="p sm-t muted">{{t.cutTxt}} {{t.closeTxt}} · {{t.rewardTxt}}.</p>
+<p class="muted lead">Organisé par : <b class="hi">{{lgGolf}}</b> · lots offerts par le golf · <b class="hi">{{lgCourse}}</b></p>
+<div class="days {{daysCls}}"><sc-for list="{{lgDays}}" as="d" hint-placeholder-count="4"><div class="{{d.box}}"><div class="lbl">{{d.d}}</div><div class="sport dr">{{d.r}}</div><div class="drow"><span class="chip {{d.cls}}">{{d.state}}</span><span class="muted sm-t who">{{d.who}}</span></div><div class="silv sm-t dm">{{d.mine}}</div></div><sc-if value="{{d.cut}}" hint-placeholder-val="{{ false }}"><div class="cutm"><span class="sport orange">CUT</span><span class="orange sm-t">{{d.top}}</span></div></sc-if></sc-for></div>
+<p class="p sm-t muted">{{t.cutTxt}} {{t.closeTxt}}</p>
 </section>
 <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}"><section class="panel res-p">
 <div class="lbl">Résultats · {{t.name}}</div>
@@ -697,29 +764,26 @@ a.me:hover{background:#ffd16614}
 <p class="note sm-t">Lots à retirer au golf sur présentation de votre carte LeClub Golf. Aucun point à gagner.</p>
 </section></sc-if>
 <section class="grid2">
-<div class="panel lg-sit">
-<div class="lbl">Ma situation</div>
-<div class="sit"><div class="big silv">{{sitPos}}</div><div><div class="sport tot">{{sitTot}}</div><div class="muted sm-t">total net</div></div></div>
-<p class="p">{{sitTxt}}</p>
-<sc-if value="{{hasSitCut}}" hint-placeholder-val="{{ true }}"><p class="p orange">{{sitCut}}</p></sc-if>
-<div class="row-w"><button class="btn btn-s" onClick="{{goBoardT}}">Voir le classement</button><button class="btn btn-s" onClick="{{goCardsT}}">Mes cartes</button></div>
-</div>
-<div class="panel lg-play">
-<div class="lbl">{{playLblTop}}</div>
-<h2 class="h2">{{playTitle}}</h2>
-<p class="p">{{playTxt}}</p>
+<div class="panel lg-play jouer">
+<sc-if value="{{encOn}}" hint-placeholder-val="{{ false }}"><h2 class="h2">Votre carte est en cours</h2><p class="p">Trou {{encTrou}}. Votre mise est déjà prise : reprendre ne prélève rien.</p><button class="btn btn-p cardplay" onClick="{{encGo}}">Reprendre ma carte ▶︎</button></sc-if><sc-if value="{{encOff}}" hint-placeholder-val="{{ true }}"><h2 class="h2">{{playTitle}}</h2>
+<p class="p">{{playTxt}}<sc-if value="{{encoreJeu}}" hint-placeholder-val="{{ true }}"> <b>Votre meilleure carte du jour compte</b> (au net).</sc-if></p></sc-if>
 <sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-p" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
 <sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
 <sc-if value="{{showInBadge}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
 <sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
-<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button><sc-if value="{{abdOn}}" hint-placeholder-val="{{ true }}"><p class="p abdn">Sans carte déposée avant la fin du tour, vous êtes en abandon (ABD).</p></sc-if></sc-if>
-<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
-<p class="p muted sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
-<div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
+<sc-if value="{{jouOn}}" hint-placeholder-val="{{ false }}"><p class="p mise">Mise : <b class="gold nw">10 000 pts</b></p><div class="sold"><span>Votre solde</span><span><b>{{soldAv}}</b> <span aria-hidden="true">→</span> <b class="ap">{{soldAp}}</b></span></div><sc-if value="{{soldConv}}" hint-placeholder-val="{{ false }}"><p class="p sm-t">{{soldConvTxt}}</p></sc-if><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button><p class="p muted sm-t">Rien n’est prélevé avant votre accord, à la table. Vos jetons restants sont recrédités à la fin.</p></sc-if><sc-if value="{{abdOn}}" hint-placeholder-val="{{ true }}"><p class="p abdn">Sans carte déposée avant la fin du tour, vous êtes en abandon (ABD).</p></sc-if>
+<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le bloc TEST en bas de la page.</p><p class="p mise">Mise : <b class="gold nw">10 000 pts</b> par carte, avec votre accord.</p></sc-if>
+</div>
+<div class="panel lg-sit">
+<div class="lbl">Ma situation</div>
+<div class="sit"><div class="big silv">{{sitPos}}</div><div><div class="sport tot">{{sitTot}}</div><div class="muted sm-t">total net</div></div></div>
+<p class="p">{{sitTxt}}</p>
+<sc-if value="{{hasSitCut}}" hint-placeholder-val="{{ true }}"><p class="p orange">{{sitCut}}</p></sc-if>
+<div class="row-w"><button class="btn btn-s" onClick="{{goBoardT}}">Voir le classement</button><button class="btn btn-s" onClick="{{goCardsT}}">Mes cartes</button><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </div>
 </section>
-<section class="panel fvblk"><div class="lbl fvl">★ Mes favoris dans ce tournoi</div><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><div class="ivz"><sc-if value="{{ivCan}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-s ivgo" onClick="{{ivToggle}}" aria-expanded="{{ivOpen}}">{{ivToggleLbl}}</button></div></sc-if><sc-if value="{{ivNotIn}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivNotInTxt}}</p></sc-if><sc-if value="{{ivClosed}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivClosedTxt}}</p></sc-if><sc-if value="{{ivOpen}}" hint-placeholder-val="{{ false }}"><div class="ivp"><p class="p sm-t ivu">{{ivUntil}}</p><sc-if value="{{ivNone}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{ivNoneTxt}}</p></sc-if><sc-if value="{{ivHasRows}}" hint-placeholder-val="{{ true }}"><div class="ivl"><sc-for list="{{ivRows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span class="ivn"><span class="fvs" aria-hidden="true">★</span>{{r.name}}</span><span class="ivw">{{r.note}}</span><sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s ivb" onClick="{{r.go}}" aria-label="{{r.lbl}}">Prévenir</button></sc-if></div></sc-for></div></sc-if><sc-if value="{{ivAllOn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn ivall" onClick="{{ivAll}}">{{ivAllLbl}}</button></div></sc-if><sc-if value="{{ivHasMsg}}" hint-placeholder-val="{{ false }}"><p class="{{ivMsgCls}}" role="status">{{ivMsg}}</p></sc-if><div class="ivsh"><span class="ivst">Partager le lien du tournoi</span><a class="btn btn-s" href="{{ivWa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="{{ivSms}}">SMS</a></div></div></sc-if></div><p class="p muted sm-t">{{favSentence}}</p></section>
+<section class="panel fvblk"><button class="pli fvl" onClick="{{plT_fav}}" aria-expanded="{{plA_fav}}"><b>★ Mes favoris dans ce tournoi ({{favNb}})</b><i aria-hidden="true">{{plC_fav}}</i></button><sc-if value="{{pl_fav}}" hint-placeholder-val="{{ false }}"><div class="pli-c"><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><div class="ivz"><sc-if value="{{ivCan}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-s ivgo" onClick="{{ivToggle}}" aria-expanded="{{ivOpen}}">{{ivToggleLbl}}</button></div></sc-if><sc-if value="{{ivNotIn}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivNotInTxt}}</p></sc-if><sc-if value="{{ivClosed}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivClosedTxt}}</p></sc-if><sc-if value="{{ivOpen}}" hint-placeholder-val="{{ false }}"><div class="ivp"><p class="p sm-t ivu">{{ivUntil}}</p><sc-if value="{{ivNone}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{ivNoneTxt}}</p></sc-if><sc-if value="{{ivHasRows}}" hint-placeholder-val="{{ true }}"><div class="ivl"><sc-for list="{{ivRows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span class="ivn"><span class="fvs" aria-hidden="true">★</span>{{r.name}}</span><span class="ivw">{{r.note}}</span><sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s ivb" onClick="{{r.go}}" aria-label="{{r.lbl}}">Prévenir</button></sc-if></div></sc-for></div></sc-if><sc-if value="{{ivAllOn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn ivall" onClick="{{ivAll}}">{{ivAllLbl}}</button></div></sc-if><sc-if value="{{ivHasMsg}}" hint-placeholder-val="{{ false }}"><p class="{{ivMsgCls}}" role="status">{{ivMsg}}</p></sc-if><div class="ivsh"><span class="ivst">Partager le lien du tournoi</span><a class="btn btn-s" href="{{ivWa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="{{ivSms}}">SMS</a></div></div></sc-if></div></div></sc-if></section>
 </sc-if>
 
 <sc-if value="{{tabBoard}}" hint-placeholder-val="{{ false }}">
@@ -745,7 +809,16 @@ a.me:hover{background:#ffd16614}
 <div class="lbl">Règlement des tournois de league</div>
 <h2 class="h2">Les règles du tournoi</h2>
 <ul class="rules5"><sc-for list="{{rules}}" as="r" hint-placeholder-count="8"><li><b>{{r.k}}</b><span>{{r.v}}</span></li></sc-for></ul>
+<p class="p sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
 <sc-if value="{{hasExtra}}" hint-placeholder-val="{{ false }}"><p class="note sm-t">Règlement du golf : {{t.rules}}</p></sc-if>
+</section>
+<section class="panel">
+<div class="lbl">Dotation du golf · {{t.name}}</div>
+<h2 class="h2">{{t.rewardTxt}}</h2>
+<ul class="lots"><sc-for list="{{lots}}" as="x" hint-placeholder-count="4"><li><b>{{x.r}}</b>{{x.lot}}</li></sc-for></ul>
+<sc-if value="{{hasDraw}}" hint-placeholder-val="{{ false }}"><div class="lbl">Tirage au sort</div><ul class="lots"><sc-for list="{{drawLots}}" as="x" hint-placeholder-count="1"><li><b>Tirage</b>{{x.lot}}</li></sc-for></ul>
+<p class="p sm-t">Tiré au sort par le jeu à la fin du tournoi, parmi les joueurs qui ont joué tous les tours et n’ont pas de lot au classement (pas de cumul). Tirage enregistré et affiché à tous les inscrits.</p></sc-if>
+<p class="note sm-t">Lots offerts par le golf et contrôlés par Greencut avant la publication du tournoi. Un lot ne se partage pas : les égalités sont départagées jusqu’à l’heure de dépôt de la carte. Aucune valeur en euros ; retrait au golf sur présentation de votre carte LeClub Golf. Aucun point à gagner, sauf si Greencut active une dotation en points pour ce tournoi.</p>
 </section>
 <section class="panel">
 <div class="lbl">Le parcours</div>
@@ -782,20 +855,30 @@ a.me:hover{background:#ffd16614}
 </section>
 </sc-if>
 </sc-if>
+<section class="clock gctest" aria-label="Bloc de test (testeurs uniquement)"><button class="tst-h" onClick="{{testTap}}" aria-expanded="{{testAria}}"><b>TEST · testeurs uniquement</b><span>{{testLbl2}}</span></button><sc-if value="{{testOuvert}}" hint-placeholder-val="{{ false }}"><p class="clk-day p">{{testDay}}</p>
+<p class="clk-p">Version de démonstration : les leagues, leurs membres et leurs tournois sont simulés, tout reste sur cet appareil. Dans la vraie version, c’est le golf qui valide ou refuse les demandes depuis son espace de gestion. Les dates des tournois partent du jour de votre visite ; elles se figent dès que vous vous inscrivez.</p>
+<div class="clk-b">
+<sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}"><button class="btn btn-clk" onClick="{{testValidate}}">Le golf valide ma demande</button><button class="btn btn-s sm" onClick="{{testRefuse}}">Le golf refuse ma demande</button></sc-if>
+<sc-if value="{{askReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Effacer vos demandes, adhésions et inscriptions ?</span><button class="btn btn-s sm" onClick="{{reset}}">Oui, tout effacer</button><button class="btn btn-s sm" onClick="{{noReset}}">Non</button></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><span class="clk-day">{{phaseTxt}}</span><sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-clk" onClick="{{clkAdvance}}">{{nextLbl}}</button></sc-if><sc-if value="{{askTReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Remettre le tournoi avant le tour 1 ?</span><button class="btn btn-s sm" onClick="{{tReset}}">Oui, recommencer</button><button class="btn btn-s sm" onClick="{{noTReset}}">Non</button></sc-if><button class="lnk clk-t" onClick="{{wantTReset}}">Recommencer le tournoi</button></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button><button class="btn btn-s sm fvdemo ivdemo" onClick="{{ivDemo}}">✉ Simuler une invitation reçue</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
+</div>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="clk-msg" role="status"><sc-for list="{{msg}}" as="x" hint-placeholder-count="1"><div>{{x.m}}</div></sc-for></div></sc-if>
+</sc-if></section>
 </main>
-<sc-if value="{{showPlayBar}}" hint-placeholder-val="{{ true }}"><div class="playbar"><button class="btn btn-p" onClick="{{playCard}}">{{playLbl}} ▶︎</button></div></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><nav class="tabbar" aria-label="Rubriques de la league"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></nav></sc-if>
+<nav class="bnav {{nvBasCls}}" aria-label="Menu du bas"><a class="bn {{nvM}}" href="{{modeHref2}}" aria-current="{{nvMc}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Mode de jeu</span></a><a class="bn {{nvF}}" href="{{favHref}}" onClick="{{nvGoF}}" aria-current="{{nvFc}}" data-ici="1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg><span>Favoris</span></a><sc-if value="{{nvPlayOn}}" hint-placeholder-val="{{ true }}"><button class="bn bplay {{nvPlayCls}}" onClick="{{nvPlay}}" aria-disabled="{{nvPlayOff}}"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span>{{nvPlayLbl}}</span></button></sc-if><a class="bn {{nvA}}" href="{{learnHref}}" aria-current="{{nvAc}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11.5V16c2.5 2.3 7.500 2.300 10 0v-4.500"/></svg><span>Apprendre</span></a><a class="bn {{nvP}}" href="{{profilHref}}" onClick="{{nvGoP}}" aria-current="{{nvPc}}" data-ici="1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg><span>Profil</span></a></nav>
+<sc-if value="{{nvWhyOn}}" hint-placeholder-val="{{ false }}"><div class="nv-scrim" onClick="{{nvWhyX}}"></div><div class="nv-fen" role="dialog" aria-modal="true" aria-label="Rien à jouer pour l’instant"><p>{{nvWhy}}</p><button class="nv-go" onClick="{{nvWhyGo}}">{{nvWhyLbl}} ▶︎</button><button class="nv-x" onClick="{{nvWhyX}}">Fermer</button></div></sc-if>
+<sc-if value="{{nvOccOn}}" hint-placeholder-val="{{ false }}"><div class="nv-scrim" onClick="{{nvOccX}}"></div><div class="nv-fen" role="dialog" aria-modal="true" aria-label="Partie déjà en cours"><p>{{nvOccTxt}}</p><button class="nv-go jeu" onClick="{{nvOccGo}}">{{nvOccLbl}} ▶︎</button><sc-if value="{{nvOcc2}}" hint-placeholder-val="{{ false }}"><button class="nv-x" onClick="{{nvOccGo2}}">{{nvOccLbl2}}</button></sc-if><button class="nv-x" onClick="{{nvOccX}}">Fermer</button></div></sc-if>
 </div>
 </script>
 <script id="th" type="text/plain">
 
 <div class="gc gt lt">
-<header class="hdr">
-<a class="back" href="{{backHref}}" onClick="{{backGo}}" aria-label="{{backAria}}">←<span class="bl">&nbsp;{{backLbl}}</span></a>
-<button class="logo" onClick="{{goList}}" aria-label="Accueil du League Tour">LEAGUE <span class="t">TOUR</span></button>
-<nav class="nav" aria-label="League Tour"><sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="{{n.cls}}" onClick="{{n.go}}">{{n.label}}</button></sc-for></nav>
-<a class="me" href="{{profilHref}}" title="Ouvrir mon profil" aria-label="Mon profil : {{pseudo}}"><span class="av">{{initials}}</span><span class="mew"><span class="mename">{{pseudo}}</span><span class="muted mesub">Solde : <b class="gold">{{solde}}</b></span></span></a>
-<button class="mnb" onClick="{{toggleMenu}}" aria-label="Ouvrir le menu général" title="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<header class="hdr"><button class="logo" onClick="{{goList}}" aria-label="Accueil du League Tour">LEAGUE <span class="t">TOUR</span></button>
+<nav class="hnav" aria-label="Navigation principale"><a class="hn {{nvM}}" href="{{modeHref2}}" aria-current="{{nvMc}}">Mode de jeu</a><a class="hn {{nvF}}" href="{{favHref}}" onClick="{{nvGoF}}" aria-current="{{nvFc}}" data-ici="1">Mes favoris</a><a class="hn {{nvA}}" href="{{learnHref}}" aria-current="{{nvAc}}">Apprendre</a><a class="hn {{nvP}}" href="{{profilHref}}" onClick="{{nvGoP}}" aria-current="{{nvPc}}" data-ici="1">Mon profil</a></nav>
+<sc-if value="{{nvPlayOn}}" hint-placeholder-val="{{ true }}"><button class="hplay {{nvPlayCls}}" onClick="{{nvPlay}}" aria-disabled="{{nvPlayOff}}">{{nvPlayLbl}} ▶︎</button></sc-if>
+<a class="me" href="{{profilHref}}" onClick="{{nvGoP}}" data-ici="1" title="Ouvrir mon profil" aria-label="Mon profil : {{nvPseudo}}"><span class="mew"><span class="mename">{{nvPseudo}}</span><span class="muted mesub">Solde : <b class="gold">{{nvSolde}}</b></span></span><span class="av">{{initials}}</span></a>
+<button class="mnb" onClick="{{toggleMenu}}" aria-label="Ouvrir le menu général" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div class="gm-scrim" onClick="{{closeMenu}}"></div>
 <nav class="gm" aria-label="Menu général">
@@ -807,43 +890,35 @@ a.me:hover{background:#ffd16614}
 <a class="gm-i gm-t" href="{{tourHref2}}"><b>Greencut Tour</b><small>Le tournoi de la semaine</small></a>
 <a class="gm-i gm-lg" href="{{leagueHref2}}"><b>League Tour <sc-if value="{{hasLeagueNotif}}" hint-placeholder-val="{{ false }}"><span class="new" aria-label="Nouveau">{{leagueNotif}}</span></sc-if></b><small>Les tournois de votre golf</small></a>
 <a class="gm-i" href="{{learnHref}}"><b>Apprendre à jouer</b><small>Les règles pas à pas</small></a>
+<sc-if value="{{vmOn}}" hint-placeholder-val="{{ false }}"><button class="gm-i gm-v" id="gc-switch" onClick="{{vmGo}}"><b>{{vmLbl}}</b></button></sc-if>
 </div>
 </nav></sc-if>
 <sc-if value="{{invOn}}" hint-placeholder-val="{{ false }}"><div class="ivbar" role="status"><div class="ivbt"><span class="ivi" aria-hidden="true">✉</span><b>{{invTxt}}</b></div><sc-if value="{{invHasSub}}" hint-placeholder-val="{{ false }}"><p class="ivbs">{{invSub}}</p></sc-if><div class="ivba"><button class="btn btn-s ivsee" onClick="{{invSee}}">Voir le tournoi ▶︎</button><button class="btn btn-s ivlater" onClick="{{invLater}}">Plus tard</button></div></div></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><nav class="nav" aria-label="Rubriques de la league"><sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button class="{{n.cls}}" onClick="{{n.go}}" aria-current="{{n.cur}}">{{n.label}}</button></sc-for></nav>
+<div class="gtabs"><nav class="tabbar" aria-label="Rubriques de la league"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.go}}" aria-current="{{t.cur}}">{{t.label}}</button></sc-for><button class="{{infCls}}" onClick="{{infTap}}" aria-expanded="{{infAria}}" aria-haspopup="true">Infos ▾</button></nav><sc-if value="{{infOn}}" hint-placeholder-val="{{ false }}"><div class="infos"><sc-for list="{{infos}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.go}}" aria-current="{{t.cur}}">{{t.label}}</button></sc-for></div></sc-if></div>
+</sc-if><sc-if value="{{ecOn}}" hint-placeholder-val="{{ false }}"><div class="nv-ec" role="region" aria-label="Partie en cours"><sc-for list="{{ecs}}" as="p" hint-placeholder-count="1"><div class="ecl"><span class="ect"><b>{{p.nom}} en cours</b> · trou {{p.trou}}</span><button class="ecb" onClick="{{p.go}}">{{p.lbl}} ▶︎</button></div></sc-for></div></sc-if>
 <sc-if value="{{inLeague}}" hint-placeholder-val="{{ false }}"><div class="lg-ban"><span class="nm">{{lgName}}</span><span class="sub">{{lgMeta}}</span></div></sc-if>
 <main class="gt-main">
-<section class="clock" aria-label="Boutons de test (testeurs uniquement)">
-<div class="clk-h"><span class="clk-tag">TEST · TESTEURS UNIQUEMENT</span><span class="clk-day">{{testDay}}</span></div>
-<p class="clk-p">Version de démonstration : les leagues, leurs membres et leurs tournois sont simulés, tout reste sur cet appareil. Dans la vraie version, c’est le golf qui valide ou refuse les demandes depuis son espace de gestion. Les dates des tournois partent du jour de votre visite ; elles se figent dès que vous vous inscrivez.</p>
-<div class="clk-b">
-<sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}"><button class="btn btn-clk" onClick="{{testValidate}}">Le golf valide ma demande</button><button class="btn btn-s sm" onClick="{{testRefuse}}">Le golf refuse ma demande</button></sc-if>
-<sc-if value="{{askReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Effacer vos demandes, adhésions et inscriptions ?</span><button class="btn btn-s sm" onClick="{{reset}}">Oui, tout effacer</button><button class="btn btn-s sm" onClick="{{noReset}}">Non</button></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><span class="clk-day">{{phaseTxt}}</span><sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-clk" onClick="{{clkAdvance}}">{{nextLbl}}</button></sc-if><sc-if value="{{askTReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Remettre le tournoi avant le tour 1 ?</span><button class="btn btn-s sm" onClick="{{tReset}}">Oui, recommencer</button><button class="btn btn-s sm" onClick="{{noTReset}}">Non</button></sc-if><button class="lnk clk-t" onClick="{{wantTReset}}">Recommencer le tournoi</button></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button><button class="btn btn-s sm fvdemo ivdemo" onClick="{{ivDemo}}">✉ Simuler une invitation reçue</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
-</div>
+<sc-if value="{{dateTest}}" hint-placeholder-val="{{ false }}"><p class="tdate">Date de test : {{dateTestTxt}}</p></sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="clk-msg" role="status"><sc-for list="{{msg}}" as="x" hint-placeholder-count="1"><div>{{x.m}}</div></sc-for></div></sc-if>
-</section>
-
 <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
-<section class="panel hero">
-<h1 class="h1">League Tour</h1>
-<p class="sent"><b>Les tournois de votre golf</b>, entre membres du golf, avec des lots offerts par le golf.</p>
-<div class="steps3"><sc-for list="{{steps}}" as="st" hint-placeholder-count="3"><div class="step"><span class="badge">{{st.n}}</span><span>{{st.t}}</span></div></sc-for></div>
+<section class="intro">
+<h1 class="h1">Les tournois de votre golf</h1>
+<p class="p">Entre membres du golf, avec des lots offerts par le golf. Choisissez la league de votre golf, puis demandez à la rejoindre.</p>
+<div class="s3" aria-label="Comment ça marche"><span><b>1 ·</b> Je demande</span><span><b>2 ·</b> Le golf valide</span><span><b>3 ·</b> Je joue</span></div>
 </section>
-<section class="panel">
+<sc-if value="{{hasMine}}" hint-placeholder-val="{{ false }}"><section class="panel miennes">
 <div class="lbl">Mes leagues</div>
-<sc-if value="{{noMine}}" hint-placeholder-val="{{ true }}"><p class="p muted">Vous n’êtes membre d’aucune league pour l’instant. Choisissez la league de votre golf ci-dessous, puis demandez à la rejoindre.</p></sc-if>
 <ul class="mlist"><sc-for list="{{mine}}" as="m" hint-placeholder-count="1"><li class="mrow"><span><b>{{m.name}}</b> <sc-if value="{{m.isNew}}" hint-placeholder-val="{{ false }}"><span class="new">Nouveau</span></sc-if><br><span class="muted sm-t">{{m.note}}</span></span><span class="row-w"><span class="st {{m.stCls}}">{{m.stLbl}}</span><button class="btn btn-g sm" onClick="{{m.open}}">{{m.btn}}</button></span></li></sc-for></ul>
-</section>
-<section class="panel">
-<div class="bhead"><h2 class="h2">Leagues actives</h2><span class="muted sm-t">avec un tournoi en cours ou à venir</span></div>
+</section></sc-if>
+<section class="toutes" aria-label="Leagues actives">
 <div class="srch"><input type="search" aria-label="Rechercher une league par golf ou par ville" placeholder="Rechercher un golf ou une ville" value="{{q}}" onInput="{{onQ}}"></div>
 <sc-if value="{{noLeague}}" hint-placeholder-val="{{ false }}"><p class="note">Aucune league n’a de tournoi en ce moment. Votre golf n’a pas encore de league ? Parlez-en à l’accueil de votre golf.</p></sc-if>
 <div class="lcards"><sc-for list="{{leagues}}" as="l" hint-placeholder-count="3"><article class="{{l.box}}">
 <div class="row-w"><span class="st {{l.stCls}}">{{l.stLbl}}</span><sc-if value="{{l.mineGolf}}" hint-placeholder-val="{{ false }}"><span class="st st-n">Mon golf</span></sc-if><sc-if value="{{l.isNew}}" hint-placeholder-val="{{ false }}"><span class="new">Nouveau</span></sc-if></div>
 <h3 class="h3">{{l.name}}</h3>
 <div class="lmeta">{{l.meta}}</div>
-<div class="lnext"><span class="lbl">Prochain tournoi</span><b>{{l.tName}}</b><span class="sm-t">{{l.tWhen}}</span><span class="pl {{l.plCls}}">{{l.places}}</span><span class="sm-t silver">Lots offerts par le golf · {{l.reward}}</span></div>
+<div class="lnext"><b>{{l.tName}} · <span class="nw">{{l.tWhen}}</span></b><span class="pl {{l.plCls}}">{{l.places}}</span></div>
 <button class="btn btn-g" onClick="{{l.open}}">{{l.btn}}</button>
 </article></sc-for></div>
 </section>
@@ -855,6 +930,7 @@ a.me:hover{background:#ffd16614}
 <p class="p">{{lgWord}}</p>
 <div class="lmeta">{{lgMeta}}</div>
 <sc-if value="{{isRefused}}" hint-placeholder-val="{{ false }}"><p class="warn"><b>Le golf n’a pas validé votre demande.</b> {{refusedTxt}}</p></sc-if>
+<div class="row-w"><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </section>
 <section class="grid2">
 <div class="panel">
@@ -885,7 +961,7 @@ a.me:hover{background:#ffd16614}
 <h1 class="h2">{{lgName}}</h1>
 <p class="ok3">Votre demande a été envoyée au {{lgGolf}} pour validation. Vous recevrez un message dès que le golf l’aura validée.</p>
 <p class="p muted sm-t">En attendant, vous pouvez continuer à jouer des parties classiques et le Greencut Tour.</p>
-<div class="row-w"><button class="btn btn-s" onClick="{{cancelJoin}}">Annuler ma demande</button></div>
+<div class="row-w"><button class="btn btn-s" onClick="{{cancelJoin}}">Annuler ma demande</button><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </section>
 <section class="panel">
 <div class="lbl">Prochain tournoi de la league</div>
@@ -901,19 +977,18 @@ a.me:hover{background:#ffd16614}
 <h1 class="h2">Bienvenue dans la {{lgName}}</h1>
 <p class="p">Bonne nouvelle : le {{lgGolf}} a validé votre demande. Trois choses à savoir :</p>
 <div class="steps3"><div class="step"><span class="badge">1</span><span>Les tournois sont ceux du golf : au plus un par semaine, sur son parcours ({{lgCourse}}).</span></div><div class="step"><span class="badge">2</span><span>Chaque carte engage une mise de 10 000 pts, avec votre accord ; vos jetons restants sont recrédités.</span></div><div class="step"><span class="badge">3</span><span>Les lots sont offerts par le golf et se retirent au golf sur présentation de votre carte LeClub Golf.</span></div></div>
-<div class="row-w"><button class="btn btn-g" onClick="{{enterLeague}}">Entrer dans la league</button></div>
+<div class="row-w"><button class="btn btn-g" onClick="{{enterLeague}}">Entrer dans la league</button><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </section>
 </sc-if>
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{tabTours}}" hint-placeholder-val="{{ true }}">
 <section class="panel hero lg-hero">
-<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><span class="muted sm-t">Tournoi de la {{lgName}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
+<div class="row-w"><span class="{{stLg.cls}}" role="status"><span class="dot" aria-hidden="true"></span>{{stLg.txt}}</span><sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><span class="pl {{tPlCls}}">{{t.placesTxt}}</span></sc-if></div>
 <h1 class="h1">{{t.name}}</h1>
-<div class="row-w"><span class="muted">organisé par</span><span class="lgmark"><b>{{lgGolf}}</b><i>lots offerts par le golf</i></span></div>
-<p class="muted lead">{{t.dates}} · {{t.roundsTxt}}. Vous jouez sur le parcours du golf : <b class="hi">{{lgCourse}}</b>.</p>
-<div class="days"><sc-for list="{{lgDays}}" as="d" hint-placeholder-count="4"><div class="{{d.box}}"><div class="lbl">{{d.d}}</div><div class="sport dr">{{d.r}}</div><div class="drow"><span class="chip {{d.cls}}">{{d.state}}</span><span class="muted sm-t">{{d.who}}</span></div><div class="silv sm-t dm">{{d.mine}}</div></div><sc-if value="{{d.cut}}" hint-placeholder-val="{{ false }}"><div class="cutm"><span class="sport orange">CUT</span><span class="orange sm-t">{{d.top}}</span></div></sc-if></sc-for></div>
-<p class="p sm-t muted">{{t.cutTxt}} {{t.closeTxt}} · {{t.rewardTxt}}.</p>
+<p class="muted lead">Organisé par : <b class="hi">{{lgGolf}}</b> · lots offerts par le golf · <b class="hi">{{lgCourse}}</b></p>
+<div class="days {{daysCls}}"><sc-for list="{{lgDays}}" as="d" hint-placeholder-count="4"><div class="{{d.box}}"><div class="lbl">{{d.d}}</div><div class="sport dr">{{d.r}}</div><div class="drow"><span class="chip {{d.cls}}">{{d.state}}</span><span class="muted sm-t who">{{d.who}}</span></div><div class="silv sm-t dm">{{d.mine}}</div></div><sc-if value="{{d.cut}}" hint-placeholder-val="{{ false }}"><div class="cutm"><span class="sport orange">CUT</span><span class="orange sm-t">{{d.top}}</span></div></sc-if></sc-for></div>
+<p class="p sm-t muted">{{t.cutTxt}} {{t.closeTxt}}</p>
 </section>
 <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}"><section class="panel res-p">
 <div class="lbl">Résultats · {{t.name}}</div>
@@ -924,29 +999,26 @@ a.me:hover{background:#ffd16614}
 <p class="note sm-t">Lots à retirer au golf sur présentation de votre carte LeClub Golf. Aucun point à gagner.</p>
 </section></sc-if>
 <section class="grid2">
-<div class="panel lg-sit">
-<div class="lbl">Ma situation</div>
-<div class="sit"><div class="big silv">{{sitPos}}</div><div><div class="sport tot">{{sitTot}}</div><div class="muted sm-t">total net</div></div></div>
-<p class="p">{{sitTxt}}</p>
-<sc-if value="{{hasSitCut}}" hint-placeholder-val="{{ true }}"><p class="p orange">{{sitCut}}</p></sc-if>
-<div class="row-w"><button class="btn btn-s" onClick="{{goBoardT}}">Voir le classement</button><button class="btn btn-s" onClick="{{goCardsT}}">Mes cartes</button></div>
-</div>
-<div class="panel lg-play">
-<div class="lbl">{{playLblTop}}</div>
-<h2 class="h2">{{playTitle}}</h2>
-<p class="p">{{playTxt}}</p>
+<div class="panel lg-play jouer">
+<sc-if value="{{encOn}}" hint-placeholder-val="{{ false }}"><h2 class="h2">Votre carte est en cours</h2><p class="p">Trou {{encTrou}}. Votre mise est déjà prise : reprendre ne prélève rien.</p><button class="btn btn-p cardplay" onClick="{{encGo}}">Reprendre ma carte ▶︎</button></sc-if><sc-if value="{{encOff}}" hint-placeholder-val="{{ true }}"><h2 class="h2">{{playTitle}}</h2>
+<p class="p">{{playTxt}}<sc-if value="{{encoreJeu}}" hint-placeholder-val="{{ true }}"> <b>Votre meilleure carte du jour compte</b> (au net).</sc-if></p></sc-if>
 <sc-if value="{{canReg}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-p" onClick="{{register}}">M’inscrire</button><span class="muted sm-t">Inscription gratuite · premier inscrit, premier servi</span></div></sc-if>
 <sc-if value="{{canWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn btn-g" onClick="{{register}}">Rejoindre la liste d’attente</button><span class="muted sm-t">{{waitInfo}}</span></div></sc-if>
 <sc-if value="{{showInBadge}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
 <sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
-<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button><sc-if value="{{abdOn}}" hint-placeholder-val="{{ true }}"><p class="p abdn">Sans carte déposée avant la fin du tour, vous êtes en abandon (ABD).</p></sc-if></sc-if>
-<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
-<p class="p muted sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
-<div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
+<sc-if value="{{jouOn}}" hint-placeholder-val="{{ false }}"><p class="p mise">Mise : <b class="gold nw">10 000 pts</b></p><div class="sold"><span>Votre solde</span><span><b>{{soldAv}}</b> <span aria-hidden="true">→</span> <b class="ap">{{soldAp}}</b></span></div><sc-if value="{{soldConv}}" hint-placeholder-val="{{ false }}"><p class="p sm-t">{{soldConvTxt}}</p></sc-if><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button><p class="p muted sm-t">Rien n’est prélevé avant votre accord, à la table. Vos jetons restants sont recrédités à la fin.</p></sc-if><sc-if value="{{abdOn}}" hint-placeholder-val="{{ true }}"><p class="p abdn">Sans carte déposée avant la fin du tour, vous êtes en abandon (ABD).</p></sc-if>
+<sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le bloc TEST en bas de la page.</p><p class="p mise">Mise : <b class="gold nw">10 000 pts</b> par carte, avec votre accord.</p></sc-if>
+</div>
+<div class="panel lg-sit">
+<div class="lbl">Ma situation</div>
+<div class="sit"><div class="big silv">{{sitPos}}</div><div><div class="sport tot">{{sitTot}}</div><div class="muted sm-t">total net</div></div></div>
+<p class="p">{{sitTxt}}</p>
+<sc-if value="{{hasSitCut}}" hint-placeholder-val="{{ true }}"><p class="p orange">{{sitCut}}</p></sc-if>
+<div class="row-w"><button class="btn btn-s" onClick="{{goBoardT}}">Voir le classement</button><button class="btn btn-s" onClick="{{goCardsT}}">Mes cartes</button><button class="btn btn-s" onClick="{{goList}}">Mes leagues</button></div>
 </div>
 </section>
-<section class="panel fvblk"><div class="lbl fvl">★ Mes favoris dans ce tournoi</div><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><div class="ivz"><sc-if value="{{ivCan}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-s ivgo" onClick="{{ivToggle}}" aria-expanded="{{ivOpen}}">{{ivToggleLbl}}</button></div></sc-if><sc-if value="{{ivNotIn}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivNotInTxt}}</p></sc-if><sc-if value="{{ivClosed}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivClosedTxt}}</p></sc-if><sc-if value="{{ivOpen}}" hint-placeholder-val="{{ false }}"><div class="ivp"><p class="p sm-t ivu">{{ivUntil}}</p><sc-if value="{{ivNone}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{ivNoneTxt}}</p></sc-if><sc-if value="{{ivHasRows}}" hint-placeholder-val="{{ true }}"><div class="ivl"><sc-for list="{{ivRows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span class="ivn"><span class="fvs" aria-hidden="true">★</span>{{r.name}}</span><span class="ivw">{{r.note}}</span><sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s ivb" onClick="{{r.go}}" aria-label="{{r.lbl}}">Prévenir</button></sc-if></div></sc-for></div></sc-if><sc-if value="{{ivAllOn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn ivall" onClick="{{ivAll}}">{{ivAllLbl}}</button></div></sc-if><sc-if value="{{ivHasMsg}}" hint-placeholder-val="{{ false }}"><p class="{{ivMsgCls}}" role="status">{{ivMsg}}</p></sc-if><div class="ivsh"><span class="ivst">Partager le lien du tournoi</span><a class="btn btn-s" href="{{ivWa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="{{ivSms}}">SMS</a></div></div></sc-if></div><p class="p muted sm-t">{{favSentence}}</p></section>
+<section class="panel fvblk"><button class="pli fvl" onClick="{{plT_fav}}" aria-expanded="{{plA_fav}}"><b>★ Mes favoris dans ce tournoi ({{favNb}})</b><i aria-hidden="true">{{plC_fav}}</i></button><sc-if value="{{pl_fav}}" hint-placeholder-val="{{ false }}"><div class="pli-c"><sc-if value="{{hasFavIn}}" hint-placeholder-val="{{ false }}"><div class="fvin"><sc-for list="{{favIn}}" as="x" hint-placeholder-count="2"><div class="fvi"><span class="fvs" aria-hidden="true">★</span><span class="fvt">{{x.txt}}</span></div></sc-for></div><div class="row-w"><button class="btn btn-s" onClick="{{goFavBoard}}">Classement de mes favoris</button></div></sc-if><sc-if value="{{noFavIn}}" hint-placeholder-val="{{ true }}"><p class="p muted">{{favInTxt}}</p><div class="row-w"><a class="btn btn-s" href="{{favHref}}">Mes favoris ★</a></div></sc-if><div class="ivz"><sc-if value="{{ivCan}}" hint-placeholder-val="{{ true }}"><div class="row-w"><button class="btn btn-s ivgo" onClick="{{ivToggle}}" aria-expanded="{{ivOpen}}">{{ivToggleLbl}}</button></div></sc-if><sc-if value="{{ivNotIn}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivNotInTxt}}</p></sc-if><sc-if value="{{ivClosed}}" hint-placeholder-val="{{ false }}"><p class="p muted sm-t">{{ivClosedTxt}}</p></sc-if><sc-if value="{{ivOpen}}" hint-placeholder-val="{{ false }}"><div class="ivp"><p class="p sm-t ivu">{{ivUntil}}</p><sc-if value="{{ivNone}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{ivNoneTxt}}</p></sc-if><sc-if value="{{ivHasRows}}" hint-placeholder-val="{{ true }}"><div class="ivl"><sc-for list="{{ivRows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span class="ivn"><span class="fvs" aria-hidden="true">★</span>{{r.name}}</span><span class="ivw">{{r.note}}</span><sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s ivb" onClick="{{r.go}}" aria-label="{{r.lbl}}">Prévenir</button></sc-if></div></sc-for></div></sc-if><sc-if value="{{ivAllOn}}" hint-placeholder-val="{{ false }}"><div class="row-w"><button class="btn ivall" onClick="{{ivAll}}">{{ivAllLbl}}</button></div></sc-if><sc-if value="{{ivHasMsg}}" hint-placeholder-val="{{ false }}"><p class="{{ivMsgCls}}" role="status">{{ivMsg}}</p></sc-if><div class="ivsh"><span class="ivst">Partager le lien du tournoi</span><a class="btn btn-s" href="{{ivWa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-s" href="{{ivSms}}">SMS</a></div></div></sc-if></div></div></sc-if></section>
 </sc-if>
 
 <sc-if value="{{tabBoard}}" hint-placeholder-val="{{ false }}">
@@ -972,7 +1044,16 @@ a.me:hover{background:#ffd16614}
 <div class="lbl">Règlement des tournois de league</div>
 <h2 class="h2">Les règles du tournoi</h2>
 <ul class="rules5"><sc-for list="{{rules}}" as="r" hint-placeholder-count="8"><li><b>{{r.k}}</b><span>{{r.v}}</span></li></sc-for></ul>
+<p class="p sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
 <sc-if value="{{hasExtra}}" hint-placeholder-val="{{ false }}"><p class="note sm-t">Règlement du golf : {{t.rules}}</p></sc-if>
+</section>
+<section class="panel">
+<div class="lbl">Dotation du golf · {{t.name}}</div>
+<h2 class="h2">{{t.rewardTxt}}</h2>
+<ul class="lots"><sc-for list="{{lots}}" as="x" hint-placeholder-count="4"><li><b>{{x.r}}</b>{{x.lot}}</li></sc-for></ul>
+<sc-if value="{{hasDraw}}" hint-placeholder-val="{{ false }}"><div class="lbl">Tirage au sort</div><ul class="lots"><sc-for list="{{drawLots}}" as="x" hint-placeholder-count="1"><li><b>Tirage</b>{{x.lot}}</li></sc-for></ul>
+<p class="p sm-t">Tiré au sort par le jeu à la fin du tournoi, parmi les joueurs qui ont joué tous les tours et n’ont pas de lot au classement (pas de cumul). Tirage enregistré et affiché à tous les inscrits.</p></sc-if>
+<p class="note sm-t">Lots offerts par le golf et contrôlés par Greencut avant la publication du tournoi. Un lot ne se partage pas : les égalités sont départagées jusqu’à l’heure de dépôt de la carte. Aucune valeur en euros ; retrait au golf sur présentation de votre carte LeClub Golf. Aucun point à gagner, sauf si Greencut active une dotation en points pour ce tournoi.</p>
 </section>
 <section class="panel">
 <div class="lbl">Le parcours</div>
@@ -1009,9 +1090,20 @@ a.me:hover{background:#ffd16614}
 </section>
 </sc-if>
 </sc-if>
+<section class="clock gctest" aria-label="Bloc de test (testeurs uniquement)"><button class="tst-h" onClick="{{testTap}}" aria-expanded="{{testAria}}"><b>TEST · testeurs uniquement</b><span>{{testLbl2}}</span></button><sc-if value="{{testOuvert}}" hint-placeholder-val="{{ false }}"><p class="clk-day p">{{testDay}}</p>
+<p class="clk-p">Version de démonstration : les leagues, leurs membres et leurs tournois sont simulés, tout reste sur cet appareil. Dans la vraie version, c’est le golf qui valide ou refuse les demandes depuis son espace de gestion. Les dates des tournois partent du jour de votre visite ; elles se figent dès que vous vous inscrivez.</p>
+<div class="clk-b">
+<sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}"><button class="btn btn-clk" onClick="{{testValidate}}">Le golf valide ma demande</button><button class="btn btn-s sm" onClick="{{testRefuse}}">Le golf refuse ma demande</button></sc-if>
+<sc-if value="{{askReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Effacer vos demandes, adhésions et inscriptions ?</span><button class="btn btn-s sm" onClick="{{reset}}">Oui, tout effacer</button><button class="btn btn-s sm" onClick="{{noReset}}">Non</button></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><span class="clk-day">{{phaseTxt}}</span><sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="btn btn-clk" onClick="{{clkAdvance}}">{{nextLbl}}</button></sc-if><sc-if value="{{askTReset}}" hint-placeholder-val="{{ false }}"><span class="clk-q">Remettre le tournoi avant le tour 1 ?</span><button class="btn btn-s sm" onClick="{{tReset}}">Oui, recommencer</button><button class="btn btn-s sm" onClick="{{noTReset}}">Non</button></sc-if><button class="lnk clk-t" onClick="{{wantTReset}}">Recommencer le tournoi</button></sc-if>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm fvdemo" onClick="{{demoFav}}">☆ Ajouter 3 favoris de démonstration</button><button class="btn btn-s sm fvdemo ivdemo" onClick="{{ivDemo}}">✉ Simuler une invitation reçue</button></sc-if><button class="lnk clk-t" onClick="{{wantReset}}">Remettre les leagues à zéro</button>
+</div>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="clk-msg" role="status"><sc-for list="{{msg}}" as="x" hint-placeholder-count="1"><div>{{x.m}}</div></sc-for></div></sc-if>
+</sc-if></section>
 </main>
-<sc-if value="{{showPlayBar}}" hint-placeholder-val="{{ true }}"><div class="playbar"><button class="btn btn-p" onClick="{{playCard}}">{{playLbl}} ▶︎</button></div></sc-if>
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}"><nav class="tabbar" aria-label="Rubriques de la league"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></nav></sc-if>
+<nav class="bnav {{nvBasCls}}" aria-label="Menu du bas"><a class="bn {{nvM}}" href="{{modeHref2}}" aria-current="{{nvMc}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Mode de jeu</span></a><a class="bn {{nvF}}" href="{{favHref}}" onClick="{{nvGoF}}" aria-current="{{nvFc}}" data-ici="1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg><span>Favoris</span></a><sc-if value="{{nvPlayOn}}" hint-placeholder-val="{{ true }}"><button class="bn bplay {{nvPlayCls}}" onClick="{{nvPlay}}" aria-disabled="{{nvPlayOff}}"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span>{{nvPlayLbl}}</span></button></sc-if><a class="bn {{nvA}}" href="{{learnHref}}" aria-current="{{nvAc}}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11.5V16c2.5 2.3 7.500 2.300 10 0v-4.500"/></svg><span>Apprendre</span></a><a class="bn {{nvP}}" href="{{profilHref}}" onClick="{{nvGoP}}" aria-current="{{nvPc}}" data-ici="1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg><span>Profil</span></a></nav>
+<sc-if value="{{nvWhyOn}}" hint-placeholder-val="{{ false }}"><div class="nv-scrim" onClick="{{nvWhyX}}"></div><div class="nv-fen" role="dialog" aria-modal="true" aria-label="Rien à jouer pour l’instant"><p>{{nvWhy}}</p><button class="nv-go" onClick="{{nvWhyGo}}">{{nvWhyLbl}} ▶︎</button><button class="nv-x" onClick="{{nvWhyX}}">Fermer</button></div></sc-if>
+<sc-if value="{{nvOccOn}}" hint-placeholder-val="{{ false }}"><div class="nv-scrim" onClick="{{nvOccX}}"></div><div class="nv-fen" role="dialog" aria-modal="true" aria-label="Partie déjà en cours"><p>{{nvOccTxt}}</p><button class="nv-go jeu" onClick="{{nvOccGo}}">{{nvOccLbl}} ▶︎</button><sc-if value="{{nvOcc2}}" hint-placeholder-val="{{ false }}"><button class="nv-x" onClick="{{nvOccGo2}}">{{nvOccLbl2}}</button></sc-if><button class="nv-x" onClick="{{nvOccX}}">Fermer</button></div></sc-if>
 </div>
 </script>
 <script>
@@ -1031,19 +1123,9 @@ try { window.addEventListener('hashchange', () => { const m2 = /^#l=([a-z]+)(?:\
 }
 route(id, tab) { try { const h = id ? '#l=' + id + (tab && tab !== 'tours' ? '/' + tab : '') : ''; if ((window.location.hash || '') !== h) { history.replaceState(null, '', window.location.pathname + window.location.search + h); } window.scrollTo(0, 0); const el = document.querySelector('.gt-main'); if (el) { el.scrollTop = 0; } } catch (x) { /* rien */ } }
 open(id) { const L = GreencutEngine.league; const S = L.read(this.state.S, id); this.setState({ id, tab: 'tours', S, consent: false, msg: [], askLeave: false, askReset: false }); this.route(id, 'tours'); }
-// V79 : barre fixe « Jouer ma carte du tour N » (comme le mode tournoi, V51) : elle disparaît quand le bouton de l'encadré « Jouer pour le tournoi » est entièrement visible
-// et revient quand il est entièrement sorti de l'écran (pas de clignotement entre les deux)
-playBarWatch() { if (this._pbw || typeof document === 'undefined') { return; } this._pbw = true;
-  const check = () => { const b = document.querySelector('.cardplay'); const m = document.querySelector('.gt-main'); const seen = !!this.state.cardSeen;
-    if (!b || !m || !b.offsetParent) { if (seen) { this.setState({ cardSeen: false }); } return; }
-    const r = b.getBoundingClientRect(); const mr = m.getBoundingClientRect();
-    if (!seen && r.top >= mr.top && r.bottom <= mr.bottom) { this.setState({ cardSeen: true }); }
-    else if (seen && (r.top >= mr.bottom || r.bottom <= mr.top)) { this.setState({ cardSeen: false }); } };
-  let raf = 0; const later = () => { if (!raf) { raf = requestAnimationFrame(() => { raf = 0; check(); }); } };
-  document.addEventListener('scroll', later, true); window.addEventListener('resize', later); this._pbCheck = later; }
 renderVals() {
 if (!this._fw) { this._fw = GreencutEngine.fav.watch(() => this.setState({ favTick: Date.now() })); } // V80 : favoris en ligne à jour
-this.playBarWatch(); if (this._pbCheck) { setTimeout(this._pbCheck, 0); }
+GreencutEngine.nav.clavier();
 const s = this.state; const L = GreencutEngine.league; const S = s.S; const f = (n) => L.fmt(n); const set = (o) => () => this.setState(o);
 const goList = () => { this.setState({ id: '', msg: [], askLeave: false }); this.route('', ''); };
 const stOf = (st) => ({ member: ['Membre', 'st-m'], pending: ['Demande en attente', 'st-p'], refused: ['Demande non validée', 'st-r'], removed: ['Plus membre', 'st-r'], none: ['Non membre', 'st-n'] })[st] || ['Non membre', 'st-n'];
@@ -1056,17 +1138,17 @@ const LT = (l0) => { if (!l0) { return null; } const t0 = l0.tours[0]; const T =
 const mine = L.myLeagues(S).map((l) => { const st = L.status(S, l.id); const m = S.m[l.id]; const t = L.tour(S, l, l.tours[0]);
   return { name: l.name, stLbl: stOf(st)[0], stCls: stOf(st)[1], isNew: !!(m && m.notif), note: st === 'pending' ? 'Demande envoyée le ' + L.short(m.d) + ' · en attente du golf' : t.name + (t.inn ? ' · inscrit ✓' : (t.wait ? ' · liste d’attente' : ' · ' + t.placesTxt)), btn: st === 'member' ? 'Entrer' : 'Voir', open: () => this.open(l.id) }; });
 const leagues = L.list(S, s.q).map((l) => { const st = L.status(S, l.id); const t = L.tour(S, l, l.tours[0]); const m = S.m[l.id];
-  return { name: l.name, meta: meta(l), stLbl: stOf(st)[0], stCls: stOf(st)[1], mineGolf: l.golf === myGolf, isNew: !!(m && m.notif), box: 'lcard' + (st === 'member' ? ' mine' : ''),
-    tName: t.name, tWhen: t.dates + ' · ' + t.roundsTxt, places: t.placesTxt, plCls: t.full ? 'full' : (t.scarce ? 'scarce' : ''), reward: t.rewardTxt,
+  return { name: l.name, meta: l.city + ' · ' + l.members + ' membres', stLbl: stOf(st)[0], stCls: stOf(st)[1], mineGolf: l.golf === myGolf, isNew: !!(m && m.notif), box: 'lcard' + (st === 'member' ? ' mine' : ''),
+    tName: t.name, tWhen: t.dates, places: t.placesTxt, plCls: t.full ? 'full' : (t.scarce ? 'scarce' : ''), reward: t.rewardTxt,
     btn: st === 'member' ? 'Entrer dans la league' : (st === 'pending' ? 'Demande en attente' : 'Voir et rejoindre'), open: () => this.open(l.id) }; });
 // league
 const l = s.id ? L.get(s.id) : null; const st = l ? L.status(S, l.id) : 'none'; const m = l ? S.m[l.id] : null;
 const tt = l ? L.tour(S, l, l.tours[0]) : { days: [], lots: [], draw: [] }; const X = LT(l); const info = l ? GreencutEngine.courseInfo(l.course) : null;
 const isMember = !!l && st === 'member'; const welcome = isMember && !(m && m.seen);
 const scr = !l ? 'list' : (isMember ? (welcome ? 'welcome' : 'home') : (st === 'pending' ? 'pending' : 'join'));
-const goTab = (k) => () => { this.setState({ tab: k, askLeave: false }); this.route(s.id, k); };
-const tabs = [['tours', 'Tournois'], ['board', 'Classement'], ['rules', 'Règles'], ['purse', 'Dotation'], ['cards', 'Mes cartes']].map(([k, lb]) => ({ label: lb, cls: s.tab === k ? 'on' : '', sel: s.tab === k ? 'true' : 'false', go: goTab(k) }));
-const nav = scr === 'home' ? tabs.map((x) => ({ label: x.label, cls: x.cls, go: x.go })) : [];
+const goTab = (k) => () => { this.setState({ tab: k, askLeave: false, infos: false }); this.route(s.id, k); };
+const ong = (L0) => L0.map(([k, lb]) => ({ label: lb, cls: s.tab === k ? 'on' : '', cur: s.tab === k ? 'page' : 'false', go: goTab(k) }));
+const nav = ong([['tours', 'Tournois'], ['board', 'Classement'], ['cards', 'Mes cartes'], ['rules', 'Règles'], ['purse', 'Lots']]); const tabs = ong([['tours', 'Tournois'], ['board', 'Classement'], ['cards', 'Mes cartes']]); const infos = ong([['rules', 'Règles'], ['purse', 'Lots']]);
 const say = (t) => this.setState({ msg: [t] });
 const reload = (o) => this.setState(Object.assign({ S: L.load() }, o || {}));
 // carte de score du golf
@@ -1076,8 +1158,9 @@ const sumP = (a, b, k) => holes.slice(a, b).reduce((x, h) => x + h[k], 0);
 const lots = tt.lots.map((x) => ({ r: x[0] === x[1] ? x[0] + (x[0] === 1 ? 'er' : 'e') : x[0] + 'e à ' + x[1] + 'e', lot: x[2] }));
 const regBase = l ? L.members(l).slice(0, tt.reg) : []; const reg = regBase.map((p) => ({ name: p.name, golf: p.golf, cls: '' }));
 if (tt.inn) { reg.unshift({ name: 'Vous · ' + (this.navMenu(false, () => {}).pseudo), golf: myGolf, cls: 'me' }); }
+const N = GreencutEngine.nav; const encs = N.parties(this, 'league'); const enc = l ? encs.filter((p) => p.k === 'league' && p.lg === tt.id)[0] : null; const occ = l && !enc ? N.occupe(this, 'league', tt.id) : null;
 const gameHref = this.tourLink('game').replace(/\?.*$/, '');
-const playCard = () => { const S2 = L.load(); const c = L.canPlay(S2, tt.id); if (!c.ok) { say(c.why); return; } try { localStorage.setItem('greencut.leaguego', tt.id); } catch (x) { /* rien */ } window.location.href = gameHref; };
+const playCard = () => { const S2 = L.load(); const c = L.canPlay(S2, tt.id); if (!c.ok) { say(c.why); return; } if (occ) { this.setState({ nvOcc: { txt: 'Vous avez déjà une carte ' + (occ.k === 'tour' ? 'du Tour' : 'd’une autre league') + ' en cours (trou ' + occ.trou + '). Terminez-la ou quittez-la avant de commencer cette carte : elle n’est pas effacée.', lbl: occ.lbl, href: occ.href } }); return; } try { localStorage.setItem('greencut.leaguego', tt.id); } catch (x) { /* rien */ } window.location.href = gameHref; };
 const bd = X && X.p >= 1 ? L.standings(S, tt.id, { round: s.bRound || 0, mode: s.bMode }) : null;
 const ord = (n) => n + (n === 1 ? 'er' : 'e');
 const rTabs = bd ? Array.from({ length: Math.min(X.p, tt.rounds) }, (_, i) => ({ label: 'Tour ' + (i + 1), cls: bd.view === i + 1 ? 'on' : '', go: () => this.setState({ bRound: i + 1 }) })) : [];
@@ -1115,19 +1198,20 @@ const myCards = []; if (X) { for (let r = 1; r <= tt.rounds; r++) { const cs = (
 const R = X && X.R; const res = !R ? null : { winner: R.winner + ' · ' + TOURS(R.winnerNet), lots: R.lots.map((x) => ({ pos: ord(x.pos), name: x.id === 'me' ? x.name + ' (vous)' : x.name, golf: x.golf, lot: x.lot, net: TOURS(x.net), cls: x.id === 'me' ? 'mine' : '' })), draws: R.draws.map((x) => ({ name: x.id === 'me' ? x.name + ' (vous)' : x.name, golf: x.golf, lot: x.lot, cls: x.id === 'me' ? 'mine' : '' })), pool: R.drawPool,
   hero: R.heroPos ? 'Vous terminez ' + ord(R.heroPos) + ' sur ' + R.finishers + '.' + (R.heroLot ? ' Votre lot : ' + R.heroLot + ' (à retirer au ' + l.golf + ' sur présentation de votre carte LeClub Golf).' : '') + (R.heroDraw ? ' Tiré(e) au sort : ' + R.heroDraw + ' !' : '') : (tt.inn ? 'Vous n’êtes pas classé(e) à l’arrivée (cut manqué ou abandon).' : 'Vous n’étiez pas inscrit(e) à ce tournoi.') };
 const playTitle = !X ? '' : (X.fin ? 'Tournoi terminé' : (X.p === 0 ? 'Jouer ma carte du tour 1' : (X.cp.ok ? 'Jouer ma carte du tour ' + X.p : 'Plus de carte à jouer au tour ' + X.p)));
-const playTxt = !X ? '' : (X.p === 0 ? 'À partir du ' + (tt.days[0] ? tt.days[0].txt : '') + '. Une carte = une partie Greencut de 18 trous sur le parcours du golf, à une table de 4 à 6 joueurs ; seule votre meilleure carte du tour (au net) compte.' : (X.fin ? 'Les résultats sont publiés ci-dessous et dans l’onglet Classement.' : (X.cp.ok ? 'Aujourd’hui, ' + L.dayTxt(tt.start, X.p - 1) + ' : jouez autant de cartes que vous voulez jusqu’à 23:59 ; seule la meilleure au net compte.' : X.cp.why)));
+const playTxt = !X ? '' : (X.p === 0 ? 'À partir du ' + (tt.days[0] ? tt.days[0].txt : '') + '. 18 trous. Autant de cartes que vous voulez.' : (X.fin ? 'Les résultats sont publiés ci-dessous et dans l’onglet Classement.' : (X.cp.ok ? 'Aujourd’hui, ' + L.dayTxt(tt.start, X.p - 1) + ', jusqu’à 23:59 : 18 trous, autant de cartes que vous voulez.' : X.cp.why)));
 const phaseChip = !X ? '' : (X.p === 0 ? (tt.regOpen ? 'Inscriptions ouvertes' : 'Inscriptions closes') : (X.fin ? 'Tournoi terminé' : (L.bestCard(S, tt, X.p) ? 'Tour ' + X.p + ' · carte jouée' : (X.cp.ok ? 'Commencez votre partie' : 'Tour ' + X.p))));
 const rules = !l ? [] : [
   ['Tours', tt.roundsTxt + ', un par jour, jours consécutifs (' + tt.dates + ').'], ['Accès', 'Membres validés de la league, inscrits au tournoi (' + tt.places + ' places, premier inscrit premier servi, liste d’attente au-delà).'],
   ['Parcours', 'La carte de score du golf (' + info.name + ', Par ' + info.par + '), validée par Greencut.' + (l.holes === 9 ? ' Golf de 9 trous joué deux fois : une vraie carte de 18 trous.' : '')],
-  ['Cartes par tour', 'Autant que vous voulez, de 00:00 à 23:59 : seule la meilleure au net compte.'], ['Mise', '10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.'],
+  ['Cartes par tour', 'Une carte = une partie Greencut de 18 trous sur le parcours du golf, à une table de 4 à 6 joueurs. Autant que vous voulez, de 00:00 à 23:59 : seule la meilleure au net compte.'], ['Mise', '10 000 pts par carte, avec votre accord ; vos jetons restants sont recrédités.'],
   ['Score', 'Net = coups + bonus de jetons de la table, par rapport au par ; total = somme des tours.'], ['Cut', tt.cutTxt],
   ['Départage', 'Net, puis brut cumulé, net du dernier tour joué, 9 derniers trous de ce tour, puis heure de dépôt de la carte retenue.'],
   ['Abandon (ABD)', 'Inscrit sans carte sur un tour : par + 4 sur les trous restants, plus de tour suivant, aucun lot.'],
   ['Lots', tt.rewardTxt + ', offerts par le golf ; aucun point à gagner.']].map((x) => ({ k: x[0], v: x[1] }));
 return {
-  ...this.navMenu(s.menu, () => this.setState({ menu: !this.state.menu })), solde: f(s.w.pts) + ' pts',
-  backHref: l ? '#' : this.tourLink('mode'), backGo: l ? (e) => { if (e && e.preventDefault) { e.preventDefault(); } goList(); } : () => {}, backLbl: l ? 'Leagues' : 'Mode de jeu', backAria: l ? 'Retour à la liste des leagues' : 'Retour au choix du mode de jeu',
+  ...this.navMenu(s.menu, () => this.setState({ menu: !this.state.menu }), 'league', { lg: isMember || st === 'pending' ? s.id : '', liste: () => goList(), motif: (J) => { if (J.liste) { goList(); return true; } const m2 = /#l=([a-z]+)/.exec(J.href || ''); if (m2) { this.open(m2[1]); return true; } return false; } }), ...N.plis(this, ['fav']), ...N.mise(wl), favNb: String(favIn.length),
+  infos, infOn: !!s.infos, infAria: s.infos ? 'true' : 'false', infTap: () => this.setState({ infos: !this.state.infos }), infCls: infos.some((x) => x.cls) ? 'on' : '', dateTest: isMember && ph > 0, dateTestTxt: X ? L.phaseTxt(S, tt) : '', daysCls: 'j' + tt.days.length,
+  encOn: !!enc, encOff: !enc, encTrou: enc ? String(enc.trou) : '', encGo: () => N.va(enc.href), jouOn: !!(X && X.cp.ok) && !enc, encoreJeu: !!(X && (X.p === 0 || X.cp.ok)), hasMine: mine.length > 0, solde: f(s.w.pts) + ' pts',
   goList, nav, testDay: l ? l.name : 'League Tour · 3 leagues de démonstration',
   steps: L.steps.map((t, i) => ({ n: i + 1, t })),
   isList: scr === 'list', isJoin: scr === 'join', isPending: scr === 'pending', isWelcome: scr === 'welcome', isHome: scr === 'home', inLeague: !!l,
@@ -1161,7 +1245,7 @@ return {
   reset: () => { const S2 = L.reset(); this.setState({ S: S2, id: '', askReset: false, consent: false, msg: ['Leagues remises à zéro : aucune demande, aucune adhésion, aucune inscription.'] }); this.route('', ''); },
   msg: s.msg.map((x) => ({ m: x })), hasMsg: s.msg.length > 0,
   // V66
-  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), abdOn: !!(X && X.cp.ok && !L.bestCard(S, tt, X.p)), showPlayBar: scr === 'home' && s.tab === 'tours' && !!(X && X.cp.ok) && !s.cardSeen, lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
+  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), abdOn: !!(X && X.cp.ok && !L.bestCard(S, tt, X.p)), lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
   notStarted: !X || X.p === 0, started: !!(X && X.p >= 1), finished: !!(X && X.fin), res: res || { lots: [], draws: [], winner: '', hero: '', pool: 0 }, hasResDraw: !!(res && res.draws.length),
   cutLineTxt: bd && bd.cutOn ? 'Ligne de cut : ' + bd.cutN + ' joueurs qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '.' : (tt.cut ? 'Le cut sera fait à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cutTxt.replace(/^Cut : /, '') : 'Sans cut : tous les inscrits jouent tous les tours.'),
   rTabs, bRows, bHeads: Array.from({ length: tt.rounds || 0 }, (_, i) => ({ h: 'R' + (i + 1) })), bNet: s.bMode !== 'brut', bNetCls: s.bMode !== 'brut' ? 'on' : '', bBrutCls: s.bMode === 'brut' ? 'on' : '', setNet: set({ bMode: 'net' }), setBrut: set({ bMode: 'brut' }),
@@ -1182,4 +1266,9 @@ return {
 GreencutEngine.install(Component);
 
 GCMount({v:document.getElementById('tv').textContent,h:document.getElementById('th').textContent}, Component, document.getElementById('app'));
-</script><style id="gc-switch-css">#gc-switch{position:fixed;left:10px;bottom:10px;z-index:99999;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:#0e0626ee;border:1px solid #ffffff55;color:#f3eefc;font:700 12px 'Titillium Web',system-ui,sans-serif;text-decoration:none;opacity:1;transition:opacity .3s,transform .3s}#gc-switch.off{opacity:0;transform:translateY(12px);pointer-events:none}</style><script>(function(){function go(){var u=window.GCUI;if(!u||!u.other)return;var stay=!u.desk&&(u.wide||u.big||innerWidth>=1024);if(!u.desk&&!stay)return;var a=document.createElement('a');a.id='gc-switch';a.href=u.other+'.html'+location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'');a.textContent=u.desk?'Version mobile':'Version ordinateur';a.title=u.desk?'Afficher la version mobile du jeu':'Afficher la version ordinateur du jeu';a.addEventListener('click',function(){try{localStorage.setItem('greencut.ui',u.desk?'mob':'desk')}catch(e){}});document.body.appendChild(a);if(stay)return;var intro=true;setTimeout(function(){intro=false;a.classList.add('off')},5000);addEventListener('mousemove',function(e){if(intro)return;var r=a.getBoundingClientRect();var near=e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6;if(near&&a.classList.contains('off')&&document.elementsFromPoint){var u=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x!==a&&!a.contains(x)})[0];if(u&&u.closest&&u.closest('a,button,input,select,[onclick]'))near=false}a.classList.toggle('off',!near)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script><style id="gc-rot-css">#gc-rot{display:none}html.gc-mob.gc-land #gc-rot{display:flex}html.gc-mob.gc-land body{overflow:hidden}#gc-rot{position:fixed;inset:0;z-index:99990;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#2a1450,#0e0626 70%);color:#f3eefc;font:600 16px 'Titillium Web',system-ui,sans-serif}#gc-rot b{font:italic 900 26px 'Barlow Condensed','Titillium Web',system-ui,sans-serif;letter-spacing:.02em;color:#ff4fa3}#gc-rot .ph{width:46px;height:78px;border:4px solid #ffd166;border-radius:10px;position:relative;animation:gcrot 2.2s ease-in-out infinite}#gc-rot .ph:after{content:'';position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:#ffd166}#gc-rot p{margin:0;max-width:420px;color:#cfc4ea;font-size:14px}@keyframes gcrot{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){#gc-rot .ph{animation:none}}</style><script>(function(){function go(){var u=window.GCUI;if((u&&u.desk)||!(matchMedia('(pointer: coarse)').matches||(('ontouchstart' in window)&&innerWidth<1024)))return;document.documentElement.classList.add('gc-mob');if(!window.GCOrient){var mq=matchMedia('(orientation: landscape)'),tc=matchMedia('(pointer: coarse)').matches||('ontouchstart' in window);var ap=function(){var so=screen.orientation&&screen.orientation.type,l;if(tc&&so)l=so.indexOf('landscape')===0;else if(tc&&typeof window.orientation==='number')l=Math.abs(window.orientation)===90;else l=mq.matches;document.documentElement.classList.toggle('gc-land',l)};ap();addEventListener('resize',ap);addEventListener('orientationchange',function(){setTimeout(ap,150)});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',ap)}var d=document.createElement('div');d.id='gc-rot';d.setAttribute('role','alert');d.innerHTML='<div class="ph" aria-hidden="true"></div><b>Tournez votre téléphone</b><p>Greencut se joue en vertical. Votre partie vous attend : rien n’est perdu.</p>';if(u&&(u.big||innerWidth>=1024)){var t=document.createElement('p');t.textContent='Sur tablette : bouton « Version ordinateur » en bas à gauche.';d.appendChild(t);}document.body.appendChild(d);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></body></html>
+</script><style id="gc-switch-css">.gc-vbas{display:flex;justify-content:center;padding:4px 0 max(8px,env(safe-area-inset-bottom,0px))}.gc-vbas #gc-switch{min-height:44px;padding:0 14px;border:0;background:none;color:#cbbfe6;font:700 13px 'Titillium Web',system-ui,sans-serif;text-decoration:underline;cursor:pointer}.gc-vbas.fixe{position:fixed;left:0;right:0;bottom:0;z-index:40;pointer-events:none}.gc-vbas.fixe #gc-switch{pointer-events:auto}</style>
+<script>(function(){window.gcVersion=function(){var u=window.GCUI;if(!u||!u.other)return;var va=function(){try{localStorage.setItem('greencut.ui',u.desk?'mob':'desk')}catch(e){}var f=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');if(u.other===f){location.reload();return}location.href=u.other+'.html'+location.search.replace(/([?&])o=[hv](&|$)/,'$1').replace(/[?&]$/,'')+location.hash};if(window.__gcSortie&&window.__gcSortie(u.other+'.html'+location.search+location.hash)){return}va()};
+var u=window.GCUI;if(!u)return;if(u.desk){var p=function(){var a=document.getElementById('app'),m=a&&/scale\(([\d.]+)/.exec(a.style.transform),s=m?+m[1]:1;if(a){a.style.setProperty('--gct',(scrollY/s)+'px');a.style.setProperty('--gch',(innerHeight/s)+'px')}};addEventListener('scroll',p,{passive:true});addEventListener('resize',function(){setTimeout(p,250)});setInterval(p,400);p()}
+// pages sans menu : lien simple tout en bas ; pages avec menu et table : dernière ligne du menu
+var go=function(){if(!u.other||!(u.desk||u.wide||u.big||innerWidth>=1024))return;if(document.querySelector('.mnb,.tmn-b,.gctest,#gc-switch'))return;var d=document.createElement('div');d.className='gc-vbas fixe';var b=document.createElement('button');b.id='gc-switch';b.textContent=u.desk?'Version mobile':'Version ordinateur';b.addEventListener('click',window.gcVersion);d.appendChild(b);document.body.appendChild(d)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0)})();</script><style id="gc-rot-css">#gc-rot{display:none}html.gc-mob.gc-land #gc-rot{display:flex}html.gc-mob.gc-land body{overflow:hidden}#gc-rot{position:fixed;inset:0;z-index:99990;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#2a1450,#0e0626 70%);color:#f3eefc;font:600 16px 'Titillium Web',system-ui,sans-serif}#gc-rot b{font:italic 900 26px 'Barlow Condensed','Titillium Web',system-ui,sans-serif;letter-spacing:.02em;color:#ff4fa3}#gc-rot .ph{width:46px;height:78px;border:4px solid #ffd166;border-radius:10px;position:relative;animation:gcrot 2.2s ease-in-out infinite}#gc-rot .ph:after{content:'';position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:#ffd166}#gc-rot p{margin:0;max-width:420px;color:#cfc4ea;font-size:14px}#gc-rot-v{min-height:48px;padding:0 22px;border:2px solid #ffd166;border-radius:12px;background:none;color:#ffd166;font:700 17px 'Titillium Web',system-ui,sans-serif;cursor:pointer}@keyframes gcrot{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){#gc-rot .ph{animation:none}}</style><script>(function(){function go(){var u=window.GCUI;if((u&&u.desk)||!(matchMedia('(pointer: coarse)').matches||(('ontouchstart' in window)&&innerWidth<1024)))return;document.documentElement.classList.add('gc-mob');if(!window.GCOrient){var mq=matchMedia('(orientation: landscape)'),tc=matchMedia('(pointer: coarse)').matches||('ontouchstart' in window);var ap=function(){var so=screen.orientation&&screen.orientation.type,l;if(tc&&so)l=so.indexOf('landscape')===0;else if(tc&&typeof window.orientation==='number')l=Math.abs(window.orientation)===90;else l=mq.matches;document.documentElement.classList.toggle('gc-land',l)};ap();addEventListener('resize',ap);addEventListener('orientationchange',function(){setTimeout(ap,150)});if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',ap)}var d=document.createElement('div');d.id='gc-rot';d.setAttribute('role','alert');d.innerHTML='<div class="ph" aria-hidden="true"></div><b>Tournez votre téléphone</b><p>Greencut se joue en vertical. Votre partie vous attend : rien n’est perdu.</p>';if(u&&(u.big||innerWidth>=1024)){var t=document.createElement('p');t.textContent='Sur tablette, vous pouvez aussi jouer avec la version ordinateur, à l’horizontale.';d.appendChild(t);if(u&&u.other){var b=document.createElement('button');b.id='gc-rot-v';b.textContent='Version ordinateur';b.addEventListener('click',function(){window.gcVersion()});d.appendChild(b)}}document.body.appendChild(d);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></body></html>
