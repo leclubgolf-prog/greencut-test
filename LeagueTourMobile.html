@@ -182,6 +182,7 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lgmark i{font-style:normal;font-size:11px;letter-spacing:.04em;color:#c9d4e3;line-height:14px}
 .lg-sit .btn-s{border-color:#dfe6f0}
 .lg-hero .day.on{border-color:#5eead4;background:#5eead40f}
+.abdn{border-left:3px solid #ffd166;padding:6px 12px;background:#ffd1661a;border-radius:0 10px 10px 0;margin:10px 0 0;font-weight:700}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -456,6 +457,7 @@ td{padding:6px 8px;border-bottom:1px solid #ffffff12;vertical-align:middle}
 .lgmark i{font-style:normal;font-size:11px;letter-spacing:.04em;color:#c9d4e3;line-height:14px}
 .lg-sit .btn-s{border-color:#dfe6f0}
 .lg-hero .day.on{border-color:#5eead4;background:#5eead40f}
+.abdn{border-left:3px solid #ffd166;padding:6px 12px;background:#ffd1661a;border-radius:0 10px 10px 0;margin:10px 0 0;font-weight:700}
 /* Menu général commun (V42) */
 a.me{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:999px;padding:2px 6px 2px 2px}
 a.me:hover{background:#ffd16614}
@@ -555,7 +557,7 @@ a.me:hover{background:#ffd16614}
 .lgmark{min-height:36px;padding:2px 10px}.lgmark b{font-size:13px;letter-spacing:.04em;line-height:18px}.lgmark i{font-size:10px;line-height:12px}
 </style>
 <style>html,body{margin:0;height:100%;background:#0b0618;overflow:hidden}#app{height:100%;display:flex;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#app>.gc{width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-height:calc(100dvh - env(safe-area-inset-top,0px))!important;max-width:480px!important}html[data-o=h] #app>.gc{max-width:960px!important}</style>
-<script src="./support.js?v=V94"></script><script src="./engine.js?v=V94"></script><script src="./firebase-config.js?v=V94"></script><script src="./presence.js?v=V94"></script>
+<script src="./support.js?v=V95"></script><script src="./engine.js?v=V95"></script><script src="./firebase-config.js?v=V95"></script><script src="./presence.js?v=V95"></script>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no"><style id="gc-noannot">chrome_annotation{border-bottom:0!important;border:0!important;text-decoration:none!important;background:transparent!important}</style>
 </head><body><div id="app"></div>
 <script id="tv" type="text/plain">
@@ -711,7 +713,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{showInBadge}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
 <sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
-<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button></sc-if>
+<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button><sc-if value="{{abdOn}}" hint-placeholder-val="{{ true }}"><p class="p abdn">Sans carte déposée avant la fin du tour, vous êtes en abandon (ABD).</p></sc-if></sc-if>
 <sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
 <p class="p muted sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
 <div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
@@ -938,7 +940,7 @@ a.me:hover{background:#ffd16614}
 <sc-if value="{{showInBadge}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-m">Inscrit ✓</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Me désinscrire</button></sc-if></div><p class="p muted sm-t">{{t.unregTxt}}</p></sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="row-w"><span class="st st-p">{{waitPosTxt}}</span><sc-if value="{{canUnreg}}" hint-placeholder-val="{{ true }}"><button class="btn btn-s sm" onClick="{{unregister}}">Quitter la liste d’attente</button></sc-if></div></sc-if>
 <sc-if value="{{regClosed}}" hint-placeholder-val="{{ false }}"><p class="warn sm-t">Inscriptions closes : le tour 1 a commencé.</p></sc-if>
-<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button></sc-if>
+<sc-if value="{{canPlay}}" hint-placeholder-val="{{ false }}"><p class="p muted">{{stake}}</p><button class="btn btn-p cardplay lplay" onClick="{{playCard}}">{{playLbl}} ▶︎</button><sc-if value="{{abdOn}}" hint-placeholder-val="{{ true }}"><p class="p abdn">Sans carte déposée avant la fin du tour, vous êtes en abandon (ABD).</p></sc-if></sc-if>
 <sc-if value="{{notStarted}}" hint-placeholder-val="{{ true }}"><p class="note sm-t">Pour tester sans attendre la date : bouton « Passer au tour 1 » dans le cadre TEST en haut de la page.</p></sc-if>
 <p class="p muted sm-t">Les parties classiques continuent dans Greencut et ne comptent jamais pour la league.</p>
 <div class="row-w"><button class="lnk" onClick="{{goRules}}">Les règles du tournoi →</button><button class="lnk" onClick="{{goPurse}}">La dotation →</button></div>
@@ -1113,7 +1115,7 @@ const myCards = []; if (X) { for (let r = 1; r <= tt.rounds; r++) { const cs = (
 const R = X && X.R; const res = !R ? null : { winner: R.winner + ' · ' + TOURS(R.winnerNet), lots: R.lots.map((x) => ({ pos: ord(x.pos), name: x.id === 'me' ? x.name + ' (vous)' : x.name, golf: x.golf, lot: x.lot, net: TOURS(x.net), cls: x.id === 'me' ? 'mine' : '' })), draws: R.draws.map((x) => ({ name: x.id === 'me' ? x.name + ' (vous)' : x.name, golf: x.golf, lot: x.lot, cls: x.id === 'me' ? 'mine' : '' })), pool: R.drawPool,
   hero: R.heroPos ? 'Vous terminez ' + ord(R.heroPos) + ' sur ' + R.finishers + '.' + (R.heroLot ? ' Votre lot : ' + R.heroLot + ' (à retirer au ' + l.golf + ' sur présentation de votre carte LeClub Golf).' : '') + (R.heroDraw ? ' Tiré(e) au sort : ' + R.heroDraw + ' !' : '') : (tt.inn ? 'Vous n’êtes pas classé(e) à l’arrivée (cut manqué ou abandon).' : 'Vous n’étiez pas inscrit(e) à ce tournoi.') };
 const playTitle = !X ? '' : (X.fin ? 'Tournoi terminé' : (X.p === 0 ? 'Jouer ma carte du tour 1' : (X.cp.ok ? 'Jouer ma carte du tour ' + X.p : 'Plus de carte à jouer au tour ' + X.p)));
-const playTxt = !X ? '' : (X.p === 0 ? 'À partir du ' + (tt.days[0] ? tt.days[0].txt : '') + '. Une carte = une partie Greencut de 18 trous sur le parcours du golf, à une table de 4 à 6 joueurs ; seule votre meilleure carte du tour (au net) compte.' : (X.fin ? 'Les résultats sont publiés ci-dessous et dans l’onglet Classement.' : (X.cp.ok ? 'Aujourd’hui, ' + L.dayTxt(tt.start, X.p - 1) + ' : jouez autant de cartes que vous voulez jusqu’à 23:59 ; seule la meilleure au net compte. Sans carte déposée : abandon (ABD).' : X.cp.why)));
+const playTxt = !X ? '' : (X.p === 0 ? 'À partir du ' + (tt.days[0] ? tt.days[0].txt : '') + '. Une carte = une partie Greencut de 18 trous sur le parcours du golf, à une table de 4 à 6 joueurs ; seule votre meilleure carte du tour (au net) compte.' : (X.fin ? 'Les résultats sont publiés ci-dessous et dans l’onglet Classement.' : (X.cp.ok ? 'Aujourd’hui, ' + L.dayTxt(tt.start, X.p - 1) + ' : jouez autant de cartes que vous voulez jusqu’à 23:59 ; seule la meilleure au net compte.' : X.cp.why)));
 const phaseChip = !X ? '' : (X.p === 0 ? (tt.regOpen ? 'Inscriptions ouvertes' : 'Inscriptions closes') : (X.fin ? 'Tournoi terminé' : (L.bestCard(S, tt, X.p) ? 'Tour ' + X.p + ' · carte jouée' : (X.cp.ok ? 'Commencez votre partie' : 'Tour ' + X.p))));
 const rules = !l ? [] : [
   ['Tours', tt.roundsTxt + ', un par jour, jours consécutifs (' + tt.dates + ').'], ['Accès', 'Membres validés de la league, inscrits au tournoi (' + tt.places + ' places, premier inscrit premier servi, liste d’attente au-delà).'],
@@ -1159,7 +1161,7 @@ return {
   reset: () => { const S2 = L.reset(); this.setState({ S: S2, id: '', askReset: false, consent: false, msg: ['Leagues remises à zéro : aucune demande, aucune adhésion, aucune inscription.'] }); this.route('', ''); },
   msg: s.msg.map((x) => ({ m: x })), hasMsg: s.msg.length > 0,
   // V66
-  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), showPlayBar: scr === 'home' && s.tab === 'tours' && !!(X && X.cp.ok) && !s.cardSeen, lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
+  stLg: tt.id ? GreencutEngine.playStatus().leagueTour(tt.id) : { txt: '', cls: 'gc-state' }, phaseTxt: X ? L.phaseTxt(S, tt) : '', playTitle, playTxt, canPlay: !!(X && X.cp.ok), abdOn: !!(X && X.cp.ok && !L.bestCard(S, tt, X.p)), showPlayBar: scr === 'home' && s.tab === 'tours' && !!(X && X.cp.ok) && !s.cardSeen, lgDays, sitPos, sitTot, sitTxt, sitCut, hasSitCut: !!sitCut, stake, playLblTop, showInBadge: !!(tt.inn && ph === 0), goBoardT: goTab('board'), goCardsT: goTab('cards'), playLbl: X ? 'Jouer ma carte du tour ' + Math.max(1, X.p) : '', playCard, myPosTxt, hasMyPos: !!myPosTxt,
   notStarted: !X || X.p === 0, started: !!(X && X.p >= 1), finished: !!(X && X.fin), res: res || { lots: [], draws: [], winner: '', hero: '', pool: 0 }, hasResDraw: !!(res && res.draws.length),
   cutLineTxt: bd && bd.cutOn ? 'Ligne de cut : ' + bd.cutN + ' joueurs qualifiés à ' + bd.cutLine + ' ou mieux après le tour ' + L.cutAfter(tt) + '.' : (tt.cut ? 'Le cut sera fait à la fin du tour ' + L.cutAfter(tt) + ' : ' + tt.cutTxt.replace(/^Cut : /, '') : 'Sans cut : tous les inscrits jouent tous les tours.'),
   rTabs, bRows, bHeads: Array.from({ length: tt.rounds || 0 }, (_, i) => ({ h: 'R' + (i + 1) })), bNet: s.bMode !== 'brut', bNetCls: s.bMode !== 'brut' ? 'on' : '', bBrutCls: s.bMode === 'brut' ? 'on' : '', setNet: set({ bMode: 'net' }), setBrut: set({ bMode: 'brut' }),

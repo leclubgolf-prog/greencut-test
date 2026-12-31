@@ -72,6 +72,9 @@ gifchevry: { id: 'gifchevry', name: 'UGOLF Gif-Chevry', short: 'Gif-Chevry', pla
   tip: 'Golf de 9 trous joué deux fois (Par 33 + 33 = 66) : la carte de score garde ses 18 trous.' }
 };
 Object.keys(COURSE_DATA).forEach((k) => { const c = COURSE_DATA[k]; if (c.m && !c.yards) { c.yards = c.m.map((x) => Math.round(x / 0.9144)); } });
+// V95 (décision de Cédric du 31/12/2026) : distances en mètres partout. Les données d'origine (yards) sont gardées ; la conversion se fait à l'affichage.
+const METRES = (c) => c.m || c.yards.map((y) => Math.round(y * 0.9144));
+const PHRASE_M = (x) => String(x || '').replace(/(\d+) yds/g, (m, y) => Math.round(Number(y) * 0.9144) + ' m');
 const COURSE_SOON = [
   { id: 'pebble', name: 'Pebble Beach Golf Links', short: 'Pebble Beach', place: 'Californie', country: 'États-Unis', par: 72 },
   { id: 'rcd', name: 'Royal County Down', short: 'Royal County Down', place: 'Newcastle, Irlande du Nord', country: 'Royaume-Uni', par: 71 },
@@ -171,13 +174,14 @@ const x = H[r] || ['', '', '']; return { a: x[0], b: x[1], c: x[2] };
 crs() { const id = this._crs || (this.state && this.state.course); return COURSE_DATA[id] || COURSE_DATA.augusta; }
 pars() { return this.crs().pars; }
 yards() { return this.crs().yards; }
+metres() { return METRES(this.crs()); }
 hnames() { return this.crs().names; }
 indexes() { return this.crs().idx; }
 courseCatalog() {
 const sum = (a) => a.reduce((x, y) => x + y, 0);
-const ok = Object.keys(COURSE_DATA).filter((k) => !COURSE_DATA[k].tourOnly && !COURSE_DATA[k].leagueOnly).map((k) => { const c = COURSE_DATA[k]; const n3 = c.pars.filter((p) => p === 3).length; const n5 = c.pars.filter((p) => p === 5).length; return { id: c.id, name: c.name, short: c.short, place: c.place, country: c.country, par: sum(c.pars), yds: sum(c.yards), tee: c.tee, plays: c.plays, status: 'ok', n3, n4: 18 - n3 - n5, n5, tip: c.tip, source: c.source || '' }; });
+const ok = Object.keys(COURSE_DATA).filter((k) => !COURSE_DATA[k].tourOnly && !COURSE_DATA[k].leagueOnly).map((k) => { const c = COURSE_DATA[k]; const n3 = c.pars.filter((p) => p === 3).length; const n5 = c.pars.filter((p) => p === 5).length; return { id: c.id, name: c.name, short: c.short, place: c.place, country: c.country, par: sum(c.pars), len: sum(METRES(c)), tee: c.tee, plays: c.plays, status: 'ok', n3, n4: 18 - n3 - n5, n5, tip: c.tip, source: c.source || '' }; });
 ok.sort((a, b) => b.plays - a.plays);
-const soon = COURSE_SOON.map((c) => Object.assign({ yds: 0, tee: '', plays: 0, status: 'soon', n3: 0, n4: 0, n5: 0, tip: '', source: '' }, c));
+const soon = COURSE_SOON.map((c) => Object.assign({ len: 0, tee: '', plays: 0, status: 'soon', n3: 0, n4: 0, n5: 0, tip: '', source: '' }, c));
 return ok.concat(soon);
 }
 courseSearch(q) {
@@ -187,7 +191,7 @@ if (!n) { return all; }
 return all.filter((c) => (norm(c.name) + ' ' + norm(c.place) + ' ' + norm(c.country) + ' ' + norm(c.short)).indexOf(n) >= 0);
 }
 scVals() {
-const P = this.pars(), Y = this.yards(), I = this.indexes(), N = this.hnames(); const o = {}; const sum = (a, f, t) => a.slice(f, t).reduce((x, y) => x + y, 0);
+const P = this.pars(), Y = this.metres(), I = this.indexes(), N = this.hnames(); const o = {}; const sum = (a, f, t) => a.slice(f, t).reduce((x, y) => x + y, 0);
 for (let k = 1; k <= 18; k++) { o['hn' + k] = N[k - 1]; }
 const put = (pre, arr, fmt, tot) => { let n = 0; for (let k = 1; k <= 21; k++) { let v = ''; if (k <= 9) { v = fmt(arr[k - 1]); } else if (k === 10) { v = tot ? fmt(sum(arr, 0, 9)) : ''; } else if (k <= 19) { v = fmt(arr[k - 2]); } else if (k === 20) { v = tot ? fmt(sum(arr, 9, 18)) : ''; } else { v = tot ? fmt(sum(arr, 0, 18)) : ''; } o[pre + k] = v; n++; } };
 put('sp', P, (x) => String(x), true); put('sy', Y, (x) => this.fmt(x), true); put('si', I, (x) => String(x), false);
@@ -199,8 +203,8 @@ const set = (k) => () => this.setState({ scPart: k });
 return { scTblCls: 'sc-' + part, scOutCls: part === 'out' ? 'gc-chip--on' : '', scInCls: part === 'in' ? 'gc-chip--on' : '', scTotCls: part === 'tot' ? 'gc-chip--on' : '', scOutTap: set('out'), scInTap: set('in'), scTotTap: set('tot') };
 }
 courseVals() {
-const c = this.crs(); const tp = this.pars().reduce((a, b) => a + b, 0); const ty = this.yards().reduce((a, b) => a + b, 0);
-return { courseName: c.name, courseShort: c.short, courseId: c.id, courseSub: c.place + ' · Par ' + tp + ' · ' + this.fmt(ty) + ' yds (' + c.tee + ')', courseNameLbl: c.id === 'augusta' ? 'Fleur' : 'Nom du trou' };
+const c = this.crs(); const tp = this.pars().reduce((a, b) => a + b, 0); const ty = this.metres().reduce((a, b) => a + b, 0);
+return { courseName: c.name, courseShort: c.short, courseId: c.id, courseSub: c.place + ' · Par ' + tp + ' · ' + this.fmt(ty) + ' m (' + c.tee + ')', courseNameLbl: c.id === 'augusta' ? 'Fleur' : 'Nom du trou' };
 }
 chooseCourse(id) { if (!COURSE_DATA[id]) { return false; } try { localStorage.setItem('greencut.course', id); } catch (x) { } this.setState({ course: id }); return true; }
 combos() { return {"3": [[1, 1], [2, 6, 12], [3, 6, 13, 16], [4, 6, 13, 17], [5, 6, 13, 18], [3, 7, 12], [4, 7, 13, 16], [5, 7, 13, 17], [6, 7, 13, 18], [2, 5, 16], [3, 5, 17], [4, 5, 18], [2, 9, 12], [3, 9, 13, 16], [4, 9, 13, 17], [5, 9, 13, 18], [2, 10, 14], [3, 10, 15, 16], [4, 10, 15, 17], [5, 10, 15, 18], [2, 8, 16], [3, 8, 17], [4, 8, 18], [3, 11, 12], [4, 11, 13, 16], [5, 11, 13, 17], [6, 11, 13, 18]], "4": [[2, 2, 16], [3, 2, 17], [4, 2, 18], [2, 2, 12], [3, 2, 13, 16], [4, 2, 13, 17], [5, 2, 13, 18], [2, 2, 14], [3, 2, 15, 16], [4, 2, 15, 17], [5, 2, 15, 18], [3, 2, 8, 16], [4, 2, 8, 17], [5, 2, 8, 18], [3, 2, 5, 16], [4, 2, 5, 17], [5, 2, 5, 18], [2, 3, 12], [3, 3, 13, 16], [4, 3, 13, 17], [5, 3, 13, 18], [3, 3, 8, 16], [4, 3, 8, 17], [5, 3, 8, 18], [3, 3, 10, 14], [4, 3, 10, 15, 16], [5, 3, 10, 15, 17], [6, 3, 10, 15, 18], [5, 3, 11, 13, 16], [6, 3, 11, 13, 17], [7, 3, 11, 13, 18], [4, 3, 9, 13, 16], [5, 3, 9, 13, 17], [6, 3, 9, 13, 18], [3, 3, 9, 12], [4, 3, 11, 12], [3, 3, 5, 16], [4, 3, 5, 17], [5, 3, 5, 18], [3, 4, 12], [4, 4, 13, 16], [5, 4, 13, 17], [6, 4, 13, 18], [4, 4, 8, 16], [5, 4, 8, 17], [6, 4, 8, 18], [4, 4, 10, 14], [5, 4, 10, 15, 16], [6, 4, 10, 15, 17], [7, 4, 10, 15, 18], [6, 4, 11, 13, 16], [7, 4, 11, 13, 17], [8, 4, 11, 13, 18], [5, 4, 9, 13, 16], [6, 4, 9, 13, 17], [7, 4, 9, 13, 18], [4, 4, 9, 12], [5, 4, 11, 12], [3, 3, 6, 12], [4, 3, 6, 13, 16], [5, 3, 6, 13, 17], [6, 3, 6, 13, 18], [4, 3, 7, 12], [5, 3, 7, 13, 16], [6, 3, 7, 13, 17], [7, 3, 7, 13, 18], [4, 4, 6, 12], [5, 4, 6, 13, 16], [6, 4, 6, 13, 17], [7, 4, 6, 13, 18], [5, 4, 7, 12], [6, 4, 7, 13, 16], [7, 4, 7, 13, 17], [8, 4, 7, 13, 18], [4, 4, 5, 16], [5, 4, 5, 17], [6, 4, 5, 18], [3, 6, 5, 16], [4, 6, 5, 17], [5, 6, 5, 18], [3, 6, 6, 12], [4, 6, 6, 13, 16], [5, 6, 6, 13, 17], [6, 6, 6, 13, 18], [4, 6, 7, 12], [5, 6, 7, 13, 16], [6, 6, 7, 13, 17], [7, 6, 7, 13, 18], [3, 6, 8, 16], [4, 6, 8, 17], [5, 6, 8, 18], [3, 6, 9, 12], [4, 6, 9, 13, 16], [5, 6, 9, 13, 17], [6, 6, 9, 13, 18], [3, 6, 10, 14], [4, 6, 10, 15, 16], [5, 6, 10, 15, 17], [6, 6, 10, 15, 18], [4, 6, 11, 12], [5, 6, 11, 13, 16], [6, 6, 11, 13, 17], [7, 6, 11, 13, 18], [4, 7, 5, 16], [5, 7, 5, 17], [6, 7, 5, 18], [4, 7, 6, 12], [5, 7, 13, 16], [6, 7, 6, 13, 17], [7, 7, 6, 13, 18], [5, 7, 7, 12], [6, 7, 7, 13, 16], [7, 7, 7, 13, 17], [8, 7, 7, 13, 18], [4, 7, 8, 16], [5, 7, 8, 17], [6, 7, 8, 18], [4, 7, 9, 12], [5, 7, 9, 13, 16], [6, 7, 9, 13, 17], [7, 7, 9, 13, 18], [4, 7, 10, 14], [5, 7, 10, 15, 16], [6, 7, 15, 17], [7, 7, 10, 15, 18], [5, 7, 11, 12], [6, 7, 11, 13, 16], [7, 7, 11, 13, 17], [8, 7, 11, 13, 18]], "5": [[2, 2, 12], [3, 2, 13, 16], [4, 2, 13, 17], [5, 2, 13, 18], [2, 2, 14], [3, 2, 15, 16], [4, 2, 15, 17], [5, 2, 15, 18], [3, 2, 8, 16], [4, 2, 8, 17], [5, 2, 8, 18], [3, 2, 5, 16], [4, 2, 5, 17], [5, 2, 5, 18], [3, 3, 6, 12], [4, 3, 6, 13, 16], [5, 3, 6, 13, 17], [6, 3, 6, 13, 18], [4, 3, 6, 10, 14], [5, 3, 6, 10, 15, 16], [6, 3, 6, 10, 15, 17], [7, 3, 6, 10, 15, 18], [4, 3, 6, 8, 16], [5, 3, 6, 8, 17], [6, 3, 6, 8, 18], [4, 3, 6, 5, 16], [5, 3, 6, 5, 17], [6, 3, 6, 5, 18], [4, 3, 7, 12], [5, 3, 7, 13, 16], [6, 3, 7, 13, 17], [7, 3, 7, 13, 18], [5, 3, 7, 10, 14], [6, 3, 7, 10, 15, 16], [7, 3, 7, 10, 15, 17], [8, 3, 7, 10, 15, 18], [5, 3, 7, 8, 16], [6, 3, 7, 8, 17], [7, 3, 7, 8, 18], [5, 3, 7, 5, 16], [6, 3, 7, 5, 17], [7, 3, 7, 5, 18], [4, 3, 9, 8, 16], [5, 3, 9, 8, 17], [6, 3, 9, 8, 18], [4, 3, 9, 5, 16], [5, 3, 9, 5, 17], [6, 3, 9, 5, 18], [4, 3, 9, 9, 12], [5, 3, 9, 9, 13, 16], [6, 3, 9, 9, 13, 17], [7, 3, 9, 9, 13, 18], [5, 3, 9, 11, 12], [6, 3, 11, 11, 12], [6, 3, 9, 11, 13, 16], [7, 3, 9, 11, 13, 17], [8, 3, 9, 11, 13, 18], [7, 3, 11, 11, 13, 16], [8, 3, 11, 11, 13, 17], [9, 3, 11, 11, 13, 18], [4, 3, 9, 10, 14], [5, 3, 11, 10, 14], [5, 3, 9, 10, 15, 16], [6, 3, 9, 10, 15, 17], [7, 3, 9, 10, 15, 18], [6, 3, 11, 10, 15, 16], [7, 3, 11, 10, 15, 17], [8, 3, 11, 10, 15, 18], [5, 3, 11, 8, 16], [6, 3, 11, 8, 17], [7, 3, 11, 8, 18], [5, 3, 11, 5, 16], [6, 3, 11, 5, 17], [7, 3, 11, 5, 18], [5, 3, 11, 9, 12], [6, 3, 11, 9, 13, 16], [7, 3, 11, 9, 13, 17], [8, 3, 11, 9, 13, 18], [4, 4, 6, 12], [5, 4, 6, 13, 16], [6, 4, 6, 13, 17], [7, 4, 6, 13, 18], [5, 4, 6, 10, 14], [6, 4, 6, 10, 15, 16], [7, 4, 6, 10, 15, 17], [8, 4, 6, 10, 15, 18], [5, 4, 6, 8, 16], [6, 4, 6, 8, 17], [7, 4, 6, 8, 18], [5, 4, 6, 5, 16], [6, 4, 6, 5, 17], [7, 4, 6, 5, 18], [5, 4, 7, 12], [6, 4, 7, 13, 16], [7, 4, 7, 13, 17], [8, 4, 7, 13, 18], [6, 4, 7, 10, 14], [7, 4, 7, 10, 15, 16], [8, 4, 7, 10, 15, 17], [9, 4, 7, 10, 15, 18], [6, 4, 7, 8, 16], [7, 4, 7, 8, 17], [8, 4, 7, 8, 18], [6, 4, 7, 5, 16], [7, 4, 7, 5, 17], [8, 4, 7, 5, 18], [5, 4, 9, 8, 16], [6, 4, 9, 8, 17], [7, 4, 9, 8, 18], [5, 4, 9, 5, 16], [6, 4, 9, 5, 17], [7, 4, 9, 5, 18], [5, 4, 9, 9, 12], [6, 4, 9, 9, 13, 16], [7, 4, 9, 9, 13, 17], [8, 4, 9, 9, 13, 18], [6, 4, 9, 11, 12], [7, 4, 11, 11, 12], [7, 4, 9, 11, 13, 16], [8, 4, 9, 11, 13, 17], [9, 4, 9, 11, 13, 18], [8, 4, 11, 11, 13, 16], [9, 4, 11, 11, 13, 17], [5, 4, 9, 10, 14], [6, 4, 11, 10, 14], [6, 4, 9, 10, 15, 16], [7, 4, 9, 10, 15, 17], [8, 4, 9, 10, 15, 18], [7, 4, 11, 10, 15, 16], [8, 4, 11, 10, 15, 17], [9, 4, 11, 10, 15, 18], [6, 4, 11, 8, 16], [7, 4, 11, 8, 17], [8, 4, 11, 8, 18], [6, 4, 11, 5, 16], [7, 4, 11, 5, 17], [8, 4, 11, 5, 18], [6, 4, 11, 9, 12], [7, 4, 11, 9, 13, 16], [8, 4, 11, 9, 13, 17], [9, 4, 11, 9, 13, 18], [3, 6, 6, 12], [4, 6, 6, 13, 16], [5, 6, 6, 13, 17], [6, 6, 6, 13, 18], [4, 6, 6, 10, 14], [5, 6, 6, 10, 15, 16], [6, 6, 6, 10, 15, 17], [7, 6, 6, 10, 15, 18], [4, 6, 6, 8, 16], [5, 6, 6, 8, 17], [6, 6, 6, 8, 18], [4, 6, 6, 5, 16], [5, 6, 6, 5, 17], [6, 6, 6, 5, 18], [4, 6, 7, 12], [5, 6, 7, 13, 16], [6, 6, 7, 13, 17], [7, 6, 7, 13, 18], [5, 6, 7, 10, 14], [6, 6, 7, 10, 15, 16], [7, 6, 7, 10, 15, 17], [8, 6, 7, 10, 15, 18], [5, 6, 7, 8, 16], [6, 6, 7, 8, 17], [7, 6, 7, 8, 18], [5, 6, 7, 5, 16], [6, 6, 7, 5, 17], [7, 6, 7, 5, 18], [4, 6, 9, 5, 16], [5, 6, 9, 5, 17], [6, 6, 9, 5, 18], [4, 6, 9, 8, 16], [5, 6, 9, 8, 17], [6, 6, 9, 8, 18], [5, 6, 11, 5, 16], [6, 6, 11, 5, 17], [7, 6, 11, 5, 18], [5, 6, 11, 8, 16], [6, 6, 11, 8, 17], [7, 6, 11, 8, 18], [4, 7, 6, 12], [5, 7, 6, 13, 16], [6, 7, 6, 13, 17], [7, 7, 6, 13, 18], [5, 7, 6, 10, 14], [6, 7, 6, 10, 15, 16], [7, 7, 6, 10, 15, 17], [8, 7, 6, 10, 15, 18], [5, 7, 6, 8, 16], [6, 7, 6, 8, 17], [7, 7, 6, 8, 18], [5, 7, 6, 5, 16], [6, 7, 6, 5, 17], [7, 7, 6, 5, 18], [5, 7, 7, 12], [6, 7, 7, 13, 16], [7, 7, 7, 13, 17], [8, 7, 7, 13, 18], [6, 7, 7, 10, 14], [7, 7, 7, 10, 15, 16], [8, 7, 7, 10, 15, 17], [9, 7, 7, 10, 15, 18], [6, 7, 7, 8, 16], [7, 7, 7, 8, 17], [8, 7, 7, 8, 18], [6, 7, 7, 5, 16], [7, 7, 7, 5, 17], [8, 7, 7, 5, 18], [5, 7, 9, 5, 16], [6, 7, 9, 5, 17], [7, 7, 9, 5, 18], [5, 7, 9, 8, 16], [6, 7, 9, 8, 17], [7, 7, 9, 8, 18], [6, 7, 11, 5, 16], [7, 7, 11, 5, 17], [8, 7, 11, 5, 18], [6, 7, 11, 8, 16], [7, 7, 11, 8, 17], [8, 7, 11, 8, 18]]}; }
@@ -266,7 +270,7 @@ let lvl = 'deb'; try { const d = JSON.parse(localStorage.getItem('greencut.parco
 let crsId = (keep && keep.course) || 'augusta'; if (!(keep && keep.course)) { try { const q = localStorage.getItem('greencut.course'); if (q && COURSE_DATA[q]) { crsId = q; } } catch (x) { crsId = 'augusta'; } }
 const s = {
 course: crsId, screen: 'table', gateHide: false, nP: NP, sortBy: 'net', soundOn: snd.on, sndVol: snd.vol, av: prf.av, pseudo: ps, pseudoDraft: ps, pseudoMsg: '', why: '', club: prf.club, ball: prf.ball, golf: prf.golf, league: prf.league,
-games: 1, gate: false, reload: false, fees: 1250, pts: 8400, dir: 'f2p', amt: 300, expired: false, feesMsg: '',
+games: 1, gate: false, regle: false, finJetons: 0, finAvant: 0, reload: false, fees: 1250, pts: 8400, dir: 'f2p', amt: 300, expired: false, feesMsg: '',
 hist: [ { a: 'Partie 1 : mise de départ', t: 'À l’instant', d: '−10 000 pts', e: '', cls: 'hf' }, { a: 'Points du jeu → fees', t: 'Aujourd’hui · 19:12', d: '−12 000 pts', e: '+120 fees', cls: 'hp' }, { a: 'Fees → points du jeu', t: '12 nov. · 21:40', d: '−200 fees', e: '+20 000 pts', cls: 'hf' } ],
 quit: false, askQuit: false, tuto: false, moreOpt: false, aidDetail: false, stacks: Z(10000), strokes: Array.from({ length: NP }, () => []), hole: 1, prevPos: null, trend: {}, help: lvl === 'deb', level: lvl
 };
@@ -438,7 +442,7 @@ this.aiAct(h, st, log, who);
 }
 deal(stacks, hole, strokes, recIn, prev) {
 const rc = (recIn || Z(0)).slice(); const st = stacks.slice(); const par = this.pars()[hole - 1]; const dealer = (hole - 1) % NP;
-const log = [ { a: 'Trou ' + hole + ' · par ' + par, b: this.yards()[hole - 1] + ' yds' } ];
+const log = [ { a: 'Trou ' + hole + ' · par ' + par, b: this.metres()[hole - 1] + ' m' } ];
 const outP = st.map((v) => v <= 0);
 const noBet = outP.filter((x) => !x).length < 2;
 const deck = [];
@@ -471,7 +475,7 @@ this.aiAct(h, st, log, who); this.setState(this.run(h, st, log, s.strokes));
 }
 turnInfo() {
 const s = this.state; const h = s.h; if (!h || h.phase !== 'bet') { return { seat: -1 }; }
-const seat = s.turnSeat !== undefined ? s.turnSeat : (h.status[0] === 'À VOUS' ? 0 : -1); return { seat, mine: seat === 0, name: seat === 0 ? 'Vous' : (seat > 0 ? this.nm(seat) : '') };
+const sq = s.turnSeat !== undefined ? s.turnSeat : (h.status[0] === 'À VOUS' ? 0 : -1); const seat = sq === 0 && h.allin && h.allin[0] ? -1 : sq; /* V95 : un joueur à tapis n'a plus rien à jouer */ return { seat, mine: seat === 0, name: seat === 0 ? 'Vous' : (seat > 0 ? this.nm(seat) : '') };
 }
 heroAct(kind, toArg, seat) {
 const s = this.state; if (s.h.phase !== 'bet' || s.aiPending) { return; }
@@ -694,7 +698,73 @@ if (/(TableMobile|TableMobilePaysage|Prototype)(\.dc)?\.html/.test(href) && !/[?
 e.preventDefault(); e.stopPropagation(); c.setState({ leaveTo: href, askQuit: true, sheet: 'quit', screen: 'table' });
 }, true);
 }
-leaveLabel(href) { return /GreencutTour/.test(href) ? 'le Greencut Tour' : (/ModeJeu/.test(href) ? 'le choix du mode de jeu' : (/ChoixParcours/.test(href) ? 'le choix du parcours' : 'une autre page')); }
+// ---------- V95 : bouton Retour et touche Échap ----------
+// Ils ferment la fenêtre ouverte, ou ramènent à la table. À la table, sans fenêtre, Retour demande la confirmation habituelle : jamais de partie perdue sans accord.
+fermeFenetre() {
+const s = this.state;
+if (s.askQuit || s.sheet || s.tuto || s.showHole) { const o = s.askQuit || s.sheet ? { askQuit: false, sheet: '', leaveTo: '' } : (s.tuto ? { tuto: false } : { showHole: false }); this.setState(o); return true; }
+if (this.isLive(s) && s.screen !== 'table') { this.setState({ screen: 'table' }); return true; }
+return false;
+}
+retour() { if (typeof window.__gcFerme === 'function') { window.__gcFerme(); return; } if (this.fermeFenetre() || this._njVu) { return; } this.setState({ askQuit: true, leaveTo: '' }); }
+// Deux étapes sont ajoutées à l'historique (sans changer d'adresse) quand le joueur touche l'écran pendant une partie ; chaque Retour en retire une.
+// Deux, car certains navigateurs ignorent une étape ajoutée sans que l'écran ait été touché.
+retourPose() {
+if (!this.isLive(this.state)) { return; } let e = null; try { e = window.history.state; } catch (x) { return; }
+if (e && e.gcPas === undefined && Object.keys(e).length) { return; } // étape d'une autre fenêtre (classement de Somabay)
+let n = (e && e.gcPas) || 0; try { while (n < 2) { n += 1; window.history.pushState({ gcPas: n }, ''); } } catch (x) { /* sans historique */ } window.__gcPas = n;
+}
+retourGuard() {
+if (typeof window === 'undefined' || !window.addEventListener || !window.history || window.__gcRetour) { return; } window.__gcRetour = true;
+const pas = (e) => (e && e.gcPas) || 0; try { window.__gcPas = pas(window.history.state); } catch (x) { window.__gcPas = 0; }
+document.addEventListener('click', () => { setTimeout(() => { const c = window.__gcTable; if (c) { c.retourPose(); } }, 0); }, true);
+window.addEventListener('popstate', (ev) => { const c = window.__gcTable; const n = pas(ev.state); const avant = window.__gcPas || 0; if (ev.state && ev.state.gcPas === undefined && Object.keys(ev.state).length) { return; }
+  window.__gcPas = n; if (!c || n >= avant) { return; } if (!c.isLive(c.state)) { window.history.go(-(n + 1)); return; } c.retour(); });
+window.addEventListener('keydown', (ev) => { const c = window.__gcTable; if (ev.key !== 'Escape' || ev.defaultPrevented || !c || typeof window.__gcFerme === 'function') { return; } const s = c.state;
+  if (c.fermeFenetre()) { ev.preventDefault(); return; } if (s.gate && !s.gateHide && s.screen === 'table' && c._gateClose) { ev.preventDefault(); c._gateClose(); } });
+}
+// ---------- V95 : en-tête, menu ☰, fenêtre de mise, fin de partie (textes et chiffres ; les règles et les mises ne changent pas) ----------
+tablePatch(v) {
+const s = this.state; if (!v || !s || !s.h) { return v; } const h = s.h; const live = this.isLive(s); const f = (n) => this.fmt(n) + ' pts'; const set = (o) => () => this.setState(o); const mp = this.aPlusieurs(); const tr = !!s.tour;
+const go = (u) => { this._leaving = true; if (typeof window !== 'undefined' && window.location) { window.location.href = u; } };
+if (v.mOpenTuto && typeof v.modeBadge === 'string') { v.modeBadge = v.modeBadge.split(' · ')[0]; } // téléphone : badge court, sous le logo et jamais sous « Aide »
+this._njVu = !!v.njOn; this._gateClose = v.gateClose;
+v.dist = this.metres()[h.hole - 1] + ' m'; const mo = String(h.phase === 'done' ? 'Showdown' : this.roundName(h.round)); v.moment = mo.charAt(0).toUpperCase() + mo.slice(1).toLowerCase(); v.momentMin = v.moment.toLowerCase();
+v.sonTxt = s.soundOn === false ? 'Son coupé' : 'Son activé'; v.aideTxt = s.help ? 'Aide : active' : 'Aide : inactive'; v.ndCard = s.screen === 'card' ? 'on' : ''; v.ndBoard = s.screen === 'board' ? 'on' : '';
+// joueur à tapis : rien à décider avant la fin du trou
+v.tapisOn = !!(live && h.phase === 'bet' && h.allin && h.allin[0] && !h.folded[0]); v.actOn = !v.tapisOn; v.tapisTxt = 'Votre tapis se joue : attendez la fin du trou.'; v.helpIdleTxt = v.tapisOn ? v.tapisTxt : 'Trou terminé ou main couchée : aide au prochain trou.';
+if (v.tapisOn && Array.isArray(v.seats) && v.seats[0] && /À VOUS/.test(v.seats[0].stat)) { v.seats[0].stat = 'TAPIS'; }
+// « Retour à la table » pendant une partie ; « Retour » depuis le compte fees ouvert par une fenêtre ; sinon « Mode de jeu »
+const de = s.screen === 'fees' && !live ? s.feesDe : ''; v.rtTable = !!(live && s.screen !== 'table'); v.rtFees = !!de; v.rtMode = !live && !de && s.screen !== 'table'; v.rtFeesGo = set({ screen: de || 'table', feesDe: '' });
+// menu ☰ : la même liste sur téléphone et sur ordinateur
+v.mnOn = s.sheet === 'menu'; v.shMenu = false; if (v.sheetOpen !== undefined && v.mnOn) { v.sheetOpen = false; }
+v.mnOpen = () => { this.setState({ sheet: 'menu', showHole: false, moreOpt: false }); setTimeout(() => { const x = typeof document !== 'undefined' && document.querySelector('.tmn-x'); if (x) { x.focus({ preventScroll: true }); } }, 30); };
+v.mnX = () => { this.setState({ sheet: '' }); setTimeout(() => { const x = typeof document !== 'undefined' && [].filter.call(document.querySelectorAll('.tmn-b'), (b) => b.getClientRects().length)[0]; if (x) { x.focus({ preventScroll: true }); } }, 30); };
+v.mnLive = live; v.mnFini = this.partieFinie(s); v.mnTable = set({ sheet: '', screen: 'table' }); v.mnCard = set({ sheet: '', screen: 'card' }); v.mnBoard = set({ sheet: '', screen: 'board' }); v.mnProfil = set({ sheet: '', screen: 'profil' });
+v.mnRegles = v.mOpenTuto ? set({ sheet: 'tuto' }) : set({ sheet: '', tuto: true, screen: 'table' }); v.mnAideTxt = s.help ? 'toucher pour couper' : 'toucher pour activer'; v.mnMode = live ? 'une confirmation est demandée' : ''; v.mnFold = set({ sheet: 'fold', screen: 'table' }); v.mnQuit = set({ sheet: '', askQuit: true, screen: 'table' }); v.sheetX = set({ sheet: '', leaveTo: '' });
+if (!this.finDirecte()) { return v; }
+// fenêtre de mise : la même dans les 3 modes ; rien n'est prélevé avant « Je confirme »
+if (v.gateOver !== undefined) { v.gateOver = v.gateOver && s.screen === 'table'; }
+const ferme = v.startLabel === 'Tour fermé'; const bas = s.pts < 10000; const peut = !bas || (!s.expired && s.fees >= 100); const c = this.crs(); const par = this.pars().reduce((a, b) => a + b, 0);
+v.miTitre = ferme ? v.gateTitle : 'Nouvelle partie classique'; v.miSous = c.name; v.miTxt = 'Vos jetons restants sont recrédités à la fin.';
+if (tr && !ferme) { const ft = s.lg ? LEAGUE.findTour(s.lg) : null; const T = s.lg ? null : TOUR.load(); const r = ft ? Math.max(1, Math.min(LEAGUE.tst(LEAGUE.load(), s.lg).phase, ft.t.rounds)) : (T ? T.phase : 1);
+  v.miTitre = (ft ? ft.l.name : 'Greencut Tour') + ' · carte du tour ' + r + (ft && ft.t.rounds > 1 ? ' sur ' + ft.t.rounds : ''); v.miSous = (ft ? c.name + (ft.l.holes === 9 ? ' (9 trous joués deux fois)' : '') + ' · Par ' + LEAGUE.parOf(ft.l) + ' · ' + LEAGUE.dayTxt(ft.t.start, r - 1) : 'Parcours ' + COURSE_DATA[TOUR_CFG.course].short + ' · Par ' + par + ' · ' + TOUR_CFG.days[r - 1]);
+  v.miTxt = 'Votre meilleure carte du ' + (ft ? 'tour' : 'jour') + ' compte. Vos jetons restants sont recrédités à la fin.'; }
+v.miAbd = this._abdMsg || ''; v.miChiffres = !ferme; v.miFerme = ferme; v.miPeut = !ferme && peut; v.miConv = !ferme && bas && peut; v.miImp = !ferme && !peut; v.miWhy = ferme ? v.gateIntro : '';
+v.miAvant = f(s.pts); v.miApres = f(bas ? s.pts : s.pts - 10000); v.miFeesAv = this.fmt(s.fees) + ' fees'; v.miFeesAp = this.fmt(s.fees - 100) + ' fees'; v.miConvTxt = 'Il vous reste ' + f(s.pts) + '. 100 fees deviennent 10 000 pts, puis la mise est prise.';
+v.miImpTxt = 'Il vous reste ' + f(s.pts) + '. ' + (s.expired ? 'Votre carte est expirée : la conversion de fees est impossible.' : 'Il vous faut au moins 100 fees pour jouer : gagnez des fees avec votre carte LeClub Golf.');
+// fin de partie : un seul écran (résultat, jetons recrédités, solde, suite)
+v.finOn = this.partieFinie(s);
+if (v.finOn) { const me = this.board('net').rows.find((x) => x.i === 0); const abd = !!(me && me.abd); const k = s.tourCard; const sg = (n) => this.signed(n); const cp = tr ? (s.lg ? LEAGUE.canPlay(LEAGUE.load(), s.lg) : TOUR.canPlay(TOUR.load())) : { ok: true };
+  v.finTitre = abd ? 'Partie terminée' : 'Vous terminez ' + this.rankTxt(me.pos); v.finAbd = abd; v.finClasse = !abd; v.finAbdTxt = abd ? v.finalTxt : ''; v.finNet = me ? sg(me.net) : ''; v.finBrut = me ? sg(me.sum) : ''; v.finBonus = me ? sg(me.bonus) : '';
+  v.finCarteOn = !!(tr && s.tourDone && k); v.finCarte = v.finCarteOn ? 'Carte déposée : net ' + sg(k.net) + (k.kept ? ', retenue.' : '. Votre meilleure carte du ' + (s.lg ? 'tour' : 'jour') + ' reste à ' + sg(k.best) + '.') : '';
+  v.finSolde = !!s.regle && !abd; v.finJetOn = v.finSolde && s.finJetons > 0; v.finJet0 = v.finSolde && !s.finJetons; v.finJet = '+ ' + f(s.finJetons); v.finAv = f(s.finAvant); v.finAp = f(s.finAvant + s.finJetons);
+  v.finPeut = !!cp.ok; v.finNon = !cp.ok; v.finWhy = cp.ok ? '' : cp.why; v.finGoLbl = tr ? 'Rejouer une carte' : 'Rejouer une partie'; v.finGo = () => { if (mp) { go(this.tourLink('classic')); return; } this.settle(); this.setState({ screen: 'table', gateHide: false, sheet: '' }); };
+  v.replay = v.finGo; v.finOutLbl = tr ? 'Retour au tournoi' : 'Choisir un autre mode'; v.finOut = () => go(tr ? v.tourHref : this.tourLink('mode'));
+  if (v.openRank) { v.openRank = set({ screen: 'board', sheet: '' }); } }
+return v;
+}
+leaveLabel(href) { return /LeagueTour/.test(href) ? 'la league' : /GreencutTour/.test(href) ? 'le Greencut Tour' : (/ModeJeu/.test(href) ? 'le choix du mode de jeu' : (/ChoixParcours/.test(href) ? 'le choix du parcours' : 'une autre page')); }
 autoWatch() {
 const s = this.state; if (!s || !s.watch || !s.h || s.gate || s.quit || s.h.phase !== 'done' || this._watchT || typeof setTimeout === 'undefined') { return; }
 this._watchT = setTimeout(() => { this._watchT = null; const k = this.state; if (!k || !k.watch || k.gate || k.quit || !k.h || k.h.phase !== 'done') { return; } if (k.h.hole >= 18) { this.setState({ screen: 'board', watch: false }); return; } this.advance(false); }, this._pace === false ? 30 : 3000);
@@ -712,7 +782,7 @@ let prev = cur && cur.h ? cur.h : h; while (hole < 18) { d = this.deal(st, hole 
 const fin = d || cur || {}; if (fin.h) { this.fixeBonus(fin.h, 0, fixe); if (fin.h.eh) { fin.h.eh[0] = 0; } } const stacks = (fin.stacks || st).slice(); stacks[0] = bank;
 this.setState(Object.assign({}, fin, { stacks, strokes: fin.strokes || strokes, hole, reload: false, prevPos: null, trend: { net: {}, brut: {} }, finishedEarly: true, foldedRest: trou, watch: false, askQuit: false, sheet: '', screen: 'board' }));
 } finally { this._pace = pace0; this._tok = (this._tok || 0) + 1; }
-if (!this.state.gate) { this.settle(); }
+this.finPartie();
 return true;
 }
 idleTimeout(key) {
@@ -805,7 +875,7 @@ return v;
 }
 gamePatch(v) {
 const s = this.state; if (!v || !s) { return v; }
-if (typeof document !== 'undefined') { this.leaveGuard(); }
+if (typeof document !== 'undefined') { this.leaveGuard(); this.retourGuard(); }
 if (this._resumeKick && typeof setTimeout !== 'undefined') { this._resumeKick = false; setTimeout(() => { const k = this.state; if (k && k.h && k.h.phase === 'bet' && !k.gate && !k.quit) { const tok = (this._tok = (this._tok || 0) + 1); const h2 = JSON.parse(JSON.stringify(k.h)); h2.tok = tok; this.setState({ h: h2, aiPending: true }); setTimeout(() => { this.aiStep(tok); }, this._pace === false ? 0 : 400); } }, 30); }
 this.autoWatch();
 const live = this.isLive(s); if (this._abdMsg && live) { this._abdMsg = ''; } const elim = !!(s.stacks && s.stacks[0] <= 0); const left = s.h ? 18 - s.h.hole + (s.h.phase === 'done' ? 0 : 1) : 0;
@@ -975,6 +1045,7 @@ if (typeof document !== 'undefined' && p && Array.isArray(n.hist) && n.hist !== 
 this.departAttendu(n);
 // V83 : table à plusieurs : fin de partie (18 trous joués) -> multiplayer.js rend les jetons restants sur le solde, une seule fois
 if (this._mpEnd && n.h && n.hole >= 18 && n.h.phase === 'done' && Array.isArray(n.stacks)) { try { this._mpEnd(n); } catch (x) { /* solde local */ } }
+if (this.finDirecte() && !n.regle && this.partieFinie(n)) { this.crediter(); }
 // V83 : à une table à plusieurs, le solde est tenu par multiplayer.js (mise prise au lancement, jetons restants recrédités à la fin)
 if (typeof document !== 'undefined' && !this._mpWallet && (n.tour || WALLET.saved()) && p && (n.pts !== p.pts || n.fees !== p.fees) && typeof n.pts === 'number') { WALLET.set({ pts: n.pts, fees: n.fees }); }
 if (!n.tour || n.tourDone || !n.h || n.h.hole < 18 || n.h.phase !== 'done' || !n.strokes || !n.strokes[0] || n.strokes[0].length < 18) { return; }
@@ -988,7 +1059,7 @@ const card = c ? { round: c.r, net: c.net, brut: c.brut, bonus: c.bonus, kept: b
 this.setState({ tourDone: true, tourCard: card });
 }
 tourPatch(v) {
-v = this.tourPatch0(v); if (v && this._abdMsg) { if (typeof v.gateIntro === 'string') { v.gateIntro = this._abdMsg + ' ' + v.gateIntro; } if (typeof v.tableMsg === 'string') { v.tableMsg = this._abdMsg; } } return v;
+v = this.tablePatch(this.tourPatch0(v)); if (v && this._abdMsg) { if (typeof v.gateIntro === 'string') { v.gateIntro = this._abdMsg + ' ' + v.gateIntro; } if (typeof v.tableMsg === 'string') { v.tableMsg = this._abdMsg; } } return v;
 }
 tourPatch0(v) {
 v = this.gamePatch(v);
@@ -1031,11 +1102,17 @@ if (Array.isArray(v.nOpts)) { v.nOpts = v.nOpts.map((o) => Object.assign({}, o, 
 if (v.lowFunds && v.gateIntro) { v.gateIntro += ' Solde insuffisant pour la mise : pour continuer le test, rechargez le solde de démonstration.'; }
 return v;
 }
-settle() {
-const s = this.state; const fin = s.stacks[0]; const pts = s.pts + fin;
-const hist = [ this.histFin(s, fin) ].concat(s.hist); // V94 : une seule ligne par partie terminée
-this.setState({ gate: true, pts, hist });
+// V95 : les jetons reviennent sur le solde dès la fin de la partie, une seule fois ; la mise suivante n'est demandée que si le joueur rejoue.
+// À plusieurs, le solde est tenu par multiplayer.js : on garde seulement les montants à montrer. finDirecte : Somabay garde sa propre fin de partie.
+finDirecte() { return true; }
+crediter() {
+const s = this.state; if (s.regle) { return; } const fin = Math.max(0, s.stacks[0] || 0);
+if (this.aPlusieurs() || this._mpWallet) { this.setState({ regle: true, finJetons: s.mpAbd ? 0 : fin, finAvant: s.pts }); return; }
+this.setState({ regle: true, finJetons: fin, finAvant: s.pts, pts: s.pts + fin, hist: [ this.histFin(s, fin) ].concat(s.hist) }); // V94 : une seule ligne par partie terminée
 }
+settle() { this.crediter(); this.setState({ gate: true }); }
+finPartie() { if (this.finDirecte()) { this.crediter(); } else if (!this.state.gate) { this.settle(); } }
+partieFinie(n) { return !!(n && n.h && n.h.hole >= 18 && n.h.phase === 'done' && !n.gate && !n.quit); }
 newGame(pts, hist) {
 const s = this.state; const g = 1 + (hist || []).reduce((m, x) => { const q = /^(?:Partie|Carte) (\d+)/.exec((x && x.a) || ''); return q ? Math.max(m, Number(q[1])) : m; }, s.fresh ? 0 : (s.games || 1)); // V94 : la première partie est la « Partie 1 »
 const keep = { tour: !!s.tour, lg: s.tour ? (s.lg || '') : '', tourAt: s.tour ? Date.now() : 0, course: s.course, nP: s.nP, soundOn: s.soundOn, sndVol: s.sndVol, av: s.av, pseudo: s.pseudo, pseudoDraft: s.pseudoDraft, club: s.club, ball: s.ball, golf: s.golf, league: s.league, level: s.level, help: s.help, expired: s.expired, fees: s.fees, dir: s.dir, amt: s.amt, games: g, gate: false, finishedEarly: false, reload: false, screen: 'table', pts: pts - 10000, hist: [ { a: 'Partie ' + g + ' : mise de départ', t: 'À l’instant', d: '−10 000 pts', e: '', cls: 'hf' } ].concat(hist) };
@@ -1110,7 +1187,7 @@ put(g[0] + 1, g[1] - 14, 3, 26, '#ffffff', { rad: '1px' });
 put(g[0] + 8, g[1] - 24, 14, 8, '#ff4fa3', { rad: '1px' });
 put(P0[0], P0[1] + 8, 34, 12, '#b9acd6', { rad: '3px' });
 const need = par === 3 ? '1 coup' : (par === 4 ? '2 coups' : '3 coups');
-return { shapes: sh, note: D[4], tip: 'Par ' + par + ' : ' + need + ' pour atteindre le green, puis le putt.' };
+return { shapes: sh, note: PHRASE_M(D[4]), tip: 'Par ' + par + ' : ' + need + ' pour atteindre le green, puis le putt.' };
 }
 }
 /* ---------- GREENCUT TOUR : mode Tournoi (version solo de test, données locales) ----------
@@ -1825,7 +1902,7 @@ window.GreencutEngine = {
   scoreLook(rel, par, o) { return GreencutEngineBase.prototype.scoreLook.call(GreencutEngineBase.prototype, rel, par, o); },
   courseCatalog() { return GreencutEngineBase.prototype.courseCatalog.call({}); },
   courseSearch(q) { return GreencutEngineBase.prototype.courseSearch.call({ courseCatalog: GreencutEngineBase.prototype.courseCatalog }, q); },
-  courseInfo(id) { const c = COURSE_DATA[id]; if (!c) { return null; } return { id: c.id, name: c.name, place: c.place, country: c.country, tee: c.tee, source: c.source || '', tip: c.tip, unit: c.unit || 'yds', nine: !!c.nine, demoDist: !!c.demoDist, par: c.pars.reduce((a, b) => a + b, 0), len: (c.m || c.yards).reduce((a, b) => a + b, 0), holes: c.pars.map((p, i) => ({ n: i + 1, par: p, yds: c.yards[i], m: c.m ? c.m[i] : null, name: c.names[i], idx: c.idx[i] })) }; },
+  courseInfo(id) { const c = COURSE_DATA[id]; if (!c) { return null; } return { id: c.id, name: c.name, place: c.place, country: c.country, tee: c.tee, source: c.source || '', tip: c.tip, unit: 'm', nine: !!c.nine, demoDist: !!c.demoDist, par: c.pars.reduce((a, b) => a + b, 0), len: METRES(c).reduce((a, b) => a + b, 0), holes: c.pars.map((p, i) => ({ n: i + 1, par: p, yds: c.yards[i], m: METRES(c)[i], name: c.names[i], idx: c.idx[i] })) }; },
   fmt(n) { return GreencutEngineBase.prototype.fmt.call({}, n); },
   courseSaved() { try { const q = localStorage.getItem('greencut.course'); if (q && COURSE_DATA[q] && !COURSE_DATA[q].leagueOnly && !COURSE_DATA[q].tourOnly) { return q; } } catch (x) { } return 'augusta'; },
   courseSave(id) { if (!COURSE_DATA[id]) { return false; } try { localStorage.setItem('greencut.course', id); } catch (x) { } return true; },
