@@ -758,7 +758,8 @@ profilPatch(v) {
 v.nvPas = true; v.nvPage = false; if (!this.navCommune()) { return v; } const s = this.state; const live = this.isLive(s); const pf = s.screen === 'profil'; const change = pf && this.profilChange(); const fav = !!v.pTabFav;
 if (s.pfOk && change) { setTimeout(() => { if (this.state.pfOk && this.profilChange()) { this.setState({ pfOk: '' }); } }, 0); }
 const vr = NAV.version(); v.mnVers = !live && vr.vmOn; v.vmLbl = vr.vmLbl; v.vmGo = vr.vmGo; v.nvPage = !live && (pf || s.screen === 'fees'); v.nvPas = !v.nvPage; if (v.navDisp !== undefined && v.nvPage) { v.navDisp = 'none'; }
-if (v.nvPage) { const ps = v.pseudo; Object.assign(v, this.navMenu(s.menu, () => this.setState({ menu: !this.state.menu }), pf ? (fav ? 'favoris' : 'profil') : 'fees', pf ? { favoris: () => v.goPTabFav(), profil: () => v.goPTabMain() } : {})); v.pseudo = ps; NAV.clavier(); }
+if (v.nvPage) { const ps = v.pseudo; Object.assign(v, this.navMenu(s.menu, () => this.setState({ menu: !this.state.menu }), pf ? (fav ? 'favoris' : 'profil') : 'fees', pf ? { favoris: () => v.goPTabFav(), profil: () => v.goPTabMain() } : {})); v.pseudo = ps; NAV.clavier();
+if (s.screen === 'fees' && s.feesDe === 'table' && s.gate) { Object.assign(v, { nvPlayOn: true, nvPlayLbl: 'Jouer', nvPlayCls: '', nvPlayOff: 'false', nvWhyOn: false, nvPlay: () => this.setState({ screen: 'table', feesDe: '', menu: false }) }); } } // V97 : même fenêtre de mise, comme « Retour »
 v.pfTitre = fav ? 'Mes favoris' : (this.profilNouveau() ? 'Créer mon joueur' : 'Mon profil'); v.pfSave = () => this.profilSauve(); v.pfNote = change ? 'Changements non enregistrés' : (s.pfOk || ''); v.pfNoteCls = change ? 'pfn chg' : 'pfn'; v.pfSaveOn = pf && !fav; v.pfErr = pf ? (s.pseudoMsg || (PSEUDO.reserve(s.pseudoDraft) ? ((s.pseudoDraft || '').trim() === s.pseudo ? PSEUDO.avisTxt : PSEUDO.msg) : '')) : ''; v.pfErrOn = !!v.pfErr;
 v.pfGolf = GOLF_NAMES[s.golf] || ''; v.pfClub = s.club; v.pfBalle = v.ballAsk ? 'à choisir' : s.ball; v.pfLg = (v.leagues || []).map((x) => x.name).join(', ') || 'aucune'; v.pfPts = this.fmt(s.pts) + ' pts'; v.pfFees = this.fmt(s.fees) + ' fees';
 v.pfAskOn = !!s.pfAsk && pf; v.pfAskX = () => this.setState({ pfAsk: false, pfTo: '' });
@@ -1417,6 +1418,8 @@ const TOUR = {
   },
   phaseLabel(T) { const p = T.phase; if (p > 4) { return 'Résultats · lundi 25 janvier'; } return TOUR_CFG.days[p - 1] + ' · tour ' + p + (p === 3 ? ' (cut publié)' : ''); },
   nextLabel(T) { return ['', 'Passer au vendredi (tour 2)', 'Publier le cut et passer au samedi', 'Passer au dimanche (tour 4)', 'Clore le tournoi et publier les résultats', ''][T.phase] || ''; },
+  // rang affiché de chaque joueur classé (T3 → 3) : les flèches ▲▼ comparent les deux rangs que le joueur voit, ex æquo compris
+  rangs(rows) { const v = {}; rows.forEach((r) => { if (r.pos && r.sect !== 'abd') { v[r.id] = Number(String(r.pos).replace('T', '')); } }); return v; },
   // Classement : vue d'un tour (1 à 4), net (officiel) ou brut ; joueurs en abandon en bas, sous la ligne « Abandons »
   standings(T, o) {
     o = o || {}; const P = Math.min(T.phase, 4); const view = Math.max(1, Math.min(o.round || P, P)); const mode = o.mode === 'brut' ? 'brut' : 'net'; const closed = T.phase > view;
@@ -1424,12 +1427,12 @@ const TOUR = {
     const cutOn = !!T.cut && view >= 3; const rows = []; const tot = (p, n, f) => { let s = 0; let k = 0; for (let r = 1; r <= n; r++) { if (p.rounds[r - 1]) { s += p.rounds[r - 1][f]; k++; } } return { s, k }; };
     const sortKey = (p, n) => { const a = tot(p, n, mode); const b = tot(p, n, mode === 'net' ? 'brut' : 'net'); const L = p.rounds[Math.min(n, a.k) - 1] || { net: 0, b9: 99, dep: 9999 }; return [a.s, b.s, L[mode] || 0, L.b9, L.dep]; };
     const rank = (list, n) => list.slice().sort((x, y) => this.cmp(sortKey(x, n), sortKey(y, n)) || (x.id < y.id ? -1 : 1));
-    const prevPos = {}; if (view >= 2) { rank(all.filter((p) => !(p.abd && p.abd <= view - 1) && this.playedAll(p, view - 1) && (!(T.cut && view - 1 >= 3) || this.qualified(T, p.id))), view - 1).forEach((p, i) => { prevPos[p.id] = i + 1; }); }
+    const avant = view >= 2 && !o.seul ? TOUR.rangs(this.standings(T, { round: view - 1, mode, seul: true }).rows) : {};
     const live = all.filter((p) => !isAbd(p)); const inQ = cutOn ? live.filter((p) => this.qualified(T, p.id)) : live; const outQ = cutOn ? live.filter((p) => !this.qualified(T, p.id)) : [];
     const mk = (p, pos, tie, sect) => {
       const cells = []; for (let r = 1; r <= 4; r++) { const x = p.rounds[r - 1]; let t = ''; if (r > view) { t = ''; } else if (sect === 'cut' && r >= 3) { t = 'CUT'; } else if (p.abd && r >= p.abd && p.abd < T.phase) { t = 'ABD'; } else if (x) { t = this.signed(x[mode]); } else { t = r === T.phase ? '—' : ''; } cells.push(t); }
-      const n = sect === 'cut' ? Math.min(view, 2) : view; const t = tot(p, n, mode); const mv = prevPos[p.id] && pos ? prevPos[p.id] - pos : 0;
-      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: t.k ? this.signed(t.s) : '—', thru: t.k, move: mv > 0 ? '▲' + mv : (mv < 0 ? '▼' + (-mv) : ''), moveCls: mv > 0 ? 'up' : (mv < 0 ? 'dn' : ''), sect, toPlay: !p.rounds[view - 1] && view === T.phase && sect !== 'abd' };
+      const n = sect === 'cut' ? Math.min(view, 2) : view; const t = tot(p, n, mode); const mv = sect === 'in' && avant[p.id] && pos ? avant[p.id] - pos : 0;
+      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: t.k ? this.signed(t.s) : '—', s: t.s, thru: t.k, move: mv > 0 ? '▲' + mv : (mv < 0 ? '▼' + (-mv) : ''), moveCls: mv > 0 ? 'up' : (mv < 0 ? 'dn' : ''), sect, toPlay: !p.rounds[view - 1] && view === T.phase && sect === 'in' };
     };
     const place = (list, n, sect, start) => {
       const none = list.filter((p) => tot(p, n, mode).k === 0); const ord = rank(list.filter((p) => tot(p, n, mode).k > 0), n); const out = []; ord.forEach((p) => { const t = tot(p, n, mode).s; const g = out[out.length - 1]; if (g && g.t === t) { g.ps.push(p); } else { out.push({ t, ps: [p] }); } });
@@ -1444,20 +1447,32 @@ const TOUR = {
     place(inQ, view, 'in'); const nIn = rows.length; place(outQ, 2, 'cut', nIn);
     all.filter(isAbd).forEach((p) => { rows.push(mk(p, 0, false, 'abd')); });
     const meIdx = rows.findIndex((r) => r.me);
-    // V71 : cut provisoire pendant les tours 1 et 2 (avant la publication du cut)
-    let cw = null; if (!T.cut && view <= 2 && view === P) { const nt = (p) => tot(p, view, 'net'); const has = live.filter((p) => nt(p).k > 0); const meP = has.find((p) => p.me);
-      cw = this.cutWatch(has.map((p) => nt(p).s), meP ? nt(meP).s : null, TOUR_CFG.cut);
-      if (cw) { cw.idx = mode === 'net' ? rows.findIndex((r) => r.sect === 'in' && r.thru > 0 && nt(all.find((p) => p.id === r.id)).s > cw.line) : -1; cw.label = 'Cut provisoire à ' + cw.lineTxt + ' · les ' + cw.n + ' premiers après le tour 2 sont qualifiés'; } }
-    return { cw, rows, view, mode, closed, cutOn, nIn, cutLine: T.cut ? this.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, nAbd: rows.filter((r) => r.sect === 'abd').length, nCut: rows.filter((r) => r.sect === 'cut').length, meIdx, me: rows[meIdx] || null, total: all.length };
+    // V97 : ligne du cut (provisoire, puis publiée), toujours placée par le calcul du jeu, jamais par le score affiché
+    const meP = all.find((p) => p.me); const cut = mode === 'net' ? this.cutInfo(rows, { n: TOUR_CFG.finale ? 0 : TOUR_CFG.cut, apres: 2, view, courant: P, phase: T.phase, pub: T.cut, meS: meP ? tot(meP, Math.min(view, 2), 'net').s : 0 }) : null;
+    const cw = cut && !cut.pub && !cut.tous ? cut : null;
+    return { cut, cw, rows, view, mode, closed, cutOn, nIn, cutLine: T.cut ? this.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, nAbd: rows.filter((r) => r.sect === 'abd').length, nCut: rows.filter((r) => r.sect === 'cut').length, meIdx, me: rows[meIdx] || null, total: all.length };
   },
-  // V71 : cut provisoire (avant sa publication) : score net de la n-ième place parmi les joueurs qui ont une carte,
-  // et situation du joueur par rapport à cette ligne (dans le cut, sur la ligne, hors du cut). null si tout le monde passe.
-  cutWatch(nets, meNet, n) { if (!n || nets.length <= n) { return null; } const s = nets.slice().sort((x, y) => x - y); const line = s[n - 1]; const lt = this.signed(line);
-    let meTxt = ''; let meCls = ''; if (meNet !== null && meNet !== undefined) { const d = meNet - line; const k = Math.abs(d); const cp = k + ' coup' + (k > 1 ? 's' : '');
-      if (d < 0) { meTxt = 'Dans le cut (' + lt + ') · ' + cp + ' d’avance'; meCls = 'cin'; } else if (d === 0) { meTxt = 'Sur la ligne du cut (' + lt + ') · aucune marge'; meCls = 'cline'; } else { meTxt = 'Hors du cut (' + lt + ') · ' + cp + ' de retard'; meCls = 'cout'; } }
-    return { line, lineTxt: lt, n, meTxt, meCls }; },
-  // Projection du cut pendant les tours 1 et 2 : 50e place provisoire
-  cutProjection(T) { if (T.cut || T.phase > 2) { return null; } const n = T.phase; const el = this.players(T).filter((p) => !(p.abd && p.abd <= n) && this.playedAll(p, n)); const ord = this.order(el, n); const p = ord[Math.min(ord.length, TOUR_CFG.cut) - 1]; return p ? this.signed(this.sumR(p, 1, n, 'net')) : ''; }
+  // V97 : ligne du cut, la même au Tour et en League. rows : classement au net, dans l'ordre officiel (ex æquo départagés).
+  // o.n : places ; o.apres : tour du cut ; o.pub : cut publié ou null. idx : la ligne passe juste avant rows[idx].
+  // Avant la publication, un joueur qui n'a pas encore joué le tour du jour compte avec ses tours joués (choix 2A du 01/01/2027).
+  // meTxt : situation du joueur ; elle suit son rang, pas seulement son score. null : pas de cut, ou ligne non montrée dans cette vue.
+  cutInfo(rows, o) {
+    if (!o.n || (o.pub ? o.view < o.apres : (o.view !== o.courant || o.view > o.apres))) { return null; }
+    const cl = rows.filter((r) => r.thru > 0 && r.sect !== 'abd'); const dans = o.pub ? cl.filter((r) => r.sect === 'in' && (o.view > o.apres || o.pub.ids.indexOf(r.id) >= 0)) : cl.slice(0, o.n);
+    const fini = o.pub ? o.pub.n : o.n; const res = { pub: !!o.pub, n: fini, tous: cl.length <= dans.length, idx: -1, line: null, lineTxt: '', egal: false, egalTxt: '', label: '', meTxt: '', meCls: '', dedans: false };
+    const me = cl.find((r) => r.me); res.dedans = !!me && dans.indexOf(me) >= 0; const aJouer = !!(me && me.toPlay && !o.pub); const tj = 'tour ' + o.view + ' à jouer';
+    if (res.tous) { if (aJouer) { res.meTxt = 'Dans le cut pour l’instant · ' + tj + ', sinon abandon (ABD)'; res.meCls = 'cline'; } return res; }
+    const der = dans[dans.length - 1]; const suiv = cl[dans.length]; res.idx = rows.indexOf(suiv); res.line = o.pub ? o.pub.line : der.s; res.egal = o.pub ? !!o.pub.tieBroken : der.s === suiv.s;
+    const lt = this.signed(res.line); res.lineTxt = lt; const tr = o.pub ? o.apres : o.view;
+    if (res.egal) { res.egalTxt = 'Égalité à ' + lt + ' : départage au brut, puis ' + (tr > 1 ? 'au tour ' + tr : 'aux 9 derniers trous') + '.'; }
+    const partis = o.pub ? fini - dans.length : 0;
+    res.label = o.pub ? 'Ligne du cut · ' + fini + ' qualifiés à ' + lt + (partis > 0 ? ' (dont ' + partis + ' en abandon depuis)' : '') : 'Cut provisoire à ' + lt + ' · les ' + fini + ' premiers passent';
+    if (me) { const d = o.meS - res.line; const k = Math.abs(d); const cp = k + ' coup' + (k > 1 ? 's' : '');
+      if (res.dedans) { res.meCls = d < 0 ? 'cin' : 'cline'; res.meTxt = d < 0 ? 'Dans le cut (' + lt + ') · ' + cp + ' d’avance' : (res.egal ? 'Dans le cut, au départage' : 'Dans le cut (' + lt + ') · aucune marge'); if (aJouer) { res.meCls = 'cline'; res.meTxt = 'Dans le cut pour l’instant · ' + tj + ', sinon abandon (ABD)'; } }
+      else { res.meCls = 'cout'; res.meTxt = (d > 0 ? 'Hors du cut (' + lt + ') · ' + cp + ' de retard' : 'Hors du cut, au départage') + (aJouer ? ' · ' + tj : ''); } }
+    return res; },
+  // score du cut provisoire (celui de la ligne du classement) ; vide s'il n'y a pas de ligne
+  cutProjection(T) { const c = this.standings(T, {}).cw; return c ? c.lineTxt : ''; }
 };
 // Initiales du pseudo : « Tiger Woods » → TW, « MaxFairway » → MF, « Max » → MA
 function initialsOf(name) {
@@ -1519,9 +1534,14 @@ const LEAGUE = {
   engaged(S) { return !!(S && ((S.reg && Object.keys(S.reg).length) || (S.t && Object.keys(S.t).some((k) => S.t[k] && S.t[k].phase > 0)))); },
   anchor() { if (!this._anchor) { this.load(); } return this._anchor; },
   create() { const S = { v: 1, m: {}, reg: {}, t: {}, anchor: this.today() }; this._anchor = S.anchor; return S; },
-  load() { const S = tourStore.get(LEAGUE_KEY); if (S && S.v === 1 && S.m && S.reg) { S.t = S.t || {}; if (!S.anchor || !this.engaged(S)) { S.anchor = this.today(); } this._anchor = S.anchor; return S; } return this.create(); },
+  // V97 : une league peut n'avoir aucun tournoi à venir ; bouton de test : S.vide[id] retire les tournois de cette league, sans rien effacer
+  sansTournoi(S) { LEAGUE_CFG.forEach((l) => { l.tous = l.tous || l.tours; l.tours = S && S.vide && S.vide[l.id] ? [] : l.tous; }); return S; },
+  vider(S, id, oui) { S.vide = S.vide || {}; if (oui) { S.vide[id] = 1; } else { delete S.vide[id]; } this.save(S); return this.sansTournoi(S); },
+  // membres affichés : le joueur compte dès que le golf l'a validé (30 membres + lui = 31)
+  nbMembres(S, l) { return l.members + (this.status(S, l.id) === 'member' ? 1 : 0); },
+  load() { const S = this.sansTournoi(tourStore.get(LEAGUE_KEY)); if (S && S.v === 1 && S.m && S.reg) { S.t = S.t || {}; if (!S.anchor || !this.engaged(S)) { S.anchor = this.today(); } this._anchor = S.anchor; return S; } return this.create(); },
   save(S) { if (!S.anchor) { S.anchor = this.today(); } this._anchor = S.anchor; tourStore.set(LEAGUE_KEY, S); return S; },
-  reset() { tourStore.del(LEAGUE_KEY); return this.create(); },
+  reset() { tourStore.del(LEAGUE_KEY); return this.sansTournoi(this.create()); },
   status(S, id) { const m = S.m[id]; return m ? m.st : 'none'; },
   // nouvelle demande possible 30 jours après un refus (Proposition validée dans la spécification, § 4.4)
   retryDate(S, id) { const m = S.m[id]; return m && m.st === 'refused' ? this.plusDays(m.d, 30) : ''; },
@@ -1535,7 +1555,7 @@ const LEAGUE = {
   golfRefuse(S, id, msg) { if (this.status(S, id) !== 'pending') { return false; } S.m[id] = Object.assign(S.m[id], { st: 'refused', d: this.today(), notif: true, msg: msg || '' }); this.save(S); return true; },
   enter(S, id) { const m = S.m[id]; if (m) { m.seen = true; m.notif = false; this.save(S); } return S; },
   read(S, id) { const m = S.m[id]; if (m && m.notif && m.st !== 'member') { m.notif = false; this.save(S); } return S; },
-  leave(S, id) { if (this.status(S, id) !== 'member') { return false; } delete S.m[id]; const l = this.get(id); l.tours.forEach((t) => { delete S.reg[t.id]; }); this.save(S); return true; },
+  leave(S, id) { if (this.status(S, id) !== 'member') { return false; } delete S.m[id]; const l = this.get(id); (l.tous || l.tours).forEach((t) => { delete S.reg[t.id]; }); this.save(S); return true; },
   notifCount(S) { return Object.keys(S.m).filter((k) => S.m[k].notif).length; },
   myLeagues(S) { return LEAGUE_CFG.filter((l) => ['member', 'pending'].indexOf(this.status(S, l.id)) >= 0); },
   // places : « 20 / 50 places disponibles », « Plus que 4 places » (10 places ou moins, ou 20 % des places ou moins), « Complet · liste d'attente »
@@ -1628,26 +1648,26 @@ const LEAGUE = {
     const all = this.players(S, l, t); const a = this.cutAfter(t); const cutOn = !!T.cut && view > a;
     const isAbd = (p) => !!p.abd && p.abd <= view && p.abd < T.phase;
     const tot = (p, n) => { let s = 0; let k = 0; for (let r = 1; r <= n; r++) { if (p.rounds[r - 1]) { s += p.rounds[r - 1][mode]; k++; } } return { s, k }; };
-    const key = (p, n) => { const x = tot(p, n); const L = p.rounds[Math.min(n, x.k) - 1] || { b9: 99, dep: 9999, net: 0, brut: 0 }; return [x.s, L[mode], L.b9, L.dep]; };
+    // V97 : même ordre que le calcul officiel (TOUR.key) : net, brut cumulé, net du dernier tour, 9 derniers trous, heure de dépôt
+    const key = (p, n) => { const x = tot(p, n); const L = p.rounds[Math.min(n, x.k) - 1] || { b9: 99, dep: 9999, net: 0, brut: 0 }; let b = 0; if (mode === 'net') { for (let r = 1; r <= n; r++) { if (p.rounds[r - 1]) { b += p.rounds[r - 1].brut; } } } return [x.s, b, L[mode], L.b9, L.dep]; };
     const live = all.filter((p) => !isAbd(p)); const inQ = cutOn ? live.filter((p) => this.qualified(S, t, p.id)) : live; const outQ = cutOn ? live.filter((p) => !this.qualified(S, t, p.id)) : [];
     const rows = []; const fin = !!T.res && view === t.rounds;
-    // V67 : progression ▲ / régression ▼ depuis le tour précédent (comme au Greencut Tour)
-    const prevPos = {}; if (view >= 2) { const pv = view - 1; live.filter((p) => tot(p, pv).k === pv && (!T.cut || pv <= a || this.qualified(S, t, p.id))).sort((x, y) => TOUR.cmp(key(x, pv), key(y, pv)) || (x.id < y.id ? -1 : 1)).forEach((p, i) => { prevPos[p.id] = i + 1; }); }
+    // V67 : progression ▲ / régression ▼ depuis le tour précédent ; V97 : entre les deux rangs affichés (comme au Greencut Tour)
+    const avant = view >= 2 && !o.seul ? TOUR.rangs(this.standings(S, tid, { round: view - 1, mode, seul: true }).rows) : {};
+    const lotDe = (id) => { const x = fin ? (T.res.lots || []).find((y) => y.id === id) : null; return x ? x.lot : ''; }; // le lot écrit est toujours le lot attribué, au net comme au brut
     const mk = (p, pos, tie, sect) => { const cells = []; for (let r = 1; r <= t.rounds; r++) { const x = p.rounds[r - 1]; let c = ''; if (r > view) { c = ''; } else if (sect === 'cut' && r > a) { c = 'CUT'; } else if (p.abd && r >= p.abd && p.abd < T.phase) { c = 'ABD'; } else if (x) { c = TOUR.signed(x[mode]); } else { c = r === T.phase ? '—' : ''; } cells.push({ c }); }
-      const n = sect === 'cut' ? a : view; const x = tot(p, n); const lot = fin && sect === 'in' && pos ? this.lotFor(t, pos) : '';
-      const mv = sect === 'in' && pos && prevPos[p.id] && x.k === view ? prevPos[p.id] - pos : 0;
-      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: x.k ? TOUR.signed(x.s) : '—', thru: x.k, sect, lot, move: mv > 0 ? '▲' + mv : (mv < 0 ? '▼' + (-mv) : ''), moveCls: mv > 0 ? 'up' : (mv < 0 ? 'dn' : ''), cls: (p.me ? 'mine ' : '') + sect }; };
+      const n = sect === 'cut' ? a : view; const x = tot(p, n); const lot = lotDe(p.id);
+      const mv = sect === 'in' && pos && avant[p.id] ? avant[p.id] - pos : 0;
+      return { id: p.id, me: !!p.me, name: p.name, golf: p.golf, pos: pos ? (tie ? 'T' : '') + pos : '', cells, tot: x.k ? TOUR.signed(x.s) : '—', s: x.s, thru: x.k, sect, lot, toPlay: !p.rounds[view - 1] && view === T.phase && sect === 'in', move: mv > 0 ? '▲' + mv : (mv < 0 ? '▼' + (-mv) : ''), moveCls: mv > 0 ? 'up' : (mv < 0 ? 'dn' : ''), cls: (p.me ? 'mine ' : '') + sect }; };
     const place = (list, n, sect, start) => { const has = list.filter((p) => tot(p, n).k > 0); const none = list.filter((p) => tot(p, n).k === 0);
       const ord = has.slice().sort((x, y) => TOUR.cmp(key(x, n), key(y, n)) || (x.id < y.id ? -1 : 1)); let k = (start || 0) + 1;
       ord.forEach((p, i) => { const tie = !fin && ord.some((q, j) => j !== i && tot(q, n).s === tot(p, n).s); const first = ord.findIndex((q) => tot(q, n).s === tot(p, n).s); rows.push(mk(p, fin ? k + i : (start || 0) + first + 1, tie, sect)); });
       none.forEach((p) => { rows.push(mk(p, 0, false, sect)); }); };
     place(inQ, view, 'in'); const nIn = rows.length; place(outQ, a, 'cut', nIn); all.filter(isAbd).forEach((p) => { rows.push(mk(p, 0, false, 'abd')); });
     const meIdx = rows.findIndex((r) => r.me);
-    // V71 : cut provisoire jusqu'à sa publication (comme au Greencut Tour)
-    let cw = null; if (a && !T.cut && view <= a && view === P) { const nt = (p) => { let s = 0; let k = 0; for (let r = 1; r <= view; r++) { if (p.rounds[r - 1]) { s += p.rounds[r - 1].net; k++; } } return { s, k }; }; const has = live.filter((p) => nt(p).k > 0); const meP = has.find((p) => p.me);
-      cw = TOUR.cutWatch(has.map((p) => nt(p).s), meP ? nt(meP).s : null, t.cut);
-      if (cw) { cw.idx = mode === 'net' ? rows.findIndex((r) => r.sect === 'in' && r.thru > 0 && nt(all.find((p) => p.id === r.id)).s > cw.line) : -1; cw.label = 'Cut provisoire à ' + cw.lineTxt + ' · les ' + cw.n + ' premiers après le tour ' + a + ' sont qualifiés'; } }
-    return { cw, rows, view, mode, rounds: t.rounds, cutOn, nIn, cutLine: T.cut ? TOUR.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, me: meIdx >= 0 ? rows[meIdx] : null, total: all.length, fin }; },
+    const meP = all.find((p) => p.me); let meS = 0; if (meP) { for (let r = 1; r <= Math.min(view, a || view); r++) { if (meP.rounds[r - 1]) { meS += meP.rounds[r - 1].net; } } }
+    const cut = mode === 'net' && a ? TOUR.cutInfo(rows, { n: t.cut, apres: a, view, courant: P, phase: T.phase, pub: T.cut, meS }) : null; const cw = cut && !cut.pub && !cut.tous ? cut : null;
+    return { cut, cw, rows, view, mode, rounds: t.rounds, cutOn, nIn, cutLine: T.cut ? TOUR.signed(T.cut.line) : '', cutN: T.cut ? T.cut.n : 0, me: meIdx >= 0 ? rows[meIdx] : null, total: all.length, fin }; },
   heroGolf() { return GOLF_NAMES[profileGet().golf]; },
   norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); },
   // leagues actives : un tournoi en cours ou à venir ; la league de « Mon golf » en premier, puis par date du prochain tournoi
@@ -1933,26 +1953,32 @@ const NAV = {
     const l0 = lgId ? LEAGUE.get(lgId) : null; const mem = LEAGUE_CFG.filter((l) => LEAGUE.status(S, l.id) === 'member'); const l = l0 && (LEAGUE.status(S, l0.id) === 'member' || LEAGUE.status(S, l0.id) === 'pending') ? l0 : (mem[0] || LEAGUE_CFG.filter((x) => LEAGUE.status(S, x.id) === 'pending')[0]);
     if (!l) { return { ok: false, why: 'Rejoignez d’abord la league de votre golf.', lbl: 'Voir les leagues', href: base, liste: true }; }
     const vers = base + '#l=' + l.id; if (LEAGUE.status(S, l.id) === 'pending') { return { ok: false, why: 'Votre demande pour la ' + l.name + ' attend la validation du golf.', lbl: 'Voir ma demande', href: vers }; }
+    if (!l.tours.length) { return { ok: false, why: 'Aucun tournoi à venir dans la ' + l.name + ' pour l’instant.', lbl: 'Voir la league', href: vers }; }
     const t = LEAGUE.tour(S, l, l.tours[0]); if (!t.inn && !t.wait && t.regOpen) { return { ok: false, why: 'Inscrivez-vous d’abord au tournoi de la ' + l.name + '.', lbl: 'Voir le tournoi', href: vers }; }
     return { ok: false, why: LEAGUE.canPlay(S, l.tours[0].id).why, lbl: 'Voir le tournoi', href: vers }; },
   // une nouvelle carte de tournoi quand une autre est en pause : phrase et partie à reprendre (rien n'est jamais effacé sans prévenir)
   occupe(c, k, lg) { const p = this.parties(c, k).filter((x) => x.k !== 'classic')[0]; return p && !(p.k === k && p.lg === (lg || '')) ? p : null; },
+  occTxt(p, k) { return { txt: 'Vous avez déjà une carte ' + (p.k === 'tour' ? 'du Tour' : (k === 'tour' ? 'de league' : 'd’une autre league')) + ' en cours (trou ' + p.trou + '). Terminez-la ou quittez-la avant de commencer ' + (k === 'tour' ? 'une carte du Tour' : 'cette carte') + ' : elle n’est pas effacée.', lbl: p.lbl, href: p.href }; },
   // « Version mobile / ordinateur » : dernière ligne du menu ☰ (même choix enregistré qu'avant)
   version() { const u = typeof window !== 'undefined' ? window.GCUI : null; const on = !!(u && u.other && (u.desk || u.wide || u.big || window.innerWidth >= 1024));
     return { vmOn: on, vmLbl: u && u.desk ? 'Version mobile' : 'Version ordinateur', vmGo: () => { if (window.gcVersion) { window.gcVersion(); } } }; },
   // valeurs du modèle. page : mode, tour, league, parcours, learn, profil, favoris, fees
   vals(c, page, o) { o = o || {}; const s = c.state || {}; const set = (x) => c.setState(x); let from = ''; try { from = (/[?&]from=(tour|league)\b/.exec(window.location.search || '') || [])[1] || ''; } catch (x) { from = ''; }
     const mode = page === 'tour' || page === 'league' ? page : (page === 'profil' || page === 'favoris' || page === 'fees' ? (from || 'classic') : 'classic'); const P = this.parties(c, mode);
-    const sans = page === 'mode' || page === 'parcours'; const J = P.length ? { ok: true, href: P[0].href } : this.jouer(c, page === 'tour' || page === 'league' ? page : 'classic', o.lg || '');
+    const sans = page === 'mode' || page === 'parcours'; const trn = page === 'tour' || page === 'league';
+    // V97 : sur les pages du Tour et de la League, le bouton rond ne sert que la carte du tournoi ; la partie classique se reprend dans le bandeau
+    const PR = trn ? P.filter((p) => p.k === page) : P; const oc = trn && !PR.length ? this.occupe(c, page, '') : null;
+    const J = PR.length ? { ok: true, href: PR[0].href } : this.jouer(c, page === 'tour' || page === 'league' ? page : 'classic', o.lg || '');
     const w = WALLET.get(); const on = page === 'mode' ? 'M' : (page === 'favoris' ? 'F' : (page === 'learn' ? 'A' : (page === 'profil' || page === 'fees' ? 'P' : ''))); const v = {};
     ['M', 'F', 'A', 'P'].forEach((k) => { v['nv' + k] = k === on ? 'on' : ''; v['nv' + k + 'c'] = k === on ? 'page' : 'false'; });
+    const PB = o.tait ? P.filter((p) => !o.tait(p)) : P; // V97 : o.tait : carte déjà proposée par la page, sans bandeau
     const rien = () => {}; const ici = (f) => (f ? (e) => { if (e && e.preventDefault) { e.preventDefault(); } f(); } : rien);
     return Object.assign(v, { nvGoF: ici(o.favoris), nvGoP: ici(o.profil), nvPseudo: o.pseudo || '', nvSolde: w.pts.toLocaleString('fr-FR').replace(/[   ]/g, ' ') + ' pts',
-      nvPlayOn: !sans, nvPlayLbl: P.length ? 'Reprendre' : 'Jouer', nvPlayCls: J.ok ? '' : 'gris', nvPlayOff: J.ok ? 'false' : 'true', nvBasCls: sans ? 'q4' : 'q5',
-      nvPlay: () => { if (!J.ok) { set({ nvWhy: true, menu: false }); return; } if (J.liste && o.liste) { o.liste(); return; } this.va(J.href); },
+      nvPlayOn: !sans, nvPlayLbl: PR.length ? 'Reprendre' : 'Jouer', nvPlayCls: J.ok ? '' : 'gris', nvPlayOff: J.ok ? 'false' : 'true', nvBasCls: sans ? 'q4' : 'q5',
+      nvPlay: () => { if (!J.ok) { set({ nvWhy: true, menu: false }); return; } if (J.liste && o.liste) { o.liste(); return; } if (oc && !J.liste) { set({ nvOcc: this.occTxt(oc, page), menu: false }); return; } this.va(J.href); },
       nvWhyOn: !!s.nvWhy && !J.ok, nvWhy: J.why || '', nvWhyLbl: J.lbl || '', nvWhyX: () => set({ nvWhy: false }), nvWhyGo: () => { set({ nvWhy: false }); if (o.motif && o.motif(J)) { return; } this.va(J.href); },
       nvOccOn: !!s.nvOcc, nvOccTxt: s.nvOcc ? s.nvOcc.txt : '', nvOccLbl: s.nvOcc ? s.nvOcc.lbl : '', nvOccGo: () => { const x = s.nvOcc; set({ nvOcc: null }); this.va(x.href); }, nvOcc2: !!(s.nvOcc && s.nvOcc.lbl2), nvOccLbl2: s.nvOcc ? s.nvOcc.lbl2 || '' : '', nvOccGo2: () => { const x = s.nvOcc; set({ nvOcc: null }); this.va(x.href2); }, nvOccX: () => set({ nvOcc: null }),
-      ecOn: P.length > 0 && o.bandeau !== false, ecs: P.map((p) => ({ nom: p.nom, trou: p.trou, lbl: p.lbl, k: p.k, go: () => this.va(p.href) })) }, this.version()); },
+      ecOn: PB.length > 0 && o.bandeau !== false, ecs: PB.map((p) => ({ nom: p.nom, trou: p.trou, lbl: p.lbl, k: p.k, cls: trn && p.k === 'classic' ? 'ctr' : '', go: () => this.va(p.href) })) }, this.version()); },
   // mise et solde avant / après, toujours visibles près du bouton pour jouer
   mise(w) { const f = (n) => w0(n) + ' pts'; const w0 = (n) => GreencutEngineBase.prototype.fmt.call({}, n); const bas = w.pts < 10000;
     return { soldAv: f(w.pts), soldAp: f(bas ? w.pts : w.pts - 10000), soldConv: bas, soldConvTxt: w.fees >= 100 ? 'Il vous reste moins de 10 000 pts : à la table, 100 fees deviennent 10 000 pts, avec votre accord, puis la mise est prise.' : 'Il vous reste moins de 10 000 pts et moins de 100 fees : la mise est impossible. Gagnez des fees avec votre carte LeClub Golf.' }; },
