@@ -1379,9 +1379,12 @@ const TOUR = {
   computeResults(T) {
     const { ord, groups } = this.finalGroups(T); const d = this.distribute(groups.map((g) => g.ids), TOUR_CFG.purse); const pos = {}; let k = 1;
     groups.forEach((g) => { g.ids.forEach((id) => { pos[id] = { pos: k, tie: g.ids.length > 1 }; }); k += g.ids.length; });
+    ord.forEach((p, i) => { pos[p.id].lot = this.lotFor(i + 1); }); // V98 (choix B de Cédric) : lots départagés comme en League, chaque lot donné une seule fois ; les points des ex æquo restent partagés
     const me = pos.me ? pos.me.pos : 0;
-    return { finishers: ord.length, paidCount: Object.keys(d.pay).filter((x) => d.pay[x] > 0).length, paid: d.paid, unpaid: d.unpaid, winner: ord[0] ? ord[0].name : '', heroPos: me, heroTie: pos.me ? pos.me.tie : false, heroPay: d.pay.me || 0, heroLot: me ? this.lotFor(me) : '', pay: d.pay, pos };
+    return { finishers: ord.length, paidCount: Object.keys(d.pay).filter((x) => d.pay[x] > 0).length, paid: d.paid, unpaid: d.unpaid, winner: ord[0] ? ord[0].name : '', heroPos: me, heroTie: pos.me ? pos.me.tie : false, heroPay: d.pay.me || 0, heroLot: me ? pos.me.lot : '', pay: d.pay, pos };
   },
+  // V98 : ce que chaque joueur a gagné, écrit sous son nom au classement final net (mêmes montants que ceux crédités le lundi)
+  gains(T) { if (!T.results) { return {}; } const R = this.computeResults(T); const g = {}; Object.keys(R.pos).forEach((id) => { const lot = R.pos[id].lot; g[id] = R.pay[id] > 0 ? this.fmt(R.pay[id]) + ' pts' + (lot ? ' · ' + lot : '') : ''; }); return g; },
   canPlay(T) {
     const p = T.phase; if (p > 4) { return { ok: false, why: 'Le tournoi est terminé : résultats publiés.' }; }
     if (T.hero.abd) { return { ok: false, why: 'Abandon (ABD) au tour ' + T.hero.abd + ' : vous ne pouvez plus jouer les tours suivants.' }; }
@@ -1958,7 +1961,8 @@ const NAV = {
     return { ok: false, why: LEAGUE.canPlay(S, l.tours[0].id).why, lbl: 'Voir le tournoi', href: vers }; },
   // une nouvelle carte de tournoi quand une autre est en pause : phrase et partie à reprendre (rien n'est jamais effacé sans prévenir)
   occupe(c, k, lg) { const p = this.parties(c, k).filter((x) => x.k !== 'classic')[0]; return p && !(p.k === k && p.lg === (lg || '')) ? p : null; },
-  occTxt(p, k) { return { txt: 'Vous avez déjà une carte ' + (p.k === 'tour' ? 'du Tour' : (k === 'tour' ? 'de league' : 'd’une autre league')) + ' en cours (trou ' + p.trou + '). Terminez-la ou quittez-la avant de commencer ' + (k === 'tour' ? 'une carte du Tour' : 'cette carte') + ' : elle n’est pas effacée.', lbl: p.lbl, href: p.href }; },
+  // V98 : texte de Cédric (01/01/2027) : en pause, ce que l'on garde et ce que l'on perd en abandonnant
+  occTxt(p, k) { return { txt: 'Votre carte ' + (p.k === 'tour' ? 'du Tour' : (k === 'tour' ? 'de league' : 'd’une autre league')) + ' est en pause au trou\u00a0' + p.trou + '. Reprenez-la sans nouvelle mise et terminez-la avant de commencer ' + (k === 'tour' ? 'une carte du Tour' : 'cette carte') + '. Si vous l’abandonnez, elle ne compte pas : la mise de 10 000 pts est perdue, vos jetons restants sont recrédités.', lbl: p.lbl, href: p.href }; },
   // « Version mobile / ordinateur » : dernière ligne du menu ☰ (même choix enregistré qu'avant)
   version() { const u = typeof window !== 'undefined' ? window.GCUI : null; const on = !!(u && u.other && (u.desk || u.wide || u.big || window.innerWidth >= 1024));
     return { vmOn: on, vmLbl: u && u.desk ? 'Version mobile' : 'Version ordinateur', vmGo: () => { if (window.gcVersion) { window.gcVersion(); } } }; },
